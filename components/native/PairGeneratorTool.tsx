@@ -229,11 +229,10 @@ export function PairGeneratorTool({
             onChange={(e) => setRoster(e.target.value)}
           />
         </label>
-        {isTwo ? (
-          <label className="pg-field">
-            <span className="pg-label">{t.listBLabel}</span>
-            <textarea
-              data-tool-input="list-b"
+        <label className="pg-field">
+          <span className="pg-label">{t.listBLabel}</span>
+          <textarea
+            data-tool-input="list-b"
               rows={6}
               value={listB}
               placeholder={t.listBPlaceholder}
@@ -243,7 +242,6 @@ export function PairGeneratorTool({
               }}
             />
           </label>
-        ) : null}
       </div>
       {sampleNote ? <p className="pg-sample-note" data-shipsite-sample>{t.sampleNote}</p> : null}
 

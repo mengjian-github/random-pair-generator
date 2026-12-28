@@ -377,6 +377,9 @@
 .pg-settings summary:focus-visible { outline: 3px solid rgba(15, 118, 110, 0.38); outline-offset: 2px; }
 .pg-settings[open] { background: var(--background, #fff); border-radius: 12px; padding: 0.6rem 1rem 1rem; }
 .pg-settings[open] summary { margin-bottom: 0.65rem; }
+.pg-rules:not([open]) .pg-rules-grid { display: none; }
+.pg-rules > summary { cursor: pointer; font-weight: 600; padding-block: 0.25rem; }
+.pg-rules > summary::-webkit-details-marker { display: none; }
 .pg-settings-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 0.9rem 1.25rem; align-items: start;
