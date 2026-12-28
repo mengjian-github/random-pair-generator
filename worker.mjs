@@ -19,6 +19,10 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { handleShipsiteApi, fulfillStripeEvent } from "./backend/pay-auth.mjs";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -210,6 +214,14 @@ export default {
     if (canonical) return Response.redirect(canonical, 308);
     const contact = env.DB;
 const { pathname } = new URL(request.url);
+
+const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+if (authResponse) return authResponse;
+const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+if (relayResponse) return relayResponse;
+const siteApiResponse = await handleShipsiteApi(request, env);
+if (siteApiResponse) return siteApiResponse;
+
 if (pathname === "/api/_site/contact" || pathname === "/api/_site/events") {
   if (request.method === "GET") return Response.redirect(new URL("/contact/", request.url).toString(), 303);
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "GET, POST" } });
