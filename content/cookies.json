@@ -1,0 +1,59 @@
+{
+  "title": "Random Pair Generator Cookie Policy",
+  "description": "Random Pair Generator needs no cookies to pair names. Learn what cookies and browser storage mean on this site.",
+  "h1": "Cookie Policy",
+  "heroText": "You can use the pairing tool without accepting advertising or tracking cookies. No cookie is used to hold your names, pairings or exclusion rules.",
+  "ctas": [
+    {
+      "label": "Use the cookie-free pair tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool-without-cookies",
+      "title": "The tool works without cookies",
+      "body": "Shuffling, constraint checks and round schedules run inside the page on your device. Because there is no account to keep signed in, the tool does not need a login session cookie.",
+      "items": [
+        {
+          "title": "No preference profile",
+          "body": "The site does not build an advertising profile from the names or groups you type, and it does not sell cookie data to marketers."
+        }
+      ]
+    },
+    {
+      "id": "cookies-vs-local-storage",
+      "title": "Cookies and browser storage",
+      "body": "Cookies are small text files a website can place on a device and read back on later requests. Browser storage and page memory are separate mechanisms, and this tool does not save rosters in either persistent storage or cookies.",
+      "items": [
+        {
+          "title": "Downloaded files are different",
+          "body": "A CSV file you export is saved where your browser puts downloads. It is an ordinary document on your device, not a cookie, and deleting it does not change site settings."
+        }
+      ]
+    },
+    {
+      "id": "hosting-and-security",
+      "title": "Hosting and security cookies",
+      "body": "Infrastructure that delivers and protects the website may process standard connection data, such as an IP address, and may set short-lived security cookies to prevent abuse. These measures support site security rather than cross-site advertising.",
+      "items": [
+        {
+          "title": "Managing cookies in your browser",
+          "body": "You can block or delete cookies in browser settings, or use a private browsing window. Blocking cookies does not stop you generating pairs on this site."
+        }
+      ]
+    },
+    {
+      "id": "further-reading",
+      "title": "Further reading",
+      "body": "The [privacy policy](/privacy/) covers name handling, exports and contact messages in full. If a browser behaviour looks unexpected, describe it on the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://randompairgenerator.net/cookies/"
+  }
+}

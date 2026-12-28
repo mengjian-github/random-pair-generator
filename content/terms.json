@@ -1,0 +1,73 @@
+{
+  "title": "Random Pair Generator Terms of Use",
+  "description": "Terms for using Random Pair Generator, including free local use, pairing rules, acceptable use and limits of liability.",
+  "h1": "Terms of Use",
+  "heroText": "By using Random Pair Generator you agree to these terms. The service is provided free of charge and is run independently by its owner.",
+  "ctas": [
+    {
+      "label": "Start pairing names",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service provides",
+      "body": "Random Pair Generator is a browser-based utility for teachers, workshop leaders and teams. It turns a typed list into numbered random pairs while applying the rules you set.",
+      "items": [
+        {
+          "title": "Rules and conflicts",
+          "body": "Random pairing can cover exclusions, locked pairs, two-list matching, odd bye or trio handling, and partner rotations without repeats. Constraints are checked together; conflicting rules produce an explanation and a suggested fix rather than silently relaxed output."
+        },
+        {
+          "title": "Free local access",
+          "body": "You may use the tool anonymously and without a sign-up. Pairings are generated on your device, and the method used for unconstrained multi-round rotations is described in the [privacy policy](/privacy/) alongside local processing details."
+        }
+      ]
+    },
+    {
+      "id": "your-responsibility",
+      "title": "Your responsibility",
+      "body": "You are responsible for the names you enter and for checking results before using them with a class or group. Have permission to use personal names where that is required, or work with initials or role labels instead.",
+      "items": [
+        {
+          "title": "Suitable decisions",
+          "body": "Treat output as a convenience for ordinary grouping and activities. Do not rely on it as the sole basis for legal, medical, financial or other high-stakes decisions."
+        },
+        {
+          "title": "Fair use of the site",
+          "body": "Do not disrupt the site, attempt to bypass its security, or use automated traffic in a way that degrades access for others."
+        }
+      ]
+    },
+    {
+      "id": "warranties-and-liability",
+      "title": "Warranties and liability",
+      "body": "The site is provided on an as-is basis, without guarantees that it will be uninterrupted, error-free or suited to every specific event. Random selection cannot guarantee that every participant will like their partner.",
+      "items": [
+        {
+          "title": "Limit of responsibility",
+          "body": "To the fullest extent permitted by applicable law, the site's owner is not liable for indirect or consequential losses arising from use of the tool or reliance on a pairing. Nothing in these terms excludes rights that cannot legally be excluded."
+        }
+      ]
+    },
+    {
+      "id": "changes-and-contact",
+      "title": "Changes and questions",
+      "body": "These terms may be updated when the site or its operation changes; the version published on this page applies from the time it is posted.",
+      "items": [
+        {
+          "title": "Getting in touch",
+          "body": "For questions about these terms, write through the [contact form](/contact/). Our [cookie policy](/cookies/) explains browser storage and security cookies."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "url": "https://randompairgenerator.net/terms/"
+  }
+}

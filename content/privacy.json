@@ -1,0 +1,71 @@
+{
+  "title": "Random Pair Generator Privacy Policy",
+  "description": "How Random Pair Generator keeps name lists local in your browser, handles contact messages and protects exported CSV files.",
+  "h1": "Privacy Policy",
+  "heroText": "Random Pair Generator processes your name lists locally in your browser. The tool does not upload rosters or put them into analytics, page URLs, server logs or stored browser data.",
+  "ctas": [
+    {
+      "label": "Return to the pair generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "local-processing",
+      "title": "Lists stay on your device",
+      "body": "Typing or pasting names into the tool does not send those names to our server. Shuffling and checking constraints happen on your device without an account or AI processing.",
+      "items": [
+        {
+          "title": "What is never stored by the tool",
+          "body": "Rosters, pairings and exclusions are not written to cookies, local storage or a user profile. Refreshing or closing the page clears the working list from memory."
+        },
+        {
+          "title": "Randomness and rotations",
+          "body": "Selections use your browser's cryptographic randomness. Multi-round schedules follow the circle method where applicable, with your constraints checked before random pairs are shown."
+        },
+        {
+          "title": "Edits and clearing",
+          "body": "Editing the names clears earlier results so an old pairing is not mistaken for a fresh one. The Clear all action empties the current workspace on screen."
+        }
+      ]
+    },
+    {
+      "id": "exports-and-printing",
+      "title": "Copies, prints and exports",
+      "body": "When you copy, print or download results, the output is created locally for you. From that point, copies saved on your device or in a spreadsheet app are under your control.",
+      "items": [
+        {
+          "title": "Spreadsheet safety",
+          "body": "CSV exports include safeguards against formula injection so a spreadsheet does not readily execute a name entry as a formula."
+        }
+      ]
+    },
+    {
+      "id": "contact-form-data",
+      "title": "Messages you send us",
+      "body": "Using the contact form sends only what you choose to write, plus the technical details needed to deliver and protect the submission. The form keeps your message and reply details so the site owner can respond.",
+      "items": [
+        {
+          "title": "No marketing list",
+          "body": "Contact details are used to handle your enquiry, not sold or added to promotional mailing lists."
+        },
+        {
+          "title": "Retention and deletion",
+          "body": "Messages are kept only as long as needed to handle the enquiry and any follow-up or legal obligation. To ask for deletion, use the [contact page](/contact/) and identify the message and approximate date."
+        }
+      ]
+    },
+    {
+      "id": "related-policies",
+      "title": "Related policies",
+      "body": "For how cookies and hosting security relate to local use, read the [cookie policy](/cookies/). The rules for using the tool are set out in the [terms of use](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "url": "https://randompairgenerator.net/privacy/"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "title": "Contact Random Pair Generator – Support and Feedback",
+  "description": "Contact Random Pair Generator through the site message form for pairing bugs, feature requests, export problems and privacy requests.",
+  "h1": "Contact Random Pair Generator",
+  "heroText": "Send a message through the form on this page to reach the person who runs Random Pair Generator. Your message is kept so it can be read and answered, and any reply goes to the contact details you provide.",
+  "ctas": [
+    {
+      "label": "Make random pairs on the home page",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Different problems need different details. Including the right context in your first message saves a round of questions.",
+      "items": [
+        {
+          "title": "A pairing result looks wrong",
+          "body": "Paste the names you entered, the rounds requested, and the keep-apart or locked pairs. Say what result you expected, and note any odd number, two lists or no repeats rule involved."
+        },
+        {
+          "title": "A rule or feature request",
+          "body": "Describe the random pairing situation you are trying to run, such as rotating partners across workshops, rather than naming only a button you want."
+        },
+        {
+          "title": "An export or device problem",
+          "body": "Name your browser and device, and attach or quote the row that looked wrong. Mention spreadsheet warnings or formula injection behaviour if a CSV cell behaved unexpectedly."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Tell us what personal data you want deleted, especially a message you previously sent through the form. Avoid sending extra student details that are not needed."
+        }
+      ]
+    },
+    {
+      "id": "how-to-send",
+      "title": "Sending and replies",
+      "body": "Use the message form beside this text rather than looking for a posted inbox address. Write enough for the owner to reproduce or understand the issue without guessing.",
+      "items": [
+        {
+          "title": "Keep the sample small",
+          "body": "A few fictional or shortened lines usually show a pairing fault. Real class lists are rarely needed to explain what went wrong."
+        },
+        {
+          "title": "When to expect an answer",
+          "body": "The site is run by one person, and messages are answered as availability allows. No fixed reply window is guaranteed, so contact us before the day of a scheduled session."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "The tool is free and has no paid plans, subscriptions or billing records, so billing and refund questions do not apply here.",
+      "items": [
+        {
+          "title": "Recovering a typed roster",
+          "body": "Lists stay in your browser session and are not uploaded to an account. Once you clear or close the page, there is no saved copy on the site to retrieve."
+        },
+        {
+          "title": "Fixing another product",
+          "body": "We cannot change how a spreadsheet program, school platform or another pairing website imports or displays a file."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Random Pair Generator",
+    "url": "https://randompairgenerator.net/contact/"
+  }
+}
