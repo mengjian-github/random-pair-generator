@@ -229,19 +229,6 @@ export function PairGeneratorTool({
             onChange={(e) => setRoster(e.target.value)}
           />
         </label>
-        <label className="pg-field">
-          <span className="pg-label">{t.listBLabel}</span>
-          <textarea
-            data-tool-input="list-b"
-              rows={6}
-              value={listB}
-              placeholder={t.listBPlaceholder}
-              onChange={(e) => {
-                setListB(e.target.value);
-                if (e.target.value.trim() && !modeTouched.current) setMode("twoLists");
-              }}
-            />
-          </label>
       </div>
       {sampleNote ? <p className="pg-sample-note" data-shipsite-sample>{t.sampleNote}</p> : null}
 
@@ -257,7 +244,10 @@ export function PairGeneratorTool({
             onChange={(e) => setRounds(e.target.value)}
           />
         </label>
-        <label className="pg-field pg-odd">
+        <details className="pg-rules">
+          <summary>{t.optionsLabel}</summary>
+          <div className="pg-rules-grid">
+            <label className="pg-field pg-odd">
           <span className="pg-label">{t.oddLabel}</span>
           <select
             data-tool-input="odd-handling"
@@ -268,9 +258,6 @@ export function PairGeneratorTool({
             <option value="trio">{t.oddTrio}</option>
           </select>
         </label>
-        <details className="pg-rules">
-          <summary>{t.optionsLabel}</summary>
-          <div className="pg-rules-grid">
             <label className="pg-field">
               <span className="pg-label">{t.modeLabel}</span>
               <select
@@ -284,6 +271,19 @@ export function PairGeneratorTool({
                 <option value="oneList">{t.modeOneList}</option>
                 <option value="twoLists">{t.modeTwoLists}</option>
               </select>
+            </label>
+            <label className="pg-field">
+              <span className="pg-label">{t.listBLabel}</span>
+              <textarea
+                data-tool-input="list-b"
+                rows={4}
+                value={listB}
+                placeholder={t.listBPlaceholder}
+                onChange={(e) => {
+                  setListB(e.target.value);
+                  if (e.target.value.trim() && !modeTouched.current) setMode("twoLists");
+                }}
+              />
             </label>
             <label className="pg-field">
               <span className="pg-label">{t.exclusionsLabel}</span>
