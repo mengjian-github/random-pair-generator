@@ -208,22 +208,6 @@ export function PairGeneratorTool({
       aria-label={t.toolLabel}
     >
       <div className="pg-toolbar">
-        <label className="pg-mode">
-          <span className="pg-label">{t.modeLabel}</span>
-          <select
-            data-tool-input="mode"
-            value={mode}
-            onChange={(e) => {
-              const m = e.target.value as "oneList" | "twoLists";
-              setMode(m);
-              modeTouched.current = true;
-              if (m === "oneList") setListB("");
-            }}
-          >
-            <option value="oneList">{t.modeOneList}</option>
-            <option value="twoLists">{t.modeTwoLists}</option>
-          </select>
-        </label>
         <div className="pg-toolbar-side">
           <span className="pg-count" aria-live="polite">
             {isTwo ? formatMessage(t.statusTwoLists, { a: namesA.length, b: namesB.length }) : formatMessage(t.namesCount, { count: namesA.length })}
@@ -249,15 +233,15 @@ export function PairGeneratorTool({
           <span className="pg-label">{t.listBLabel}</span>
           <textarea
             data-tool-input="list-b"
-            rows={6}
-            value={listB}
-            placeholder={t.listBPlaceholder}
-            onChange={(e) => {
-              setListB(e.target.value);
-              if (e.target.value.trim() && !modeTouched.current) setMode("twoLists");
-            }}
-          />
-        </label>
+              rows={6}
+              value={listB}
+              placeholder={t.listBPlaceholder}
+              onChange={(e) => {
+                setListB(e.target.value);
+                if (e.target.value.trim() && !modeTouched.current) setMode("twoLists");
+              }}
+            />
+          </label>
       </div>
       {sampleNote ? <p className="pg-sample-note" data-shipsite-sample>{t.sampleNote}</p> : null}
 
@@ -287,6 +271,20 @@ export function PairGeneratorTool({
         <details className="pg-rules">
           <summary>{t.optionsLabel}</summary>
           <div className="pg-rules-grid">
+            <label className="pg-field">
+              <span className="pg-label">{t.modeLabel}</span>
+              <select
+                data-tool-input="mode"
+                value={mode}
+                onChange={(e) => {
+                  setMode(e.target.value as "oneList" | "twoLists");
+                  modeTouched.current = true;
+                }}
+              >
+                <option value="oneList">{t.modeOneList}</option>
+                <option value="twoLists">{t.modeTwoLists}</option>
+              </select>
+            </label>
             <label className="pg-field">
               <span className="pg-label">{t.exclusionsLabel}</span>
               <textarea
