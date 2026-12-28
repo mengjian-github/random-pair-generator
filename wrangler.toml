@@ -26,6 +26,11 @@ SHIPSITE_ENVIRONMENT = "production"
 name = "randompairgenerator-net-preview"
 workers_dev = true
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "randompairgenerator-preview-db"
+database_id = "212e6eac-632a-47dd-9be6-a42e24190c06"
+
 [env.preview.assets]
 directory = "dist"
 binding = "ASSETS"
@@ -45,6 +50,11 @@ SHIPSITE_ENVIRONMENT = "preview"
 [env.production]
 name = "randompairgenerator-net"
 workers_dev = true
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "randompairgenerator-db"
+database_id = "fccf0c5c-5f13-4b13-8975-d71309664381"
 
 [env.production.assets]
 directory = "dist"

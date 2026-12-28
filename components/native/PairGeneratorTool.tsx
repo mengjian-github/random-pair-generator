@@ -1,0 +1,413 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { generatePairs, parseNames, parseRuleLines, toCsv, type PairResult } from "@/lib/pair-engine";
+import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
+
+const FIRST_SAMPLE = "Ada\nBen\nCara\nDan\nEve\nFinn\nGia\nHugo";
+const SECOND_SAMPLE = "June\nOmar\nTess\nBea\nSol\nMicah";
+
+type State = "idle" | "working" | "success" | "error";
+
+export function PairGeneratorTool({
+  language = "en",
+  toolId = "pair-generator",
+}: {
+  language?: string;
+  toolId?: string;
+}) {
+  const t = uiStringsFor(language);
+  const [roster, setRoster] = useState(FIRST_SAMPLE);
+  const [listB, setListB] = useState("");
+  const [mode, setMode] = useState<"oneList" | "twoLists">("oneList");
+  const modeTouched = useRef(false);
+  const [rounds, setRounds] = useState("5");
+  const [oddHandling, setOddHandling] = useState<"bye" | "trio">("bye");
+  const [exclusions, setExclusions] = useState("");
+  const [lockedPairs, setLockedPairs] = useState("");
+  const [result, setResult] = useState<PairResult | null>(null);
+  const [state, setState] = useState<State>("idle");
+  const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [sampleNote, setSampleNote] = useState(false);
+  const [sampleIndex, setSampleIndex] = useState(0);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const resultRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const effectiveMode: "oneList" | "twoLists" = modeTouched.current
+    ? mode
+    : listB.trim()
+      ? "twoLists"
+      : mode;
+  const isTwo = effectiveMode === "twoLists";
+
+  const namesA = parseNames(roster);
+  const namesB = parseNames(listB);
+  const roundsNum = Number(rounds);
+  const roundsValid = Number.isInteger(roundsNum) && roundsNum >= 1 && roundsNum <= 20;
+  const hasEnough = isTwo ? namesA.length >= 1 && namesB.length >= 1 : namesA.length >= 2;
+  const ready = hasEnough && roundsValid && state !== "working";
+
+  function setNativeListBValue(value: string) {
+    setListB(value);
+  }
+
+  async function runGenerate() {
+    if (!ready) return;
+    setError(null);
+    setState("working");
+    await new Promise((resolve) => {
+      timerRef.current = setTimeout(resolve, 90);
+    });
+    try {
+      const ka = parseRuleLines(exclusions);
+      const lp = parseRuleLines(lockedPairs);
+      const keepMap = new Map<string, [string, string]>();
+      for (const [a, b] of ka) keepMap.set([a, b].map((s) => s.toLowerCase()).sort().join("|"), [a, b]);
+      for (const [a, b] of lp) {
+        const k = [a, b].map((s) => s.toLowerCase()).sort().join("|");
+        if (keepMap.has(k)) {
+          const orig = keepMap.get(k)!;
+          setError(formatMessage(t.errorConflict, { a: orig[0], b: orig[1] }));
+          setState("error");
+          setResult(null);
+          return;
+        }
+      }
+      const next = generatePairs(namesA, isTwo ? namesA : [], isTwo ? namesB : [], {
+        mode: effectiveMode,
+        rounds: roundsNum,
+        keepApart: ka,
+        lockedPairs: lp,
+        allowByes: oddHandling === "bye",
+        noRepeatPairings: true,
+      });
+      if (!next.pairs.length && next.warnings.length) {
+        setError(next.warnings.join(" "));
+        setState("error");
+        setResult(null);
+        return;
+      }
+      setResult(next);
+      setState("success");
+      requestAnimationFrame(() => {
+        resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      });
+    } catch {
+      setError(t.errorGeneric);
+      setState("error");
+    }
+  }
+
+  function handleStartPress() {
+    if (!hasEnough || !roundsValid) {
+      setError(!roundsValid ? t.errorBadRounds : namesA.length === 0 && namesB.length === 0 ? t.errorNoNames : t.errorTooFew);
+      setState("error");
+      return;
+    }
+    void runGenerate();
+  }
+
+  function trySample() {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    const text = sampleIndex % 2 === 0 ? FIRST_SAMPLE : SECOND_SAMPLE;
+    setRoster(text);
+    setListB("");
+    setExclusions("");
+    setLockedPairs("");
+    setMode("oneList");
+    modeTouched.current = true;
+    setSampleIndex((i) => i + 1);
+    setResult(null);
+    setError(null);
+    setState("idle");
+    setSampleNote(true);
+  }
+
+  function swapLists() {
+    const a = roster;
+    setRoster(listB);
+    setNativeListBValue(a);
+    modeTouched.current = true;
+    setMode("twoLists");
+    setResult(null);
+    setState("idle");
+  }
+
+  function resetAll() {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setRoster("");
+    setListB("");
+    setExclusions("");
+    setLockedPairs("");
+    setRounds("1");
+    setError(null);
+    setResult(null);
+    setState("idle");
+    setSampleNote(false);
+  }
+
+  function plainText(): string {
+    if (!result) return "";
+    const lines: string[] = [];
+    result.rounds.forEach((round, i) => {
+      lines.push(formatMessage(t.roundHeading, { n: i + 1 }));
+      round.forEach((p) => {
+        lines.push(p.b ? `${p.number}. ${p.a} & ${p.b}${p.c ? ` & ${p.c}` : ""}` : `${p.number}. ${p.a} — ${t.byeWord} (${t.byeNote})`);
+      });
+    });
+    return lines.join("\n");
+  }
+
+  async function copyResult() {
+    try {
+      await navigator.clipboard.writeText(plainText());
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  function downloadCsv() {
+    if (!result) return;
+    const blob = new Blob(["\uFEFF" + toCsv(result)], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "pairs.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  const uniquePairs = result ? new Set(result.pairs.filter((p) => p.b).map((p) => [p.a, p.b as string].map((s) => s.toLowerCase()).sort().join("|"))).size : 0;
+  const byesInResult = result ? result.byes.length : 0;
+  const allByesDifferent = result
+    ? new Set(result.byes.map((n) => n.toLowerCase())).size === result.byes.length
+    : false;
+  const remainderNames = result
+    ? Array.from(new Set(result.pairs.filter((p) => p.b === null).map((p) => p.a)))
+    : [];
+
+  return (
+    <div
+      className="pg-tool"
+      data-capability={toolId}
+      data-operation="pair"
+      data-state={state}
+      aria-busy={state === "working"}
+      role="region"
+      aria-label={t.toolLabel}
+    >
+      <div className="pg-toolbar">
+        <label className="pg-mode">
+          <span className="pg-label">{t.modeLabel}</span>
+          <select
+            data-tool-input="mode"
+            value={mode}
+            onChange={(e) => {
+              const m = e.target.value as "oneList" | "twoLists";
+              setMode(m);
+              modeTouched.current = true;
+              if (m === "oneList") setListB("");
+            }}
+          >
+            <option value="oneList">{t.modeOneList}</option>
+            <option value="twoLists">{t.modeTwoLists}</option>
+          </select>
+        </label>
+        <div className="pg-toolbar-side">
+          <span className="pg-count" aria-live="polite">
+            {isTwo ? formatMessage(t.statusTwoLists, { a: namesA.length, b: namesB.length }) : formatMessage(t.namesCount, { count: namesA.length })}
+          </span>
+          <button type="button" className="pg-sample-btn" data-tool-action="try-sample" onClick={trySample}>
+            {t.sample}
+          </button>
+        </div>
+      </div>
+
+      <div className={`pg-inputs ${isTwo ? "is-two" : ""}`}>
+        <label className="pg-field">
+          <span className="pg-label">{isTwo ? t.listALabel : t.rosterLabel}</span>
+          <textarea
+            data-tool-input="roster"
+            rows={isTwo ? 6 : 6}
+            value={roster}
+            placeholder={t.rosterPlaceholder}
+            onChange={(e) => setRoster(e.target.value)}
+          />
+        </label>
+        <label className="pg-field">
+          <span className="pg-label">{t.listBLabel}</span>
+          <textarea
+            data-tool-input="list-b"
+            rows={6}
+            value={listB}
+            placeholder={t.listBPlaceholder}
+            onChange={(e) => {
+              setListB(e.target.value);
+              if (e.target.value.trim() && !modeTouched.current) setMode("twoLists");
+            }}
+          />
+        </label>
+      </div>
+      {sampleNote ? <p className="pg-sample-note" data-shipsite-sample>{t.sampleNote}</p> : null}
+
+      <div className="pg-settings">
+        <label className="pg-field pg-rounds">
+          <span className="pg-label">{t.roundsLabel}</span>
+          <input
+            type="number"
+            data-tool-input="rounds"
+            min={1}
+            max={20}
+            value={rounds}
+            onChange={(e) => setRounds(e.target.value)}
+          />
+        </label>
+        <label className="pg-field pg-odd">
+          <span className="pg-label">{t.oddLabel}</span>
+          <select
+            data-tool-input="odd-handling"
+            value={oddHandling}
+            onChange={(e) => setOddHandling(e.target.value as "bye" | "trio")}
+          >
+            <option value="bye">{t.oddBye}</option>
+            <option value="trio">{t.oddTrio}</option>
+          </select>
+        </label>
+        <details className="pg-rules">
+          <summary>{t.optionsLabel}</summary>
+          <div className="pg-rules-grid">
+            <label className="pg-field">
+              <span className="pg-label">{t.exclusionsLabel}</span>
+              <textarea
+                data-tool-input="exclusions"
+                rows={2}
+                value={exclusions}
+                placeholder={t.exclusionsPlaceholder}
+                onChange={(e) => setExclusions(e.target.value)}
+              />
+            </label>
+            <label className="pg-field">
+              <span className="pg-label">{t.lockedLabel}</span>
+              <textarea
+                data-tool-input="locked-pairs"
+                rows={2}
+                value={lockedPairs}
+                placeholder={t.lockedPlaceholder}
+                onChange={(e) => setLockedPairs(e.target.value)}
+              />
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <div className="pg-primary-row">
+        <button
+          type="button"
+          className={`pg-primary ${ready ? "is-ready" : "is-not-ready"}`}
+          data-tool-start
+          data-jtbd-action="generate"
+          aria-disabled={!ready}
+          onClick={handleStartPress}
+        >
+          {!ready && state !== "working" ? t.notReadyHint : state === "working" ? t.working : result ? t.generateAgain : t.generate}
+        </button>
+        {isTwo ? (
+          <button type="button" className="pg-quiet-link" data-tool-action="swap" onClick={swapLists}>
+            {t.swapLists}
+          </button>
+        ) : null}
+      </div>
+
+      {state === "working" ? (
+        <div data-tool-output className="pg-working" role="status" aria-live="polite">
+          <span>{t.statusWorking}</span>
+          <span className="pg-progress-track" role="progressbar" aria-label={t.working} aria-valuemin={0} aria-valuemax={100} aria-valuenow={60}>
+            <span className="pg-progress-fill" />
+          </span>
+        </div>
+      ) : null}
+
+      {state === "error" && error ? (
+        <div data-tool-output className="pg-error-wrap" role="status">
+          <p className="pg-error" data-tool-error role="alert">{error}</p>
+          <button type="button" className="pg-quiet-link" data-tool-action="clear-error" onClick={() => { setError(null); setState("idle"); }}>
+            {t.editInputs}
+          </button>
+        </div>
+      ) : null}
+
+      {state === "success" && result ? (
+        <div data-tool-output ref={resultRef} className="pg-result" aria-live="polite">
+          <div className="pg-result-head">
+            <div className="pg-result-summaries">
+              <p className="pg-result-title">{t.resultTitle}</p>
+              <p className="pg-result-summary">
+                {formatMessage(t.pairsSummary, { pairs: uniquePairs, rounds: result.rounds.length })}
+                {byesInResult > 0 && allByesDifferent ? ` · ${formatMessage(t.byesSummary, { byes: byesInResult })}` : ""}
+              </p>
+            </div>
+            <div className="pg-result-actions">
+              <button type="button" onClick={copyResult} data-tool-action="copy">{copied ? t.copied : t.copy}</button>
+              <button type="button" onClick={downloadCsv} data-tool-action="download-csv">{t.downloadCsv}</button>
+              <button type="button" onClick={() => window.print()} data-tool-action="print">{t.print}</button>
+              <button type="button" onClick={resetAll} data-tool-action="reset">{t.reset}</button>
+            </div>
+          </div>
+
+          {result.warnings.length ? (
+            <ul className="pg-warnings">
+              {result.warnings.map((w, i) => <li key={i}>{w}</li>)}
+            </ul>
+          ) : null}
+
+          <div className="pg-rounds-list" data-result>
+            {result.rounds.map((round, r) => (
+              <section className="pg-round" key={r}>
+                <h3>{formatMessage(t.roundHeading, { n: r + 1 })}</h3>
+                <ol className="pg-pair-list" start={round[0]?.number ?? 1}>
+                  {round.map((p) => (
+                    <li key={p.number} data-pair-row className={p.b === null ? "is-bye" : ""}>
+                      {p.b === null ? (
+                        <span className="pair-line">
+                          <span className="pair-name">{p.a}</span>
+                          <span className="bye-pill">{t.byeWord}</span>
+                          <span className="bye-note">{t.byeNote}</span>
+                        </span>
+                      ) : (
+                        <span className="pair-line">
+                          <span className="pair-name">{p.a}</span>
+                          <span className="pair-amp">&amp;</span>
+                          <span className="pair-name">{p.b}{p.c ? ` & ${p.c}` : ""}</span>
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ))}
+          </div>
+
+          {remainderNames.length > 0 ? (
+            <div className="pg-remainder">
+              <p className="pg-remainder-label">{t.remainderLabel}</p>
+              <p className="pg-remainder-names">
+                {remainderNames.join(", ")} — {formatMessage(t.remainderSummary, { count: remainderNames.length })}
+              </p>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}

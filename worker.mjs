@@ -196,13 +196,54 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+function json(response) {
+  response.headers.set("content-type", "application/json");
+  response.headers.set("cache-control", "no-store");
+  return response;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
-    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    const contact = env.DB;
+const { pathname } = new URL(request.url);
+if (pathname === "/api/_site/contact" || pathname === "/api/_site/events") {
+  if (request.method === "GET") return Response.redirect(new URL("/contact/", request.url).toString(), 303);
+  if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "GET, POST" } });
+  let body;
+  try { body = await request.json(); } catch { return json(new Response(JSON.stringify({ ok: false, error: "invalid_json" }), { status: 400 })); }
+  if (!body || typeof body !== "object") return json(new Response(JSON.stringify({ ok: false, error: "invalid_body" }), { status: 400 }));
+  try {
+    if (pathname === "/api/_site/contact") {
+      const email = String(body.email ?? "").trim();
+      const message = String(body.message ?? "").trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message || message.length > 20000) {
+        return json(new Response(JSON.stringify({ ok: false, error: "invalid_message" }), { status: 400 }));
+      }
+      await contact.prepare("INSERT INTO contact_messages (id, email, message, created_at) VALUES (?, ?, ?, ?)")
+        .bind(crypto.randomUUID(), email.slice(0, 400), message, new Date().toISOString()).run();
+      return json(new Response(JSON.stringify({ ok: true })));
+    }
+    // /api/_site/events: aggregate mode. The kit sends one {name, path, props, sid};
+    // sid (and any attempt_id inside props) never persists here.
+    const name = String(body.name ?? "").slice(0, 100);
+    const path = String(body.path ?? "").slice(0, 400);
+    let props = body.props;
+    if (props == null || typeof props !== "object" || Array.isArray(props)) props = {};
+    else props = Object.fromEntries(Object.entries(props).slice(0, 40).map(([k, v]) => [String(k).slice(0, 100), typeof v === "string" ? v.slice(0, 500) : v]));
+    delete props.sid; delete props.attempt_id;
+    if (name) await contact.prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?, ?, ?, ?)")
+      .bind(name, path, JSON.stringify(props), new Date().toISOString()).run();
+    return json(new Response(JSON.stringify({ ok: true })));
+  } catch (error) {
+    console.warn(`api-store-failed:${pathname}:${error?.message ?? error}`);
+    return json(new Response(JSON.stringify({ ok: false, error: "storage" }), { status: 500 }));
+  }
+}
+const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);

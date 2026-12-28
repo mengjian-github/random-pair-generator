@@ -1,54 +1,100 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Words the site's own code writes for visitors. Pages pass uiStringsFor(language)
+// to client components; this module imports nothing from site-config.
 
-/** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+  toolLabel: "Random pair generator",
+  modeLabel: "How to pair",
+  modeOneList: "One list",
+  modeTwoLists: "Two lists",
+  rosterLabel: "Names — one per line",
+  rosterPlaceholder: "Ada\nBen\nCara\nDan",
+  listBLabel: "List B — one per line (optional: fill to match two lists)",
+  listAHeading: "List A",
+  listBHeading: "List B",
+  listBPlaceholder: "Starter 1\nStarter 2",
+  exclusionsLabel: "Keep-apart pairs, one per line (e.g. Bea – Sol)",
+  exclusionsPlaceholder: "Bea – Sol",
+  lockedLabel: "Locked pairs, one per line (e.g. Ana – Ben)",
+  lockedPlaceholder: "Ana – Ben",
+  roundsLabel: "Rounds",
+  oddLabel: "Odd person",
+  oddBye: "Rotating bye",
+  oddTrio: "Trio",
+  generate: "Generate pairs",
+  generateAgain: "Generate again",
+  notReadyHint: "Type or paste some names first.",
+  optionsLabel: "Keep-apart and locked pairs",
+  copy: "Copy pairs",
+  copied: "Copied",
+  print: "Print",
+  downloadCsv: "Download CSV",
+  reset: "Clear all",
+  resultLabel: "Numbered pairs",
+  pairsSummary: "{pairs} unique pairs across {rounds} rounds",
+  byesSummary: "{byes} byes, all different",
+  roundHeading: "Round {n}",
+  byeWord: "Bye",
+  byeNote: "sits out this round",
+  trioWord: "Trio",
+  working: "Shuffling…",
+  resultEmpty: "",
+  errorConflict: "There is a conflict: {a} – {b} is on both the keep-apart and locked lists. Remove it from one list and generate again.",
+  errorNoNames: "No names found — paste one name per line.",
+  errorTooFew: "At least 2 names are needed to make a pair.",
+  errorBadRounds: "Rounds must be a whole number from 1 to 20.",
+  errorGeneric: "Something went wrong. Your names are still here — press Generate again.",
+  menuLabel: "Menu",
+  closeMenuLabel: "Close menu",
+  skipToContent: "Skip to content",
+  skipToTool: "Skip to the generator",
+  sample: "Try a sample",
+  sampleNote: "Sample roster loaded (8 demo names). Edit any name, then press Generate pairs.",
+  statusIdle: "Paste or edit a list to begin.",
+  statusReady: "{count} names ready — press Generate pairs.",
+  statusTwoLists: "{a} on list A, {b} on list B.",
+  statusWorking: "Shuffling the pairs…",
+  namesCount: "{count} names",
+  remainderLabel: "Unmatched on List A",
+  remainderSummary: "{count} left over in the remainder",
+  roundsWord: "Rounds",
+  resultTitle: "This week's pairs",
+  listALabel: "List A — one per line",
+  emptyRoster: "Ada\nBen\nCara\nDan",
+  footerTagline: "Free pairs, no sign-up. Lists stay in your browser.",
+  footerLegal: "Policies",
+  footerTool: "The generator",
+  contactNameLabel: "Your name (optional)",
+  contactEmailLabel: "Email for the reply",
+  contactTopicLabel: "Topic (optional)",
+  contactTopicFeedback: "Feedback",
+  contactTopicBug: "Something is broken",
+  contactTopicOther: "Something else",
+  contactMessageLabel: "Message",
+  contactSubmit: "Send message",
+  contactSending: "Sending…",
+  contactStored: "Your message has been stored. Thank you.",
+  contactFailed: "We could not store your message just now. Please try again.",
+  swapLists: "Swap lists",
+  editInputs: "Edit inputs",
+  closingCta: "Make this week's pairs",
+  backToTool: "Open the pair generator",
+};
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
-/** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
   const code = (language || "").trim().toLowerCase();
   const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
 export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
   return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }
