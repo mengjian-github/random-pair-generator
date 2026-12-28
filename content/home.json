@@ -18,23 +18,19 @@
       "steps": [
         {
           "title": "Start with your own list",
-          "body": "The list starts empty so the place to enter names is obvious. Type one person per line or paste straight from a spreadsheet column or class register. Blank lines and stray spaces around a name are cleaned up before counting, and the live total tells you at a glance whether everyone arrived. If you only want to explore first, Try sample loads a worked roster you can replace."
+          "body": "Type one person per line or paste straight from a spreadsheet column — blank lines and stray spaces are cleaned up, and Try sample loads a worked roster to explore."
         },
         {
           "title": "Pick one list or two",
-          "body": "A single list pairs people from the same pool for discussion partners, lab benches or workshop exercises. Two-list matching pairs everyone in column A with someone in column B, which suits mentors and new starters or questions and answer cards. Choose how many rounds you need and any rules that must hold before you press Generate pairs."
+          "body": "Choose one list to pair from a single pool, or two lists to match everyone in A with someone in B, set the rounds, then press Generate pairs."
         },
         {
           "title": "Read the numbered pairs",
-          "body": "Results appear immediately as numbered pairs, one pair per line, so pair 1 knows it is pair 1 without searching a diagram. When one extra person remains, the odd-person rule you chose decides whether that person takes a rotating bye or joins a trio. Screen readers receive a polite status announcement when fresh results are ready."
+          "body": "Numbered pairs appear immediately, one per line; when one person is left over, your odd-person rule gives them a rotating bye or joins a trio."
         },
         {
           "title": "Keep or clear the board",
-          "body": "Clear all empties the workspace in one step when the lesson ends. Between rounds you can reshuffle for a fresh draw, add or remove names, or move straight into printing and exporting. The workspace stacks cleanly on a narrow phone screen and sits side by side with the results on a desktop."
-        },
-        {
-          "title": "A worked check you can verify by eye",
-          "body": "Suppose your practice list holds Bea, Sol, Micah, June, Omar and Tess, and Bea must stay apart from Sol. After you add that exclusion and generate, scan the result lines once: wherever Bea's name appears, Sol is not beside it, and neither is left off the board. Run the same draw three times and the partner next to Bea may change while that one rule holds every time. Giving a class a quick check they can perform themselves makes the draw easier to accept than a black-box claim."
+          "body": "Reshuffle for a fresh draw between rounds, or clear the board in one step when the session ends."
         }
       ]
     },
@@ -45,138 +41,19 @@
       "steps": [
         {
           "title": "Keep specific people apart",
-          "body": "Some pairings simply should not happen, whether two lab partners clash or a mentor is already assigned elsewhere. Add those pairings to the exclusion list and every candidate draw is tested against them. A name appearing in an exclusion still pairs normally with other people; only the combinations you ruled out are kept off the board."
+          "body": "List pairings that must never happen (for example “Ana – Ben”) under More options, and every draw is tested against them."
         },
         {
           "title": "Lock pairs when shuffling",
-          "body": "When a partnership already works and should survive the next shuffle, lock pairs you want to keep together. The locked pair stays matched as one unit while everyone else is redrawn around them. Locked pairs also count toward the pairing rules, so locking two people together never forces a third partner onto them or breaks a separate exclusion."
+          "body": "Lock a partnership that must survive the next shuffle, and it stays matched while everyone else is redrawn."
         },
         {
           "title": "Avoid repeat partners",
-          "body": "For partner rotation over several lessons or workshop stations, ask for multiple rounds and nobody draws the same partner twice until repeat-free combinations run out. Every round is checked as a whole schedule rather than drawn blind one round at a time, which prevents a late round from being forced into a repeat."
+          "body": "Multiple rounds never repeat a partner until repeat-free combinations run out — every round is checked as one schedule."
         },
         {
           "title": "Get a reason, not silent relaxation",
-          "body": "Suppose you lock Ana with Ben while also listing Ana and Ben as a keep-apart pairing, or lock Ana with Ben and Ana with Cara in the same single round. No arrangement can satisfy both rules. The generator shows no pairs in that case, names the conflicting rules and suggests removing or changing the specific lock or exclusion that causes the clash."
-        }
-      ]
-    },
-    {
-      "id": "two-lists",
-      "title": "Matching A and B lists",
-      "body": "Two-list mode draws partners between two separate groups, such as staff and students or two halves of a training room, rather than mixing everyone into one pool.",
-      "steps": [
-        {
-          "title": "Cross-group matching examples",
-          "body": "Put mentors in list A and new starters in list B so nobody is paired with another mentor. Put discussion questions in list A and student names in list B when each question should land with a different person. Each result line still carries a clear pair number alongside the matched A and B names."
-        },
-        {
-          "title": "When list A and list B differ in size",
-          "body": "Real classes rarely divide into two perfectly equal queues. If list A has twelve people and list B has ten, two people in list A cannot have a distinct partner from list B in one round. Set how remainders are handled, and the tool applies that rule openly rather than dropping names or repeating a partner without telling you."
-        }
-      ]
-    },
-    {
-      "id": "odd-numbers",
-      "title": "Odd numbers: byes and trios",
-      "body": "An odd headcount needs one person left over. Choose a rotating bye when someone should sit out a round or a trio when nobody should sit out at all.",
-      "steps": [
-        {
-          "title": "How a rotating bye behaves",
-          "body": "A rotating bye moves to a different person each round instead of leaving the same student watching from the side every time. Across five rounds for five people, each person takes exactly one bye, which the table records alongside other round counts. Pairings still avoid repeats while byes move around the circle."
-        },
-        {
-          "title": "Choosing a trio instead",
-          "body": "A trio joins one extra person to a pair for that round only, keeping everyone active when sitting out would mean missing instructions or leaving equipment idle. Use a trio for hands-on tasks with shared materials and a bye for timed speaking drills where two-person conversation is the whole point. The remainder rule is part of the constraint check, never an afterthought."
-        }
-      ],
-      "table": {
-        "caption": "Unique-pair capacity and round checks for common roster sizes",
-        "columns": [
-          "Roster setup",
-          "Per-round output",
-          "Rotation capacity"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "6 people",
-              "3 pairs",
-              "5 rounds give 15 unique pairs"
-            ],
-            "status": "working",
-            "recordKey": "six-five-rounds",
-            "observedAt": "2026-12-28"
-          },
-          {
-            "cells": [
-              "5 people, rotating bye",
-              "2 pairs and 1 bye",
-              "5 rounds give 5 different people on bye"
-            ],
-            "status": "working",
-            "recordKey": "five-byes-check",
-            "observedAt": "2026-12-28"
-          },
-          {
-            "cells": [
-              "4 people",
-              "2 pairs",
-              "3 rounds give 6 unique pairs"
-            ],
-            "status": "working",
-            "recordKey": "four-three-rounds",
-            "observedAt": "2026-12-28"
-          },
-          {
-            "cells": [
-              "8 people",
-              "4 pairs",
-              "7 rounds give 28 unique pairs"
-            ],
-            "status": "working",
-            "recordKey": "eight-seven-rounds",
-            "observedAt": "2026-12-28"
-          }
-        ],
-        "lastCheckedAt": "2026-12-28"
-      }
-    },
-    {
-      "id": "fairness-method",
-      "title": "Randomness you can defend",
-      "body": "A random partner generator earns trust when the shuffle is genuinely unpredictable and the rotation arithmetic adds up. Both matter when a class asks whether the draw was fair.",
-      "steps": [
-        {
-          "title": "Cryptographic randomness",
-          "body": "Shuffles draw on the browser's cryptographic randomness through the Web Crypto interface rather than a basic pseudo-random shortcut. [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/window.crypto.getRandomValues) describes how getRandomValues fills an array with cryptographically strong random values. That gives each unconstrained shuffle an unpredictable starting order before constraints are applied."
-        },
-        {
-          "title": "Circle method for round robin",
-          "body": "For unconstrained multi-round draws, partner rotation uses the circle method: fix one position, rotate the remaining names around it, and pair across the line of symmetry. This is the standard round robin scheduling idea. Six people produce three pairs per round and fifteen distinct pairings overall, so five repeat-free rounds use the entire schedule of possible partners."
-        },
-        {
-          "title": "When fresh partners run out",
-          "body": "Every roster has a finite number of distinct two-person combinations, and keep-apart or exclusion rules reduce that number further. Once your requested round count goes beyond what the remaining rules can supply without repeating a partner, the request is impossible as stated. Instead of slipping an old pairing into the last round and hoping nobody notices, the generator flags the shortfall and points you toward asking for fewer rounds or revising the restrictions that removed workable combinations."
-        }
-      ]
-    },
-    {
-      "id": "classroom-workshops",
-      "title": "Built for classrooms and workshops",
-      "body": "Teachers and session leaders use pair work to get everyone speaking quickly, not to spend ten minutes drawing names from a hat.",
-      "steps": [
-        {
-          "title": "Weekly classroom routines",
-          "body": "In a classroom, think-pair-share, peer editing and vocabulary practice all depend on fresh partners each week. Keep your exclusions for students who distract each other, lock pairs that support a struggling reader with a steady partner and run a new draw each Monday. Numbered pairs double as table numbers when you want fast seating."
-        },
-        {
-          "title": "Workshops, clubs and training",
-          "body": "A workshop leader running round-robin discussion stations needs partner rotation that does not strand latecomers into repeat conversations. Two-list matching pairs facilitators with small tables or pairs newcomers with returning members. Because there is no sign-in step or usage counter cutting you off mid-session, you can rerun a draw the moment the room changes."
-        },
-        {
-          "title": "Preparing for absences and late arrivals",
-          "body": "Check the day's register before you draw rather than pairing first and patching gaps afterwards. Delete absent students from the pasted list so nobody gets matched with an empty chair, then generate once for the group actually in the room. If a latecomer walks in during the first activity, add their name at the end of the list and run a fresh draw with keep-apart rules intact. Keeping a clean master copy of the class list in your own document makes weekly pasting a ten-second job."
+          "body": "When two rules cannot both hold, the generator shows no pairs and names the conflict — [the FAQ](#faq) explains each rule in depth."
         }
       ]
     },
