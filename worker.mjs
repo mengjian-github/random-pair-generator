@@ -223,9 +223,9 @@ if (pathname === "/api/_site/contact" || pathname === "/api/_site/events") {
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message || message.length > 20000) {
         return json(new Response(JSON.stringify({ ok: false, error: "invalid_message" }), { status: 400 }));
       }
-      await contact.prepare("INSERT INTO contact_messages (id, email, message, created_at) VALUES (?, ?, ?, ?)")
+      await contact.prepare("INSERT INTO shipsite_contact_messages (id, email, message, created_at) VALUES (?, ?, ?, ?)")
         .bind(crypto.randomUUID(), email.slice(0, 400), message, new Date().toISOString()).run();
-      return json(new Response(JSON.stringify({ ok: true })));
+      return json(new Response(JSON.stringify({ ok: true, stored: true })));
     }
     // /api/_site/events: aggregate mode. The kit sends one {name, path, props, sid};
     // sid (and any attempt_id inside props) never persists here.

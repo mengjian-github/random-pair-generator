@@ -6,620 +6,254 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Random Pair Generator – Free Pairs, No Sign-Up",
-    "description": "Random Pair Generator builds free numbered pairs in seconds. Exclude pairings, lock pairs, rotate partners across rounds and export safely, with no sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Pair Generator",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "5818d40654c021651cf94b2d429a65c8f94b563fdf62a5d018d34ad646104929",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:4de9bf89df379c257919cdfa5a59e522610e4eea90ac3638866dd8350237c9c9",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Random Pair Generator – Support and Feedback",
-    "description": "Contact Random Pair Generator through the site message form for pairing bugs, feature requests, export problems and privacy requests.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact Random Pair Generator – Support and Feedback",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "7645fd4597790721918ce59bb92e7eac881d9fa7f6d5d188a320130ef25ec9a3",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:002eba29df4e9b386285f6bbbe3dcc149e98539e8cd04245e0af65459e90fe97",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Random Pair Generator Privacy Policy",
-    "description": "How Random Pair Generator keeps name lists local in your browser, handles contact messages and protects exported CSV files.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Random Pair Generator Privacy Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "2f5da40e828146df8d2edeee929cccc2c7a3ce679e5635e16a49c3f00707ee8a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:9236db35253e54e661f750d70c82c664aac57e9918c2a4d4750fce847e6a8612",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Random Pair Generator Terms of Use",
-    "description": "Terms for using Random Pair Generator, including free local use, pairing rules, acceptable use and limits of liability.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Random Pair Generator Terms of Use",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6153de68e681f64c57c17052f3e3bab88e4e47643d5514bf7a1ed252a0311d71",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:4279f1e1d48d0309901abb304748859c14c3f4a5d9d7b86e88bf4727078e3063",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Random Pair Generator Cookie Policy",
-    "description": "Random Pair Generator needs no cookies to pair names. Learn what cookies and browser storage mean on this site.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Random Pair Generator Cookie Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5d8688e0c64432dcd38d8fe4b31276122b4a711745c9fe7a9595128c6268f885",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:edb2e05b027f76a5f356797af6fe826d8084e7363776aa6d0c8fb303052c7751",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Random Pair Generator – Free Pairs, No Sign-Up",
+      "description": "Random Pair Generator builds free numbered pairs in seconds. Exclude pairings, lock pairs, rotate partners across rounds and export safely, with no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Pair Generator",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "5818d40654c021651cf94b2d429a65c8f94b563fdf62a5d018d34ad646104929",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:4de9bf89df379c257919cdfa5a59e522610e4eea90ac3638866dd8350237c9c9",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Random Pair Generator – Support and Feedback",
+      "description": "Contact Random Pair Generator through the site message form for pairing bugs, feature requests, export problems and privacy requests.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact Random Pair Generator – Support and Feedback",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7645fd4597790721918ce59bb92e7eac881d9fa7f6d5d188a320130ef25ec9a3",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:002eba29df4e9b386285f6bbbe3dcc149e98539e8cd04245e0af65459e90fe97",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Random Pair Generator Privacy Policy",
+      "description": "How Random Pair Generator keeps name lists local in your browser, handles contact messages and protects exported CSV files.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Random Pair Generator Privacy Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2f5da40e828146df8d2edeee929cccc2c7a3ce679e5635e16a49c3f00707ee8a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9236db35253e54e661f750d70c82c664aac57e9918c2a4d4750fce847e6a8612",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Random Pair Generator Terms of Use",
+      "description": "Terms for using Random Pair Generator, including free local use, pairing rules, acceptable use and limits of liability.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Random Pair Generator Terms of Use",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6153de68e681f64c57c17052f3e3bab88e4e47643d5514bf7a1ed252a0311d71",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4279f1e1d48d0309901abb304748859c14c3f4a5d9d7b86e88bf4727078e3063",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Random Pair Generator Cookie Policy",
+      "description": "Random Pair Generator needs no cookies to pair names. Learn what cookies and browser storage mean on this site.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Random Pair Generator Cookie Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5d8688e0c64432dcd38d8fe4b31276122b4a711745c9fe7a9595128c6268f885",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:edb2e05b027f76a5f356797af6fe826d8084e7363776aa6d0c8fb303052c7751",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    }
+  ],
   "nav": [
-  {
-    "label": "Pair Generator",
-    "href": "/"
-  }
-],
+    {
+      "label": "Pair Generator",
+      "href": "/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#fbf6ed",
-  "surface": "#ffffff",
-  "text": "#1a2745",
-  "accent": "#0e7b3b",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "how-it-works",
-    "constraints",
-    "two-lists",
-    "odd-numbers",
-    "fairness-method",
-    "classroom-workshops",
-    "export-print",
-    "privacy",
-    "closing-pairs"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 66,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#fbf6ed",
     "surface": "#ffffff",
     "text": "#1a2745",
     "accent": "#0e7b3b",
-    "secondary": "#142b52",
-    "gradient": {
-      "angle": 150,
-      "from": "#dfe7d8",
-      "to": "#b4d1b8"
-    },
-    "font": "'Public Sans','Segoe UI',sans-serif",
-    "headingFont": "'Lexend','Trebuchet MS',sans-serif"
+    "font": "system-ui, sans-serif"
   },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "statusStrip": "",
-    "input": "",
-    "primary": "",
-    "secondary": "",
-    "steps": "",
-    "cards": "",
-    "table": "",
-    "media": "",
-    "form": "",
-    "actions": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.05,
-      "section": 1.1
-    },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 0.9,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Every rule kept, every pair random.",
-    "lede": "Paste your roster and get numbered pairs that keep exclusions, locks, no-repeat rounds and odd byes — free and private in your browser."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "how-it-works",
+      "constraints",
+      "two-lists",
+      "odd-numbers",
+      "fairness-method",
+      "classroom-workshops",
+      "export-print",
+      "privacy",
+      "closing-pairs"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 66,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#fbf6ed",
+      "surface": "#ffffff",
+      "text": "#1a2745",
+      "accent": "#0e7b3b",
+      "secondary": "#142b52",
+      "gradient": {
+        "angle": 150,
+        "from": "#dfe7d8",
+        "to": "#b4d1b8"
       },
-      {
-        "type": "stack",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "一行紧凑 Lexend 题名 'Random Pair Generator' 贴内容左缘，无导语无眉标无徽章无图片",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "配对工作台：一块有边界的白色工作台横贯内容宽；生成前名单输入井占满整卡（空名单框、实时人数、Try sample、唯一实",
-            "capability": "pair-generator",
-            "motion": "编号配对行自左依次落位，80ms 交错，一次性；reduced-motion 下直接呈现"
-          },
-          {
-            "type": "statusStrip",
-            "variant": "贴工作台底边的一行 role=status 活文本：空闲报 'Paste a roster to begin'，冲突转深"
-          },
-          {
-            "type": "prose",
-            "variant": "短答一段，行宽 66 字符，工具正下方",
-            "source": "how-it-works",
-            "emphasis": "lead"
-          },
-          {
-            "type": "steps",
-            "variant": "普通数字与正文同字号绿色，标题在上一句在下，不用零填充编号",
-            "source": "how-it-works"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "steps",
-                    "source": "constraints"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "steps",
-                    "source": "two-lists"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "table",
-                "variant": "表头下一条 2px 墨线，偶行浅暖底，数字等宽右对齐；手机重排为带标签行卡，绝不横滚",
-                "source": "odd-numbers",
-                "mobilePresentation": "cards"
-              },
-              {
-                "type": "steps",
-                "source": "odd-numbers"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "steps",
-                    "source": "fairness-method"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "steps",
-                    "source": "export-print"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "steps",
-                    "source": "classroom-workshops"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "栏宽配对行母题插图，无框不描边，小字图注在图下，左缘与所在栏对齐",
-                    "source": "classroom-workshops"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "cards",
-            "variant": "无框定义行：标题在上一句正文在下，'不上传'在此只说一次",
-            "source": "privacy"
-          },
-          {
-            "type": "actions",
-            "variant": "深蓝收尾带上一条带下划线的绿色工具动词 'Make this week's pairs'，链到本页 #tool，可点区",
-            "source": "closing-pairs"
-          }
-        ]
+      "font": "'Public Sans','Segoe UI',sans-serif",
+      "headingFont": "'Lexend','Trebuchet MS',sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "statusStrip": "",
+      "input": "",
+      "primary": "",
+      "secondary": "",
+      "steps": "",
+      "cards": "",
+      "table": "",
+      "media": "",
+      "form": "",
+      "actions": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.05,
+        "section": 1.1
       },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.9,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "一行紧凑题名 'Contact Random Pair Generator' 贴内容左缘",
-              "emphasis": "lead"
-            },
-            {
-              "type": "row",
-              "children": [
-                {
-                  "type": "group",
-                  "span": 6,
-                  "children": [
-                    {
-                      "type": "cards",
-                      "variant": "无框定义行：标题在上一句正文在下",
-                      "source": "what-to-write-about"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "cards",
-              "variant": "无框定义行，与上方同一样式",
-              "source": "how-to-send"
-            },
-            {
-              "type": "cards",
-              "variant": "无框定义行，安静一档的墨色",
-              "source": "what-we-cannot-help-with"
-            },
-            {
-              "type": "actions",
-              "variant": "一条带下划线的绿色工具动词 'Make random pairs on the home page'，链到首页 #too"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Every rule kept, every pair random.",
+      "lede": "Paste your roster and get numbered pairs that keep exclusions, locks, no-repeat rounds and odd byes — free and private in your browser."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "一行紧凑题名 'Privacy Policy' 贴内容左缘",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "variant": "正文列宽受控",
-              "source": "local-processing"
-            },
-            {
-              "type": "cards",
-              "variant": "无框定义行",
-              "source": "local-processing"
-            },
-            {
-              "type": "prose",
-              "source": "exports-and-printing"
-            },
-            {
-              "type": "cards",
-              "source": "exports-and-printing"
-            },
-            {
-              "type": "prose",
-              "source": "contact-form-data"
-            },
-            {
-              "type": "cards",
-              "source": "contact-form-data"
-            },
-            {
-              "type": "prose",
-              "source": "related-policies"
-            },
-            {
-              "type": "actions",
-              "variant": "一条带下划线的工具动词 'Return to the pair generator'，链到首页 #tool"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "一行紧凑题名 'Terms of Use' 贴内容左缘",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "source": "the-service"
-            },
-            {
-              "type": "cards",
-              "source": "the-service"
-            },
-            {
-              "type": "prose",
-              "source": "your-responsibility"
-            },
-            {
-              "type": "cards",
-              "source": "your-responsibility"
-            },
-            {
-              "type": "prose",
-              "source": "warranties-and-liability"
-            },
-            {
-              "type": "cards",
-              "source": "warranties-and-liability"
-            },
-            {
-              "type": "prose",
-              "source": "changes-and-contact"
-            },
-            {
-              "type": "actions",
-              "variant": "一条带下划线的工具动词 'Start pairing names'，链到首页 #tool"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "一行紧凑题名 'Cookie Policy' 贴内容左缘",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "source": "tool-without-cookies"
-            },
-            {
-              "type": "cards",
-              "source": "tool-without-cookies"
-            },
-            {
-              "type": "prose",
-              "source": "cookies-vs-local-storage"
-            },
-            {
-              "type": "cards",
-              "source": "cookies-vs-local-storage"
-            },
-            {
-              "type": "prose",
-              "source": "hosting-and-security"
-            },
-            {
-              "type": "cards",
-              "source": "hosting-and-security"
-            },
-            {
-              "type": "prose",
-              "source": "further-reading"
-            },
-            {
-              "type": "actions",
-              "variant": "一条带下划线的工具动词 'Use the cookie-free pair tool'，链到首页 #tool"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -763,307 +397,697 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑题名 'Contact Random Pair Generator' 贴内容左缘",
+                "emphasis": "lead"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "cards",
+                        "variant": "无框定义行：标题在上一句正文在下",
+                        "source": "what-to-write-about"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "cards",
+                "variant": "无框定义行，与上方同一样式",
+                "source": "how-to-send"
+              },
+              {
+                "type": "cards",
+                "variant": "无框定义行，安静一档的墨色",
+                "source": "what-we-cannot-help-with"
+              },
+              {
+                "type": "actions",
+                "variant": "一条带下划线的绿色工具动词 'Make random pairs on the home page'，链到首页 #too"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑题名 'Privacy Policy' 贴内容左缘",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "variant": "正文列宽受控",
+                "source": "local-processing"
+              },
+              {
+                "type": "cards",
+                "variant": "无框定义行",
+                "source": "local-processing"
+              },
+              {
+                "type": "prose",
+                "source": "exports-and-printing"
+              },
+              {
+                "type": "cards",
+                "source": "exports-and-printing"
+              },
+              {
+                "type": "prose",
+                "source": "contact-form-data"
+              },
+              {
+                "type": "cards",
+                "source": "contact-form-data"
+              },
+              {
+                "type": "prose",
+                "source": "related-policies"
+              },
+              {
+                "type": "actions",
+                "variant": "一条带下划线的工具动词 'Return to the pair generator'，链到首页 #tool"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑题名 'Terms of Use' 贴内容左缘",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "the-service"
+              },
+              {
+                "type": "cards",
+                "source": "the-service"
+              },
+              {
+                "type": "prose",
+                "source": "your-responsibility"
+              },
+              {
+                "type": "cards",
+                "source": "your-responsibility"
+              },
+              {
+                "type": "prose",
+                "source": "warranties-and-liability"
+              },
+              {
+                "type": "cards",
+                "source": "warranties-and-liability"
+              },
+              {
+                "type": "prose",
+                "source": "changes-and-contact"
+              },
+              {
+                "type": "actions",
+                "variant": "一条带下划线的工具动词 'Start pairing names'，链到首页 #tool"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑题名 'Cookie Policy' 贴内容左缘",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "tool-without-cookies"
+              },
+              {
+                "type": "cards",
+                "source": "tool-without-cookies"
+              },
+              {
+                "type": "prose",
+                "source": "cookies-vs-local-storage"
+              },
+              {
+                "type": "cards",
+                "source": "cookies-vs-local-storage"
+              },
+              {
+                "type": "prose",
+                "source": "hosting-and-security"
+              },
+              {
+                "type": "cards",
+                "source": "hosting-and-security"
+              },
+              {
+                "type": "prose",
+                "source": "further-reading"
+              },
+              {
+                "type": "actions",
+                "variant": "一条带下划线的工具动词 'Use the cookie-free pair tool'，链到首页 #tool"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑 Lexend 题名 'Random Pair Generator' 贴内容左缘，无导语无眉标无徽章无图片",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "配对工作台：一块有边界的白色工作台横贯内容宽；生成前名单输入井占满整卡（空名单框、实时人数、Try sample、唯一实",
+                "capability": "pair-generator",
+                "motion": "编号配对行自左依次落位，80ms 交错，一次性；reduced-motion 下直接呈现"
+              },
+              {
+                "type": "statusStrip",
+                "variant": "贴工作台底边的一行 role=status 活文本：空闲报 'Paste a roster to begin'，冲突转深"
+              },
+              {
+                "type": "prose",
+                "variant": "短答一段，行宽 66 字符，工具正下方",
+                "source": "how-it-works",
+                "emphasis": "lead"
+              },
+              {
+                "type": "steps",
+                "variant": "普通数字与正文同字号绿色，标题在上一句在下，不用零填充编号",
+                "source": "how-it-works"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "steps",
+                        "source": "constraints"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "steps",
+                        "source": "two-lists"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "stack",
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "表头下一条 2px 墨线，偶行浅暖底，数字等宽右对齐；手机重排为带标签行卡，绝不横滚",
+                    "source": "odd-numbers",
+                    "mobilePresentation": "cards"
+                  },
+                  {
+                    "type": "steps",
+                    "source": "odd-numbers"
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "steps",
+                        "source": "fairness-method"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "steps",
+                        "source": "export-print"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 7,
+                    "children": [
+                      {
+                        "type": "steps",
+                        "source": "classroom-workshops"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "span": 5,
+                    "children": [
+                      {
+                        "type": "media",
+                        "variant": "栏宽配对行母题插图，无框不描边，小字图注在图下，左缘与所在栏对齐",
+                        "source": "classroom-workshops"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "cards",
+                "variant": "无框定义行：标题在上一句正文在下，'不上传'在此只说一次",
+                "source": "privacy"
+              },
+              {
+                "type": "actions",
+                "variant": "深蓝收尾带上一条带下划线的绿色工具动词 'Make this week's pairs'，链到本页 #tool，可点区",
+                "source": "closing-pairs"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "pair-generator",
-    "title": "Random Pair Generator",
-    "jtbd": "Turn a pasted roster into numbered pairs obeying keep-apart pairs, locked pairs, no-repeat rounds, two-list matching and odd bye or trio rules, checked exhaustively; when rules conflict, name the conflict and a fix and show no pairs.",
-    "inputs": [
-      {
-        "id": "roster",
-        "kind": "text",
-        "label": "Names — one per line",
-        "placeholder": "Ada Ben Cara Dan",
-        "required": true,
-        "multiline": true,
-        "typical": {
+    {
+      "id": "pair-generator",
+      "title": "Random Pair Generator",
+      "jtbd": "Turn a pasted roster into numbered pairs obeying keep-apart pairs, locked pairs, no-repeat rounds, two-list matching and odd bye or trio rules, checked exhaustively; when rules conflict, name the conflict and a fix and show no pairs.",
+      "inputs": [
+        {
+          "id": "roster",
           "kind": "text",
-          "profile": "a class or workshop roster of 4–40 names, one per line, pasted from a spreadsheet column"
-        }
-      },
-      {
-        "id": "list-b",
-        "kind": "text",
-        "label": "List B — for two-list matching",
-        "placeholder": "Starter 1 Starter 2",
-        "multiline": true,
-        "typical": {
+          "label": "Names — one per line",
+          "placeholder": "Ada Ben Cara Dan",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "a class or workshop roster of 4–40 names, one per line, pasted from a spreadsheet column"
+          }
+        },
+        {
+          "id": "list-b",
           "kind": "text",
-          "profile": "5–20 names; when present the tool matches list A across to list B"
+          "label": "List B — for two-list matching",
+          "placeholder": "Starter 1 Starter 2",
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "5–20 names; when present the tool matches list A across to list B"
+          }
+        },
+        {
+          "id": "exclusions",
+          "kind": "text",
+          "label": "Keep-apart pairs, one per line (e.g. Bea – Sol)",
+          "multiline": true
+        },
+        {
+          "id": "locked-pairs",
+          "kind": "text",
+          "label": "Locked pairs, one per line (e.g. Ana – Ben)",
+          "multiline": true
+        },
+        {
+          "id": "rounds",
+          "kind": "number",
+          "label": "Rounds"
+        },
+        {
+          "id": "odd-handling",
+          "kind": "select",
+          "label": "Odd person",
+          "options": [
+            {
+              "value": "bye",
+              "label": "Rotating bye"
+            },
+            {
+              "value": "trio",
+              "label": "Trio"
+            }
+          ]
         }
+      ],
+      "output": {
+        "label": "Numbered pairs",
+        "description": "A numbered pairs sheet: one line per pair in the form '3. June & Omar', grouped by round with a 'Round n' heading and a summary line ('15 unique pairs across 5 rounds', or '5 byes, all different'). Od"
       },
-      {
-        "id": "exclusions",
-        "kind": "text",
-        "label": "Keep-apart pairs, one per line (e.g. Bea – Sol)",
-        "multiline": true
-      },
-      {
-        "id": "locked-pairs",
-        "kind": "text",
-        "label": "Locked pairs, one per line (e.g. Ana – Ben)",
-        "multiline": true
-      },
-      {
-        "id": "rounds",
-        "kind": "number",
-        "label": "Rounds"
-      },
-      {
-        "id": "odd-handling",
-        "kind": "select",
-        "label": "Odd person",
-        "options": [
-          {
-            "value": "bye",
-            "label": "Rotating bye"
+      "acceptance": [
+        {
+          "id": "six-five-rounds",
+          "given": {
+            "roster": "Bea\nSol\nMicah\nJune\nOmar\nTess",
+            "rounds": "5"
           },
-          {
-            "value": "trio",
-            "label": "Trio"
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Round 5"
+            },
+            {
+              "kind": "contains",
+              "value": "15 unique pairs"
+            },
+            {
+              "kind": "contains",
+              "value": "Tess"
+            }
+          ]
+        },
+        {
+          "id": "five-byes",
+          "given": {
+            "roster": "Ada\nBen\nCara\nDan\nEve",
+            "rounds": "5",
+            "odd-handling": "bye"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Bye"
+            },
+            {
+              "kind": "contains",
+              "value": "Eve"
+            },
+            {
+              "kind": "contains",
+              "value": "all different"
+            }
+          ]
+        },
+        {
+          "id": "exclusion-kept",
+          "given": {
+            "roster": "Ada\nBen\nCara\nDan",
+            "exclusions": "Ada – Ben"
+          },
+          "expect": [
+            {
+              "kind": "not-contains",
+              "value": "Ada & Ben"
+            },
+            {
+              "kind": "contains",
+              "value": "Dan"
+            }
+          ]
+        },
+        {
+          "id": "conflict-named",
+          "given": {
+            "roster": "Ana\nBen\nCara",
+            "locked-pairs": "Ana – Ben",
+            "exclusions": "Ana – Ben"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "conflict"
+            },
+            {
+              "kind": "not-contains",
+              "value": "&"
+            }
+          ],
+          "expectedState": "error"
+        },
+        {
+          "id": "unequal-two-lists",
+          "given": {
+            "roster": "Mentor A\nMentor B\nMentor C",
+            "list-b": "Starter 1\nStarter 2"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Starter 1"
+            },
+            {
+              "kind": "contains",
+              "value": "remainder"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Names, exclusions and locked pairs are processed with Web Crypto randomness in the visitor's browser and never uploaded, stored or logged."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Turn a pasted roster into numbered pairs obeying keep-apart pairs, locked pairs, no-repeat rounds, two-list matching and odd bye or trio rules, checked exhaustively; when rules conflict, name the conflict and a fix and show no pairs."
     ],
-    "output": {
-      "label": "Numbered pairs",
-      "description": "A numbered pairs sheet: one line per pair in the form '3. June & Omar', grouped by round with a 'Round n' heading and a summary line ('15 unique pairs across 5 rounds', or '5 byes, all different'). Od"
-    },
-    "acceptance": [
-      {
-        "id": "six-five-rounds",
-        "given": {
-          "roster": "Bea\nSol\nMicah\nJune\nOmar\nTess",
-          "rounds": "5"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Round 5"
-          },
-          {
-            "kind": "contains",
-            "value": "15 unique pairs"
-          },
-          {
-            "kind": "contains",
-            "value": "Tess"
-          }
-        ]
-      },
-      {
-        "id": "five-byes",
-        "given": {
-          "roster": "Ada\nBen\nCara\nDan\nEve",
-          "rounds": "5",
-          "odd-handling": "bye"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Bye"
-          },
-          {
-            "kind": "contains",
-            "value": "Eve"
-          },
-          {
-            "kind": "contains",
-            "value": "all different"
-          }
-        ]
-      },
-      {
-        "id": "exclusion-kept",
-        "given": {
-          "roster": "Ada\nBen\nCara\nDan",
-          "exclusions": "Ada – Ben"
-        },
-        "expect": [
-          {
-            "kind": "not-contains",
-            "value": "Ada & Ben"
-          },
-          {
-            "kind": "contains",
-            "value": "Dan"
-          }
-        ]
-      },
-      {
-        "id": "conflict-named",
-        "given": {
-          "roster": "Ana\nBen\nCara",
-          "locked-pairs": "Ana – Ben",
-          "exclusions": "Ana – Ben"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "conflict"
-          },
-          {
-            "kind": "not-contains",
-            "value": "&"
-          }
-        ],
-        "expectedState": "error"
-      },
-      {
-        "id": "unequal-two-lists",
-        "given": {
-          "roster": "Mentor A\nMentor B\nMentor C",
-          "list-b": "Starter 1\nStarter 2"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Starter 1"
-          },
-          {
-            "kind": "contains",
-            "value": "remainder"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Names, exclusions and locked pairs are processed with Web Crypto randomness in the visitor's browser and never uploaded, stored or logged."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Turn a pasted roster into numbered pairs obeying keep-apart pairs, locked pairs, no-repeat rounds, two-list matching and odd bye or trio rules, checked exhaustively; when rules conflict, name the conflict and a fix and show no pairs."],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "18a20fe9c158b47a106de97d1de2cbaa826ddfa3b57a9efcf12ed955305ee057",
   "assetPlan": [
-  {
-    "path": "/images/entities/six-five-rounds.svg",
-    "subject": "6 people",
-    "purpose": "",
-    "alt": "6 people",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "six-five-rounds",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/five-byes-check.svg",
-    "subject": "5 people, rotating bye",
-    "purpose": "",
-    "alt": "5 people, rotating bye",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "five-byes-check",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/four-three-rounds.svg",
-    "subject": "4 people",
-    "purpose": "",
-    "alt": "4 people",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "four-three-rounds",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/eight-seven-rounds.svg",
-    "subject": "8 people",
-    "purpose": "",
-    "alt": "8 people",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "eight-seven-rounds",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/six-five-rounds.svg",
+      "subject": "6 people",
+      "purpose": "",
+      "alt": "6 people",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "six-five-rounds",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/five-byes-check.svg",
+      "subject": "5 people, rotating bye",
+      "purpose": "",
+      "alt": "5 people, rotating bye",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "five-byes-check",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/four-three-rounds.svg",
+      "subject": "4 people",
+      "purpose": "",
+      "alt": "4 people",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "four-three-rounds",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/eight-seven-rounds.svg",
+      "subject": "8 people",
+      "purpose": "",
+      "alt": "8 people",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "eight-seven-rounds",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#FBF6ED;--surface:#FFFFFF;--surface-alt:#F4EDE0;--text:#1A2745;--text-soft:#44506E;--accent:#0E7B3B;--on-accent:#FFFFFF;--secondary:#142B52;--line:#DCCFB4;--radius:14px;--radius-small:9px;}body{background:var(--background);color:var(--text);font-family:'Public Sans','Segoe UI',sans-serif;line-height:1.6;}h1,h2,h3{font-family:'Lexend','Trebuchet MS',sans-serif;font-weight:700;color:var(--text);letter-spacing:-0.01em;}a{color:var(--accent);}",
-  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
+  },
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "pair-generator"
+    "executableCapabilityIds": [
+      "pair-generator"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Random Pair Generator",
-        "href": "/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy policy",
-        "href": "/privacy/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Terms of use",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie policy",
-        "href": "/cookies/"
-      }
-    ]
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Random Pair Generator",
+          "href": "/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy policy",
+          "href": "/privacy/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Terms of use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Random Pair Generator is an independent site run by its owner and is not affiliated with any brand or school platform. Name lists are processed in your browser and are never uploaded.",
+  "analyticsTags": {
+    "ga4": "G-TE10YK6FJV",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "randompairgenerator.net"
+    }
   }
-],
-  "footerNote": "Random Pair Generator is an independent site run by its owner and is not affiliated with any brand or school platform. Name lists are processed in your browser and are never uploaded."
 }
