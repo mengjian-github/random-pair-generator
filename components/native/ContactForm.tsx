@@ -43,7 +43,7 @@ export default function ContactForm({
   }
 
   return (
-    <form className="contact-form" onSubmit={onSubmit} noValidate={false}>
+    <form className="contact-form" data-shipsite-contact onSubmit={onSubmit} noValidate={false}>
       <div className="contact-form__row">
         <label className="field">
           <span className="field__label">{t.contactNameLabel}</span>

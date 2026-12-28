@@ -202,7 +202,7 @@ export function PairGeneratorTool({
       className="pg-tool"
       data-capability={toolId}
       data-operation="pair"
-      data-state={state}
+      data-state={state === "success" ? "result" : state}
       aria-busy={state === "working"}
       role="region"
       aria-label={t.toolLabel}

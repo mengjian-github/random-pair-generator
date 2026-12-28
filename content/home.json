@@ -215,5 +215,48 @@
       "title": "Make this week's pairs",
       "body": "Add your names above and press Generate pairs when you are ready."
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "Is Random Pair Generator really free?",
+      "answer": "Yes. Keep-apart rules, locked pairs, no-repeat rounds, odd-person byes, copying, printing and CSV export are all free, with no account and no daily limit."
+    },
+    {
+      "question": "Do the names I paste leave my browser?",
+      "answer": "No. Names are turned into pairs by code running in the page, so the roster is never uploaded. The site may record an anonymous summary of the job (counts such as how many names and rounds), never the names themselves."
+    },
+    {
+      "question": "What happens when the list has an odd number of people?",
+      "answer": "Choose the odd-person rule before you generate: a rotating bye, where one person sits out each round and nobody sits out twice while rounds allow, or a trio, where three people share one group instead of leaving someone out."
+    },
+    {
+      "question": "Can I pair two different lists, like mentors and new starters?",
+      "answer": "Yes. Switch to two lists and fill List A and List B; each person on List A is matched with one person on List B. When the lists are different sizes, the extras on the longer list are reported as a remainder instead of being silently dropped."
+    },
+    {
+      "question": "What happens if my rules contradict each other?",
+      "answer": "The generator shows no pairs at all, names the clash (for example a pair listed as both locked and kept apart) and tells you which line to change, instead of quietly ignoring one of your rules."
+    },
+    {
+      "question": "Can I use the pairs in a spreadsheet or print them for class?",
+      "answer": "Yes. Copy pairs puts the numbered lines on your clipboard, Print formats only the result for paper, and Download CSV saves a file whose cells are escaped so a name beginning with = or + can never run as a spreadsheet formula."
+    },
+    {
+      "question": "How many rounds can I generate at once?",
+      "answer": "From 1 to 20 rounds in one draw. With no-repeat pairings turned on, the generator plans the whole schedule together, so it stops repeating a partner for as long as the allowed combinations last."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Random Pair Generator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any modern web browser",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
 }
