@@ -39,7 +39,6 @@ export default function PairExampleLoader() {
         detail: { roster: EXAMPLE_ROSTER, exclusions: EXAMPLE_KEEP_APART, rounds: EXAMPLE_ROUNDS, seed: EXAMPLE_SEED },
       }),
     );
-    document.getElementById("tool")?.scrollIntoView({ block: "start", behavior: "smooth" });
   }
 
   return (

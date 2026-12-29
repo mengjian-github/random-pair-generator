@@ -67,6 +67,23 @@ export function PairGeneratorTool({
   const [sampleIndex, setSampleIndex] = useState(0);
   const resultRevision = useRef(0);
   const resultRef = useRef<HTMLDivElement | null>(null);
+  const reveal = useRef<"example" | "generate" | null>(null);
+  useEffect(() => {
+    const output = resultRef.current;
+    const why = reveal.current;
+    if (!why || !result || !output) return;
+    reveal.current = null;
+    if (why === "example") output.focus({ preventScroll: true });
+    const header = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+    const top = Math.max(0, header) + 16;
+    const rect = output.getBoundingClientRect();
+    if (rect.top < top || rect.bottom > window.innerHeight) {
+      window.scrollBy({
+        top: rect.top - top,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    }
+  }, [result]);
   // True only once a visitor's own Generate click has produced a result.
   // The deterministic preset shown on load is never counted as tool usage.
   const userGenerated = useRef(false);
@@ -90,6 +107,10 @@ export function PairGeneratorTool({
     function onLoadExample(event: Event) {
       const detail = (event as CustomEvent<{ roster?: string; exclusions?: string; lockedPairs?: string; rounds?: number; seed?: number }>).detail;
       if (!detail || !detail.roster) return;
+      setMode("oneList");
+      modeTouched.current = true;
+      setOddHandling("bye");
+      setSampleNote(false);
       void runGenerate(detail);
       setRoster(detail.roster);
       setListB("");
@@ -118,6 +139,7 @@ export function PairGeneratorTool({
 
   function invalidatePairs() {
     resultRevision.current += 1;
+    reveal.current = null;
     setResult(null);
     setState("idle");
     setError(null);
@@ -171,7 +193,7 @@ export function PairGeneratorTool({
         rounds: roundsVal,
         keepApart: ka,
         lockedPairs: lp,
-        allowByes: oddHandling === "bye",
+        allowByes: load?.roster !== undefined || oddHandling === "bye",
         noRepeatPairings: true,
         seed: load?.seed,
       });
@@ -181,16 +203,13 @@ export function PairGeneratorTool({
         setResult(null);
         return;
       }
+      reveal.current = load?.roster !== undefined ? "example" : "generate";
       setResult(next);
       setState("success");
       // This result came from a run the visitor started: mark it and record the
       // "used the tool" completion here, in case the kit watcher skipped the flow.
       userGenerated.current = true;
       track("task_complete", { capability: toolId, method: "generate" });
-      requestAnimationFrame(() => {
-        if (revision !== resultRevision.current) return;
-        resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      });
     } catch {
       setError(t.errorGeneric);
       setState("error");
@@ -438,7 +457,7 @@ export function PairGeneratorTool({
       ) : null}
 
       {state === "success" && result ? (
-        <div data-tool-output ref={resultRef} className="pg-result" aria-live="polite">
+        <div data-tool-output ref={resultRef} tabIndex={-1} className="pg-result" aria-live="polite">
           <div className="pg-result-head">
             <div className="pg-result-summaries">
               <p className="pg-result-title">{t.resultTitle}</p>

@@ -651,3 +651,101 @@
 /* Feedback prompt after a real generated result */
 .pg-feedback { font-size: 0.9rem; color: var(--ink-soft, #55524a); margin-block: 12px 0; }
 .pg-feedback a { color: inherit; font-weight: 600; }
+
+/* Keep the jump link first in keyboard order and show it on focus. */
+.site-header > a.skip-link[href="#main"] {
+  position: fixed;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  z-index: 1000;
+}
+.site-header > a.skip-link[href="#main"]:not(:focus) {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.site-header > a.skip-link[href="#main"]:focus {
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: white;
+  color: #12392c;
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* One toolbar for the current count and example. */
+.pg-tool .pg-toolbar { margin-bottom: 14px; }
+.pg-toolbar-side, .pg-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px 20px;
+}
+.pg-tool .pg-toolbar-side { justify-content:flex-start; }
+.pg-tool .pg-count { font-weight: 600; color: var(--text-soft); }
+.pg-tool .pg-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) 1fr;
+  align-items: end;
+  gap: 12px 20px;
+}
+.pg-tool .pg-settings:has(.pg-rules[open]) { grid-template-columns: minmax(0,1fr); }
+.pg-settings .pg-rounds { max-width: 9rem; }
+.pg-tool .pg-rules > summary { min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+.pg-rules-grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
+.pg-primary-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+.pg-tool .pg-result { border-top: 1px solid var(--line); border-radius: 0; padding-inline: 0; }
+.pg-result-head .pg-result-actions { margin:0; }
+.pg-result-summaries p { margin:0; }
+.pg-result-summaries .pg-result-title { font-size:1.25rem; font-weight:700; }
+.pg-tool :is(.pg-result-summary,.pg-count) { color:var(--text-soft); }
+.pg-tool .pg-round { margin-block: 24px 0; }
+.pg-tool .pg-pair-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); }
+.pg-tool .pg-pair-list > li { background:var(--background); min-width:0; }
+.pg-tool .pair-line {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:4px 10px;
+  overflow-wrap:anywhere;
+}
+.pg-tool .pair-amp { color:var(--text-soft); font-weight:400; }
+.pg-tool .bye-pill { font-size:.875rem; padding:1px 8px; border-radius:1rem; background:var(--surface-alt); }
+@media (min-width: 740px) {
+  .pg-tool:not(:has(.pg-rules[open])) {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; column-gap:20px;
+  }
+  .pg-tool:not(:has(.pg-rules[open])) > * { grid-column:1 / -1; }
+  .pg-tool:not(:has(.pg-rules[open])) > .pg-settings { grid-column:1; margin-top:0; }
+  .pg-tool:not(:has(.pg-rules[open])) > .pg-primary-row { grid-column:2; margin:0; }
+}
+@media (max-width: 560px) {
+  .pg-tool .pg-toolbar { margin-bottom:10px; }
+  .pg-tool .pg-toolbar-side { justify-content:space-between; gap:10px; }
+  .pg-tool textarea[data-tool-input="roster"] { min-height:100px; height:calc(4lh + 11px); padding-block:6px; }
+
+  .pg-tool .pg-settings { grid-template-columns:minmax(0,1fr) auto; gap:12px; }
+  .pg-tool .pg-result-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:10px; }
+  .pg-tool .pg-result-actions > button { padding-inline:6px; min-height:44px; }
+  .pg-primary-row > .pg-primary { width:100%; }
+}
+
+@media (max-width: 560px) and (min-height: 700px) {
+  .pg-tool textarea[data-tool-input="roster"] { height:calc(6lh + 11px); }
+}
+@media (min-width: 740px) and (min-height: 780px) {
+  .pg-tool textarea[data-tool-input="roster"] { min-height:calc(8lh + 1.3rem + 3px); }
+}
+@media (min-width: 960px) {
+  .pg-tool:not(:has(.pg-rules[open])) { grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); column-gap:32px; }
+  .pg-tool:not(:has(.pg-rules[open])) > .pg-inputs { grid-column:1; grid-row:2 / 4; margin-bottom:0; align-self:stretch; }
+  .pg-tool:not(:has(.pg-rules[open])) > .pg-settings { grid-column:2; grid-row:2; align-self:start; grid-template-columns:1fr; gap:10px; }
+  .pg-tool:not(:has(.pg-rules[open])) .pg-rounds { max-width:none; }
+  .pg-tool:not(:has(.pg-rules[open])) > .pg-primary-row { grid-column:2; grid-row:3; padding-top:12px; }
+  .pg-tool .pg-primary-row .pg-primary { flex:1 1 auto; }
+  .pg-tool .pg-inputs textarea { flex-grow:1; }
+}
