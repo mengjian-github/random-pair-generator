@@ -151,12 +151,27 @@
       "copyContractRef": "copy:edb2e05b027f76a5f356797af6fe826d8084e7363776aa6d0c8fb303052c7751",
       "verdict": "not_applicable",
       "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/partner-rotation/",
+      "contentKey": "partner-rotation",
+      "role": "tool_adjacent",
+      "title": "Partner Rotation Generator – Fair Rounds, No Repeats",
+      "description": "Generate partner rotations where nobody repeats a partner across rounds. Paste a list, choose your rounds and get a fair schedule with rotating byes.",
+      "index": true,
+      "navLabel": "Partner rotation",
+      "lastModified": "2026-12-29",
+      "canonical": "/partner-rotation/"
     }
   ],
   "nav": [
     {
       "label": "Pair Generator",
       "href": "/"
+    },
+    {
+      "label": "Partner rotation",
+      "href": "/partner-rotation/"
     }
   ],
   "navGroups": [],
@@ -1052,6 +1067,10 @@
         {
           "label": "Random Pair Generator",
           "href": "/"
+        },
+        {
+          "label": "Partner Rotation Generator",
+          "href": "/partner-rotation/"
         }
       ]
     },
