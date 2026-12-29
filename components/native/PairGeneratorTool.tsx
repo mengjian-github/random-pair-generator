@@ -18,6 +18,7 @@ function computePresetResult(roster: string, rounds: number): PairResult | null 
       lockedPairs: [],
       allowByes: true,
       noRepeatPairings: true,
+      seed: 20261228,
     });
     return next.pairs.length ? next : null;
   } catch {
