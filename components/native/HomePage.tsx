@@ -79,6 +79,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <HeroTool id="tool" title={content.h1} intro={content.heroText}>
           <PairGeneratorTool language={config.language ?? "en"} />
         </HeroTool>
+        <div className="container">
+          <p className="related-pages-note">
+            Need several rounds without pairing anybody twice? Use the <a href="/partner-rotation/">Partner Rotation Generator</a>.
+          </p>
+        </div>
         {sections
           .filter((section) => section.id !== "closing-pairs")
           .map((section) => (

@@ -9,19 +9,39 @@ const SECOND_SAMPLE = "June\nOmar\nTess\nBea\nSol\nMicah";
 
 type State = "idle" | "working" | "success" | "error";
 
+function computePresetResult(roster: string, rounds: number): PairResult | null {
+  try {
+    const next = generatePairs(parseNames(roster), [], [], {
+      mode: "oneList",
+      rounds,
+      keepApart: [],
+      lockedPairs: [],
+      allowByes: true,
+      noRepeatPairings: true,
+    });
+    return next.pairs.length ? next : null;
+  } catch {
+    return null;
+  }
+}
+
 export function PairGeneratorTool({
   language = "en",
   toolId = "pair-generator",
+  initialRoster,
+  initialRounds,
 }: {
   language?: string;
   toolId?: string;
+  initialRoster?: string;
+  initialRounds?: number;
 }) {
   const t = uiStringsFor(language);
-  const [roster, setRoster] = useState(FIRST_SAMPLE);
+  const [roster, setRoster] = useState(initialRoster ?? FIRST_SAMPLE);
   const [listB, setListB] = useState("");
   const [mode, setMode] = useState<"oneList" | "twoLists">("oneList");
   const modeTouched = useRef(false);
-  const [rounds, setRounds] = useState("5");
+  const [rounds, setRounds] = useState(String(initialRounds ?? 5));
   const [oddHandling, setOddHandling] = useState<"bye" | "trio">("bye");
   const [exclusions, setExclusions] = useState("");
   const [lockedPairs, setLockedPairs] = useState("");
@@ -39,6 +59,15 @@ export function PairGeneratorTool({
       if (timerRef.current) clearTimeout(timerRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (!initialRoster) return;
+    const preset = computePresetResult(initialRoster, initialRounds ?? 5);
+    if (preset) {
+      setResult(preset);
+      setState("success");
+    }
+  }, [initialRoster, initialRounds]);
 
   const effectiveMode: "oneList" | "twoLists" = modeTouched.current
     ? mode
