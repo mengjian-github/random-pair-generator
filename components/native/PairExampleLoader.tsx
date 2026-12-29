@@ -51,7 +51,7 @@ export default function PairExampleLoader() {
           <div className="pg-example__cols">
             <div>
               <h3>{t.workedInputsLabel}</h3>
-              <pre className="pg-example__pre">{EXAMPLE_ROSTER}</pre>
+              <pre className="pg-example__pre">{EXAMPLE_ROSTER.split("\n").join(", ")}</pre>
               <p className="pg-example__rule">
                 {t.exclusionsLabel.split(" (")[0]}: {EXAMPLE_KEEP_APART} · {t.roundsWord}: {EXAMPLE_ROUNDS}
               </p>
