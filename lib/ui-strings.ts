@@ -78,6 +78,13 @@ const primary = {
   editInputs: "Edit inputs",
   closingCta: "Make this week's pairs",
   backToTool: "Open the pair generator",
+  feedbackPrompt: "Did these pairs work for your group?",
+  feedbackLink: "Send feedback",
+  workedTitle: "A worked example you can reproduce",
+  workedIntro: "Six people, three rounds, with Ada and Finn kept apart. The button loads exactly these inputs into the generator and reproduces the same pairs — the engine is deterministic for a fixed seed, and your own runs use fresh randomness.",
+  workedLoad: "Load this example",
+  workedInputsLabel: "Inputs",
+  workedOutputLabel: "Reproducible result",
 };
 
 export type UiStringKey = keyof typeof primary;

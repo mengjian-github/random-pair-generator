@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 
 export default function ContactForm({
@@ -11,6 +11,13 @@ export default function ContactForm({
   const t: UiStrings = uiStringsFor(language);
   const [status, setStatus] = useState<string>("");
   const [pending, setPending] = useState(false);
+  const topicRef = useRef<HTMLSelectElement | null>(null);
+  useEffect(() => {
+    const topic = new URLSearchParams(window.location.search).get("topic");
+    if (topic && ["feedback", "bug", "other"].includes(topic) && topicRef.current) {
+      topicRef.current.value = topic;
+    }
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -56,7 +63,7 @@ export default function ContactForm({
       </div>
       <label className="field">
         <span className="field__label">{t.contactTopicLabel}</span>
-        <select name="topic" defaultValue="feedback">
+        <select name="topic" defaultValue="feedback" ref={topicRef}>
           <option value="feedback">{t.contactTopicFeedback}</option>
           <option value="bug">{t.contactTopicBug}</option>
           <option value="other">{t.contactTopicOther}</option>

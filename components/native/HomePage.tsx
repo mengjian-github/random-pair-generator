@@ -2,6 +2,7 @@ import { Faq, HeroTool } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { renderCopy, renderCopyInline } from "@/lib/render-copy";
 import { PairGeneratorTool } from "@/components/native/PairGeneratorTool";
+import PairExampleLoader from "@/components/native/PairExampleLoader";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 type Step = { title: string; body: string };
@@ -84,6 +85,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             Need several rounds without pairing anybody twice? Use the <a href="/partner-rotation/">Partner Rotation Generator</a>.
           </p>
         </div>
+        <PairExampleLoader />
         {sections
           .filter((section) => section.id !== "closing-pairs")
           .map((section) => (

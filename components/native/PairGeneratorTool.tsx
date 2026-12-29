@@ -3,6 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { generatePairs, parseNames, parseRuleLines, toCsv, type PairResult } from "@/lib/pair-engine";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
+
+export type ToolLoadRequest = {
+  roster: string;
+  exclusions?: string;
+  lockedPairs?: string;
+  rounds?: number;
+  seed?: number;
+  nonce: number;
+};
 
 const FIRST_SAMPLE = "Ada\nBen\nCara\nDan\nEve\nFinn\nGia\nHugo";
 const SECOND_SAMPLE = "June\nOmar\nTess\nBea\nSol\nMicah";
@@ -31,11 +41,13 @@ export function PairGeneratorTool({
   toolId = "pair-generator",
   initialRoster,
   initialRounds,
+  loadRequest,
 }: {
   language?: string;
   toolId?: string;
   initialRoster?: string;
   initialRounds?: number;
+  loadRequest?: ToolLoadRequest;
 }) {
   const t = uiStringsFor(language);
   const [presetResult] = useState(() => computePresetResult(initialRoster ?? FIRST_SAMPLE, initialRounds ?? 5));
@@ -55,6 +67,9 @@ export function PairGeneratorTool({
   const [sampleIndex, setSampleIndex] = useState(0);
   const resultRevision = useRef(0);
   const resultRef = useRef<HTMLDivElement | null>(null);
+  // True only once a visitor's own Generate click has produced a result.
+  // The deterministic preset shown on load is never counted as tool usage.
+  const userGenerated = useRef(false);
 
   useEffect(() => {
     return () => {
@@ -70,6 +85,22 @@ export function PairGeneratorTool({
       setState("success");
     }
   }, [initialRoster, initialRounds]);
+
+  useEffect(() => {
+    function onLoadExample(event: Event) {
+      const detail = (event as CustomEvent<{ roster?: string; exclusions?: string; lockedPairs?: string; rounds?: number; seed?: number }>).detail;
+      if (!detail || !detail.roster) return;
+      void runGenerate(detail);
+      setRoster(detail.roster);
+      setListB("");
+      setExclusions(detail.exclusions ?? "");
+      setLockedPairs(detail.lockedPairs ?? "");
+      if (detail.rounds !== undefined) setRounds(String(detail.rounds));
+    }
+    window.addEventListener("pg-load-example", onLoadExample);
+    return () => window.removeEventListener("pg-load-example", onLoadExample);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const effectiveMode: "oneList" | "twoLists" = modeTouched.current
     ? mode
@@ -98,19 +129,31 @@ export function PairGeneratorTool({
     setListB(value);
   }
 
-  async function runGenerate() {
-    if (!ready) return;
+  async function runGenerate(load?: { seed?: number; roster?: string; exclusions?: string; lockedPairs?: string; rounds?: number }) {
+    if (!load && !ready) return;
     // Editing a list or constraint also cancels the run that used the previous inputs.
     const revision = ++resultRevision.current;
+    const rosterVal = load?.roster ?? roster;
+    const exclusionsVal = load?.exclusions ?? exclusions;
+    const lockedVal = load?.lockedPairs ?? lockedPairs;
+    const roundsVal = load?.rounds !== undefined ? load.rounds : Number(rounds);
+    const listA = parseNames(rosterVal);
     setError(null);
     setCopied(false);
     setResult(null);
     setState("working");
+    // The visitor actively started this run: count it as tool usage even when
+    // the kit watcher skipped the sample flow or the 90ms working state.
+    track("task_start", { capability: toolId });
     await new Promise((resolve) => setTimeout(resolve, 90));
     if (resultRevision.current !== revision) return;
+    const twoRun = load?.roster !== undefined ? false : effectiveMode === "twoLists";
+    const loadBNames = parseNames(load?.roster !== undefined ? "" : listB);
+    const loadKa = parseRuleLines(exclusionsVal);
+    const loadLp = parseRuleLines(lockedVal);
     try {
-      const ka = parseRuleLines(exclusions);
-      const lp = parseRuleLines(lockedPairs);
+      const ka = loadKa;
+      const lp = loadLp;
       const keepMap = new Map<string, [string, string]>();
       for (const [a, b] of ka) keepMap.set([a, b].map((s) => s.toLowerCase()).sort().join("|"), [a, b]);
       for (const [a, b] of lp) {
@@ -123,13 +166,14 @@ export function PairGeneratorTool({
           return;
         }
       }
-      const next = generatePairs(namesA, isTwo ? namesA : [], isTwo ? namesB : [], {
-        mode: effectiveMode,
-        rounds: roundsNum,
+      const next = generatePairs(listA, twoRun ? listA : [], twoRun ? loadBNames : [], {
+        mode: twoRun ? "twoLists" : "oneList",
+        rounds: roundsVal,
         keepApart: ka,
         lockedPairs: lp,
         allowByes: oddHandling === "bye",
         noRepeatPairings: true,
+        seed: load?.seed,
       });
       if (!next.pairs.length && next.warnings.length) {
         setError(next.warnings.join(" "));
@@ -139,6 +183,10 @@ export function PairGeneratorTool({
       }
       setResult(next);
       setState("success");
+      // This result came from a run the visitor started: mark it and record the
+      // "used the tool" completion here, in case the kit watcher skipped the flow.
+      userGenerated.current = true;
+      track("task_complete", { capability: toolId, method: "generate" });
       requestAnimationFrame(() => {
         if (revision !== resultRevision.current) return;
         resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -207,6 +255,7 @@ export function PairGeneratorTool({
       await navigator.clipboard.writeText(plainText());
       if (revision !== resultRevision.current) return;
       setCopied(true);
+      if (userGenerated.current) track("export", { capability: toolId, method: "copy" });
       setTimeout(() => {
         if (revision === resultRevision.current) setCopied(false);
       }, 1800);
@@ -217,6 +266,7 @@ export function PairGeneratorTool({
 
   function downloadCsv() {
     if (!result) return;
+    if (userGenerated.current) track("export", { capability: toolId, method: "csv" });
     const blob = new Blob(["\uFEFF" + toCsv(result)], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -437,6 +487,13 @@ export function PairGeneratorTool({
               </section>
             ))}
           </div>
+
+          {userGenerated.current ? (
+            <p className="pg-feedback">
+              {t.feedbackPrompt}{" "}
+              <a href="/contact/?topic=feedback">{t.feedbackLink}</a>
+            </p>
+          ) : null}
 
           {remainderNames.length > 0 ? (
             <div className="pg-remainder">
