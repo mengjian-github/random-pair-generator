@@ -54,7 +54,7 @@ const primary = {
   statusTwoLists: "{a} on list A, {b} on list B.",
   statusWorking: "Shuffling the pairs…",
   namesCount: "{count} names",
-  remainderLabel: "Unmatched on List A",
+  remainderLabel: "Unmatched participants",
   remainderSummary: "{count} left over in the remainder",
   roundsWord: "Rounds",
   resultTitle: "This week's pairs",

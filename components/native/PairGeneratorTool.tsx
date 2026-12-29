@@ -18,6 +18,7 @@ function computePresetResult(roster: string, rounds: number): PairResult | null 
       lockedPairs: [],
       allowByes: true,
       noRepeatPairings: true,
+      seed: 20261228,
     });
     return next.pairs.length ? next : null;
   } catch {
@@ -37,6 +38,7 @@ export function PairGeneratorTool({
   initialRounds?: number;
 }) {
   const t = uiStringsFor(language);
+  const [presetResult] = useState(() => computePresetResult(initialRoster ?? FIRST_SAMPLE, initialRounds ?? 5));
   const [roster, setRoster] = useState(initialRoster ?? FIRST_SAMPLE);
   const [listB, setListB] = useState("");
   const [mode, setMode] = useState<"oneList" | "twoLists">("oneList");
@@ -45,18 +47,18 @@ export function PairGeneratorTool({
   const [oddHandling, setOddHandling] = useState<"bye" | "trio">("bye");
   const [exclusions, setExclusions] = useState("");
   const [lockedPairs, setLockedPairs] = useState("");
-  const [result, setResult] = useState<PairResult | null>(null);
-  const [state, setState] = useState<State>("idle");
+  const [result, setResult] = useState<PairResult | null>(presetResult);
+  const [state, setState] = useState<State>(presetResult ? "success" : "idle");
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [sampleNote, setSampleNote] = useState(false);
   const [sampleIndex, setSampleIndex] = useState(0);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const resultRevision = useRef(0);
   const resultRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
+      resultRevision.current += 1;
     };
   }, []);
 
@@ -83,17 +85,29 @@ export function PairGeneratorTool({
   const hasEnough = isTwo ? namesA.length >= 1 && namesB.length >= 1 : namesA.length >= 2;
   const ready = hasEnough && roundsValid && state !== "working";
 
+  function invalidatePairs() {
+    resultRevision.current += 1;
+    setResult(null);
+    setState("idle");
+    setError(null);
+    setCopied(false);
+    setSampleNote(false);
+  }
+
   function setNativeListBValue(value: string) {
     setListB(value);
   }
 
   async function runGenerate() {
     if (!ready) return;
+    // Editing a list or constraint also cancels the run that used the previous inputs.
+    const revision = ++resultRevision.current;
     setError(null);
+    setCopied(false);
+    setResult(null);
     setState("working");
-    await new Promise((resolve) => {
-      timerRef.current = setTimeout(resolve, 90);
-    });
+    await new Promise((resolve) => setTimeout(resolve, 90));
+    if (resultRevision.current !== revision) return;
     try {
       const ka = parseRuleLines(exclusions);
       const lp = parseRuleLines(lockedPairs);
@@ -126,6 +140,7 @@ export function PairGeneratorTool({
       setResult(next);
       setState("success");
       requestAnimationFrame(() => {
+        if (revision !== resultRevision.current) return;
         resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
       });
     } catch {
@@ -144,7 +159,7 @@ export function PairGeneratorTool({
   }
 
   function trySample() {
-    if (timerRef.current) clearTimeout(timerRef.current);
+    invalidatePairs();
     const text = sampleIndex % 2 === 0 ? FIRST_SAMPLE : SECOND_SAMPLE;
     setRoster(text);
     setListB("");
@@ -153,33 +168,25 @@ export function PairGeneratorTool({
     setMode("oneList");
     modeTouched.current = true;
     setSampleIndex((i) => i + 1);
-    setResult(null);
-    setError(null);
-    setState("idle");
-    setSampleNote(true);
+    setSampleNote(text === FIRST_SAMPLE);
   }
 
   function swapLists() {
+    invalidatePairs();
     const a = roster;
     setRoster(listB);
     setNativeListBValue(a);
     modeTouched.current = true;
     setMode("twoLists");
-    setResult(null);
-    setState("idle");
   }
 
   function resetAll() {
-    if (timerRef.current) clearTimeout(timerRef.current);
+    invalidatePairs();
     setRoster("");
     setListB("");
     setExclusions("");
     setLockedPairs("");
     setRounds("1");
-    setError(null);
-    setResult(null);
-    setState("idle");
-    setSampleNote(false);
   }
 
   function plainText(): string {
@@ -195,12 +202,16 @@ export function PairGeneratorTool({
   }
 
   async function copyResult() {
+    const revision = resultRevision.current;
     try {
       await navigator.clipboard.writeText(plainText());
+      if (revision !== resultRevision.current) return;
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setTimeout(() => {
+        if (revision === resultRevision.current) setCopied(false);
+      }, 1800);
     } catch {
-      setCopied(false);
+      if (revision === resultRevision.current) setCopied(false);
     }
   }
 
@@ -255,7 +266,7 @@ export function PairGeneratorTool({
             rows={isTwo ? 6 : 6}
             value={roster}
             placeholder={t.rosterPlaceholder}
-            onChange={(e) => setRoster(e.target.value)}
+            onChange={(e) => { invalidatePairs(); setRoster(e.target.value); }}
           />
         </label>
       </div>
@@ -270,7 +281,7 @@ export function PairGeneratorTool({
             min={1}
             max={20}
             value={rounds}
-            onChange={(e) => setRounds(e.target.value)}
+            onChange={(e) => { invalidatePairs(); setRounds(e.target.value); }}
           />
         </label>
         <details className="pg-rules">
@@ -281,7 +292,7 @@ export function PairGeneratorTool({
           <select
             data-tool-input="odd-handling"
             value={oddHandling}
-            onChange={(e) => setOddHandling(e.target.value as "bye" | "trio")}
+            onChange={(e) => { invalidatePairs(); setOddHandling(e.target.value as "bye" | "trio"); }}
           >
             <option value="bye">{t.oddBye}</option>
             <option value="trio">{t.oddTrio}</option>
@@ -293,6 +304,7 @@ export function PairGeneratorTool({
                 data-tool-input="mode"
                 value={mode}
                 onChange={(e) => {
+                  invalidatePairs();
                   setMode(e.target.value as "oneList" | "twoLists");
                   modeTouched.current = true;
                 }}
@@ -309,6 +321,7 @@ export function PairGeneratorTool({
                 value={listB}
                 placeholder={t.listBPlaceholder}
                 onChange={(e) => {
+                  invalidatePairs();
                   setListB(e.target.value);
                   if (e.target.value.trim() && !modeTouched.current) setMode("twoLists");
                 }}
@@ -321,7 +334,7 @@ export function PairGeneratorTool({
                 rows={2}
                 value={exclusions}
                 placeholder={t.exclusionsPlaceholder}
-                onChange={(e) => setExclusions(e.target.value)}
+                onChange={(e) => { invalidatePairs(); setExclusions(e.target.value); }}
               />
             </label>
             <label className="pg-field">
@@ -331,7 +344,7 @@ export function PairGeneratorTool({
                 rows={2}
                 value={lockedPairs}
                 placeholder={t.lockedPlaceholder}
-                onChange={(e) => setLockedPairs(e.target.value)}
+                onChange={(e) => { invalidatePairs(); setLockedPairs(e.target.value); }}
               />
             </label>
           </div>

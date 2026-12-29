@@ -81,237 +81,163 @@ function shuffle<T>(items: T[], rand: () => number): T[] {
 
 const key = (a: string, b: string) => [normalize(a), normalize(b)].sort().join("␟");
 
-function generateOnce(names: string[], leftNames: string[], rightNames: string[], opts: EngineOptions): PairResult {
-  const warnings: string[] = [];
-  const rand = rng(opts.seed);
-  const locked = opts.lockedPairs.map((p) => [...p]);
-  const keepApart = new Set(opts.keepApart.map((p) => key(p[0], p[1])));
-  for (const lk of locked) keepApart.delete(key(lk[0], lk[1])); // a locked pair outranks a keep-apart rule
-  const rounds: Pair[][] = [];
-  const usedNames: string[] = [];
-  let counter = 0;
+type Member = { id: number; name: string; side: number };
+type Group = Member[];
+const contact = (a: Member, b: Member) => Math.min(a.id,b.id) + ":" + Math.max(a.id,b.id);
 
-  if (opts.mode === "twoLists") {
-    if (leftNames.length === 0 || rightNames.length === 0) {
-      return { rounds: [], pairs: [], byes: [], usedNames: [...leftNames, ...rightNames], warnings: ["Add names to both lists."] };
-    }
-    // Every round: shuffle the right list against a fixed left list; locked pairs are honoured first.
-    const leftPool = [...leftNames];
-    for (let r = 0; r < opts.rounds; r++) {
-      const round: Pair[] = [];
-      const matchedRight = new Set<number>();
-      // Locked pairs first.
-      for (const [a, b] of locked) {
-        const li = leftPool.findIndex((n) => normalize(n) === normalize(a));
-        const ri = rightNames.findIndex((n) => normalize(n) === normalize(b));
-        if (li >= 0 && ri >= 0 && !matchedRight.has(ri)) {
-          round.push({ a: leftPool[li], b: rightNames[ri], round: r + 1, number: ++counter });
-          matchedRight.add(ri);
-          usedNames.push(leftPool[li], rightNames[ri]);
-        }
-      }
-      const order = shuffle(rightNames.map((_, i) => i).filter((i) => !matchedRight.has(i)), rand);
-      let oi = 0;
-      for (let li = 0; li < leftPool.length; li++) {
-        const a = leftPool[li];
-        if (round.some((p) => normalize(p.a) === normalize(a))) continue;
-        while (oi < order.length) {
-          const ri = order[oi++];
-          const b = rightNames[ri];
-          if (!keepApart.has(key(a, b))) {
-            round.push({ a, b, round: r + 1, number: ++counter });
-            usedNames.push(a, b);
-            break;
-          }
-          if (oi >= order.length) {
-            // Only keep-apart candidates remain: pair anyway with the next one and warn.
-            if (oi > 0) {
-              const ri2 = order[order.length - 1];
-              round.push({ a, b: rightNames[ri2], round: r + 1, number: ++counter });
-              warnings.push(`“${a}” and “${rightNames[ri2]}” were paired because the keep-apart rules left no alternative.`);
-              usedNames.push(a, rightNames[ri2]);
-            }
-            break;
-          }
-        }
-        if (oi >= order.length && !round.some((p) => normalize(p.a) === normalize(a))) {
-          round.push({ a, b: null, round: r + 1, number: ++counter });
-          usedNames.push(a);
-        }
-      }
-      round.sort((x, y) => x.number - y.number);
-      rounds.push(round);
-      if (opts.noRepeatPairings && r + 1 < opts.rounds) {
-        // Re-try shuffles a few times so repeat pairings are avoided where the rules allow.
-        // (Kept simple: shuffle order is independent per round; the retry pass below re-shuffles duplicates.)
-      }
-    }
-    const pairs = rounds.flat();
-    return { rounds, pairs, byes: pairs.filter((p) => p.b === null).map((p) => p.a), usedNames: [...new Set(usedNames)], warnings };
-  }
-
-  // One list.
-  if (names.length < 2) {
-    return { rounds: [], pairs: [], byes: [], usedNames: [...names], warnings: names.length === 0 ? ["Add at least two names."] : ["Add at least one more name to make a pair."] };
-  }
-  const seenPairings = new Set<string>();
-  // Rotate the odd person through a shuffled roster so byes fall fairly and
-  // never land on the same person twice until everyone has had one.
-  const byeOrder = shuffle(names, rand);
-  for (let r = 0; r < opts.rounds; r++) {
-    let round: Pair[] | null = null;
-    const forcedBye = opts.allowByes && names.length % 2 === 1 ? byeOrder[r % byeOrder.length] : undefined;
-    // Attempt a handful of shuffles so keep-apart rules and (when asked) unique
-    // partner sets can both hold where a valid arrangement exists.
-    for (let attempt = 0; attempt < 60; attempt++) {
-      const candidate = buildRound(names, keepApart, locked, opts.allowByes, rand, r, counter, forcedBye);
-      const candidateKeys = candidate.filter((p) => p.b).map((p) => key(p.a, p.b as string));
-      const repeats = candidateKeys.filter((k) => seenPairings.has(k)).length;
-      const forced = candidate.some((p) => p.b === null && opts.allowByes && names.length % 2 === 0);
-      if (forced) continue;
-      if (opts.noRepeatPairings && repeats > 0 && attempt < 59) continue;
-      round = candidate;
-      candidateKeys.forEach((k) => seenPairings.add(k));
-      break;
-    }
-    if (!round) {
-      round = buildRound(names, keepApart, locked, opts.allowByes, rand, r, counter, forcedBye);
-      for (const p of round) if (p.b) seenPairings.add(key(p.a, p.b));
-      if (opts.noRepeatPairings) warnings.push(`Round ${r + 1}: with these rules some partners meet again — no arrangement avoids it.`);
-    }
-    for (const p of round) counter = Math.max(counter, p.number);
-    rounds.push(round);
-    round.forEach((p) => usedNames.push(p.a, p.b ?? ""));
-  }
-  const pairs = rounds.flat();
-  return {
-    rounds,
-    pairs,
-    byes: pairs.filter((p) => p.b === null).map((p) => p.a),
-    usedNames: [...new Set(usedNames.filter(Boolean))],
-    warnings,
-  };
-}
-
-/** How many distinct pairs a one-list roster can reach at all in `rounds` rounds. */
-function distinctTarget(names: string[], rounds: number): number {
-  const n = names.length;
-  if (n < 2) return 0;
-  return Math.min(rounds * Math.floor(n / 2), Math.floor((n * (n - 1)) / 2));
-}
-
-function distinctCount(result: PairResult): number {
-  const seen = new Set<string>();
-  for (const p of result.pairs) if (p.b) seen.add(key(p.a, p.b));
-  return seen.size;
-}
-
-/**
- * One-list generation with no-repeat partner sets: rejection sampling alone often leaves a few
- * pairs used twice, so take the best of a bounded series of runs (deterministic under a seed).
- */
+/** Schedule by input row so that two people with the same name both get a place. */
 export function generatePairs(names: string[], leftNames: string[], rightNames: string[], opts: EngineOptions): PairResult {
-  if (opts.mode !== "oneList" || !opts.noRepeatPairings || distinctTarget(names, opts.rounds) <= 1) {
-    return generateOnce(names, leftNames, rightNames, opts);
+  const two = opts.mode === "twoLists";
+  const random = rng(opts.seed);
+  const left = two ? leftNames : names;
+  const people = [...left, ...(two ? rightNames : [])].map((name, id) => ({ name, id, side: Number(id >= left.length) }));
+  const fail = (reason: string): PairResult => ({ rounds: [], pairs: [], byes: [], usedNames: [], warnings: [reason] });
+  if (two && (!left.length || !rightNames.length)) return fail("Add names to both lists.");
+  if (people.length < 2) return fail("Add at least two names.");
+  const forbidden = new Set(opts.keepApart.map(([a,b]) => key(a,b)));
+  const apart = (a: Member, b: Member) => forbidden.size > 0 && forbidden.has(key(a.name,b.name));
+  const locked: Group[] = [];
+  const taken = new Set<number>();
+  for (const [a,b] of opts.lockedPairs) {
+    const one = people.filter(p => normalize(p.name) === normalize(a));
+    const other = people.filter(p => normalize(p.name) === normalize(b));
+    if (one.length !== 1 || other.length !== 1) return fail("Each locked name must identify one person. Check the spelling or add initials.");
+    const x = one[0], y = other[0];
+    if (x === y || taken.has(x.id) || taken.has(y.id) || (two && x.side === y.side)) {
+      return fail("Check locked pairs. Use each person once and match across lists in two-list mode.");
+    }
+    if (apart(x,y)) return fail("Remove the conflicting rule. A locked pair cannot also be kept apart.");
+    taken.add(x.id); taken.add(y.id);
+    locked.push(x.side === 1 ? [y,x] : [x,y]);
   }
-  const target = distinctTarget(names, opts.rounds);
-  let best = generateOnce(names, leftNames, rightNames, opts);
-  let bestCount = distinctCount(best);
-  for (let attempt = 1; attempt < 160 && bestCount < target; attempt++) {
-    const next = generateOnce(names, leftNames, rightNames, { ...opts, seed: opts.seed === undefined ? undefined : opts.seed + attempt * 7919 });
-    const count = distinctCount(next);
-    if (count > bestCount) { best = next; bestCount = count; }
+  const free = people.filter(p => !taken.has(p.id));
+  const sideA = free.filter(p => !p.side), sideB = free.filter(p => p.side);
+  const split = sideA.length <= sideB.length;
+  const trio = !two && !opts.allowByes && free.length % 2 === 1;
+  const rounds: Pair[][] = [];
+  const seen = new Set<string>();
+  const byes = new Map<number, number>();
+  const used = (a: Member, b: Member) => opts.noRepeatPairings && seen.has(contact(a,b));
+  const needsRules = forbidden.size > 0;
+  const wheel: (Member | null)[] = shuffle(free, random);
+  if (wheel.length % 2) wheel.push(null);
+  const smaller = shuffle(split ? sideA : sideB, random);
+  const larger = shuffle(split ? sideB : sideA, random);
+
+  // Without exclusions, use a complete rotation. The null slot is the bye.
+  function rotate(r: number): Group[] {
+    const groups: Group[] = [];
+    if (two) {
+      for (let i=0; i<larger.length; i++) {
+        const a=smaller[i], b=larger[(i+r)%larger.length];
+        groups.push(!a ? [b] : split ? [a,b] : [b,a]);
+      }
+    } else {
+      for (let i=0; i<wheel.length/2; i++) {
+        const a=wheel[i], b=wheel[wheel.length-1-i];
+        if (a && b) groups.push([a,b]);
+        else if (a || b) groups.push([(a || b)!]);
+      }
+      if (wheel.length > 2) wheel.splice(1, 0, wheel.pop()!);
+    }
+    return groups;
   }
-  return best;
+
+  function joinTrio(groups: Group[], fresh: boolean): boolean {
+    if (!trio) return true;
+    const at = groups.findIndex(g => g.length === 1);
+    if (at < 0) return false;
+    const extra = groups[at][0];
+    // Preserve a locked pair on its own whenever an unlocked pair can take the third person.
+    const suitable = (g: Group) => g.length === 2 && g.every(p => !apart(p,extra) && (!fresh || !used(p,extra)));
+    const target = groups.slice(locked.length).find(suitable) ?? groups.find(suitable);
+    if (!target) return false;
+    target.push(extra);
+    groups.splice(at,1);
+    return true;
+  }
+
+  // Every search step removes a pair or a permitted bye. An impossible
+  // constraint must leave the names editable, never silently break a rule.
+  function constrained(fresh: boolean): Group[] | null {
+    let steps = 20000;
+    const groups = locked.map(group => group.slice());
+    const rest = shuffle(free, random);
+    const slots = two ? Math.abs(sideA.length-sideB.length) : rest.length%2;
+    const byeSide = Number(split);
+    const canSit = (p: Member) => !two || p.side === byeSide;
+    const benefit = (p: Member) => byes.get(p.id) ?? 0;
+    const order = rest.filter(canSit).sort((a,b) => benefit(a)-benefit(b));
+    const priority = new Set(order.slice(0,slots).map(p => p.id));
+    rest.sort((a,b) => Number(priority.has(b.id)) - Number(priority.has(a.id)));
+    function search(pool: Member[], leftOver: number): boolean {
+      if (--steps < 0) return false;
+      if (!pool.length) return leftOver === 0 && joinTrio(groups, fresh);
+      const [first,...tail] = pool;
+      function sit(): boolean {
+        groups.push([first]);
+        if (search(tail,leftOver-1)) return true;
+        groups.pop();
+        return false;
+      }
+      if (leftOver && priority.has(first.id) && sit()) return true;
+      for (let i=0; i<tail.length && steps>0; i++) {
+        const next = tail[i];
+        if ((two && first.side===next.side) || apart(first,next) || (fresh && used(first,next))) continue;
+        groups.push(first.side ? [next,first] : [first,next]);
+        if (search([...tail.slice(0,i),...tail.slice(i+1)],leftOver)) return true;
+        groups.pop();
+      }
+      return leftOver>0 && canSit(first) && !priority.has(first.id) && sit();
+    }
+    if (rest.length > 250) {
+      // Keep large rosters iterative. Try only whole schedules which meet
+      // the hard rules; never pair a forbidden leftover.
+      for (let pass=0; pass<32; pass++) {
+        const candidate=locked.map(group=>group.slice());
+        const pool=shuffle(rest,random);
+        const spare=pool.filter(canSit).sort((a,b)=>benefit(a)-benefit(b)).slice(0,slots);
+        for (const member of spare) candidate.push([member]);
+        const exclude=new Set(spare);
+        const list=pool.filter(x=>!exclude.has(x));
+        let valid=true;
+        while (list.length) {
+          const x=list.pop()!;
+          const i=list.findIndex(y=>(!two || x.side!==y.side) && !apart(x,y) && (!fresh || !used(x,y)));
+          if (i<0) {valid=false;break;}
+          const y=list.splice(i,1)[0];
+          candidate.push(x.side ? [y,x] : [x,y]);
+        }
+        if (valid && joinTrio(candidate,fresh)) return candidate;
+      }
+      return null;
+    }
+    return search(rest,slots) ? groups : null;
+  }
+
+  let count=0;
+  for (let r=0; r<opts.rounds; r++) {
+    let groups: Group[] | null;
+    if (!needsRules) {
+      groups = [...locked.map(group=>group.slice()), ...rotate(r)];
+      if (!joinTrio(groups,true) && !joinTrio(groups,false)) groups=null;
+    } else {
+      groups = constrained(true) ?? constrained(false);
+    }
+    if (!groups) return fail("Could not match everyone under these rules. Check the keep-apart and locked pairs or change the odd-person rule.");
+    const round: Pair[] = [];
+    for (const group of groups) {
+      for (let i=0;i<group.length;i++) for (let j=i+1;j<group.length;j++) seen.add(contact(group[i],group[j]));
+      const [a,b,c]=group;
+      if (!b) byes.set(a.id, (byes.get(a.id) ?? 0)+1);
+      round.push({a:a.name,b:b?.name ?? null,...(c ? {c:c.name} : {}),round:r+1,number:++count});
+    }
+    rounds.push(round);
+  }
+  const pairs=rounds.flat();
+  return {rounds,pairs,byes:pairs.filter(p=>p.b===null).map(p=>p.a),usedNames:people.map(p=>p.name),warnings:[]};
 }
 
-function buildRound(
-  names: string[],
-  keepApart: Set<string>,
-  locked: string[][],
-  allowByes: boolean,
-  rand: () => number,
-  round: number,
-  startNumber: number,
-  byeName?: string
-): Pair[] {
-  let pool = shuffle(names, rand);
-  let rotatingBye: Pair | null = null;
-  if (byeName !== undefined) {
-    const bi = pool.findIndex((n) => normalize(n) === normalize(byeName));
-    if (bi >= 0) {
-      const [removed] = pool.splice(bi, 1);
-      rotatingBye = { a: removed, b: null, round: round + 1, number: 0 };
-    }
-  }
-  const taken = new Set<number>();
-  const pairs: Pair[] = [];
-  const lockedIn: Pair[] = [];
-  for (const [a, b] of locked) {
-    const i = pool.findIndex((n, idx) => !taken.has(idx) && normalize(n) === normalize(a));
-    const j = pool.findIndex((n, idx) => !taken.has(idx) && idx !== i && normalize(n) === normalize(b));
-    if (i >= 0 && j >= 0) {
-      taken.add(i); taken.add(j);
-      lockedIn.push({ a: pool[i], b: pool[j], round: round + 1, number: 0 });
-    }
-  }
-  const rest = pool.map((n, i) => ({ n, i })).filter(({ i }) => !taken.has(i)).map(({ n }) => n);
-  const free: Pair[] = [];
-  let i = 0;
-  while (i + 1 < rest.length) {
-    if (!keepApart.has(key(rest[i], rest[i + 1]))) {
-      free.push({ a: rest[i], b: rest[i + 1], round: round + 1, number: 0 });
-      i += 2;
-    } else {
-      // Swap the next candidate in to satisfy the keep-apart rule.
-      let swapped = false;
-      for (let j = i + 2; j < rest.length; j++) {
-        if (!keepApart.has(key(rest[i], rest[j])) && !keepApart.has(key(rest[i + 1], rest[j]))) {
-          [rest[i + 1], rest[j]] = [rest[j], rest[i + 1]];
-          free.push({ a: rest[i], b: rest[i + 1], round: round + 1, number: 0 });
-          i += 2;
-          swapped = true;
-          break;
-        }
-      }
-      if (!swapped) {
-        // No legal partner for rest[i]: send to the back (a possible bye) and continue.
-        rest.push(rest.shift() as string);
-        // guard against a loop of two incompatible leftovers
-        if (rest.length === 2 && keepApart.has(key(rest[0], rest[1]))) {
-          if (allowByes) {
-            free.push({ a: rest[0], b: null, round: round + 1, number: 0 });
-            free.push({ a: rest[1], b: null, round: round + 1, number: 0 });
-          } else {
-            free.push({ a: rest[0], b: rest[1], round: round + 1, number: 0 });
-          }
-          i = rest.length;
-          break;
-        }
-      }
-    }
-  }
-  if (i < rest.length) {
-    const left = rest[i];
-    if (allowByes || keepApart.size === 0) {
-      free.push({ a: left, b: null, round: round + 1, number: 0 });
-    } else {
-      // Byes not allowed: fold the leftover into an existing pair, making one trio.
-      const target = free[free.length - 1] ?? lockedIn[lockedIn.length - 1];
-      if (target) target.c = left;
-      else free.push({ a: left, b: null, round: round + 1, number: 0 });
-    }
-  }
-  let number = startNumber;
-  for (const p of lockedIn) p.number = ++number;
-  for (const p of free) p.number = ++number;
-  pairs.push(...lockedIn, ...free);
-  if (rotatingBye) {
-    rotatingBye.number = ++number;
-    pairs.push(rotatingBye);
-  }
-  return pairs;
-}
 
 // Export: CSV rows with quotes doubled, = + - @ prefixed with ' so spreadsheets
 // do not treat a name as a formula (OWASP CSV injection guidance).
