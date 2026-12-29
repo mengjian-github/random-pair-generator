@@ -3,6 +3,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { renderCopy, renderCopyInline } from "@/lib/render-copy";
 import { PairGeneratorTool } from "@/components/native/PairGeneratorTool";
 import PairExampleLoader from "@/components/native/PairExampleLoader";
+import KeepApartExample from "@/components/native/KeepApartExample";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 type Step = { title: string; body: string };
@@ -88,6 +89,25 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <PairExampleLoader />
         {sections
           .filter((section) => section.id !== "closing-pairs")
+          .map((section) => (
+            <section key={section.id} id={section.id} className="home-section">
+              <div className="container">
+                <h2>{section.title}</h2>
+                <SectionBody section={section} />
+              </div>
+            </section>
+          )).slice(0, 1)}
+        <KeepApartExample />
+        {sections
+          .filter(
+            (section) =>
+              section.id !== "closing-pairs" &&
+              ![
+                "keep-apart-lines",
+                "keep-apart-example",
+                "keep-apart-check",
+              ].includes(section.id),
+          )
           .map((section) => (
             <section key={section.id} id={section.id} className="home-section">
               <div className="container">

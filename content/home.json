@@ -12,6 +12,45 @@
   ],
   "sections": [
     {
+      "id": "keep-apart-lines",
+      "title": "Keep-apart pairs: write one pair per line",
+      "body": "Every random pair generator with exclusions needs a plain way to say which pairings must never happen. Here it is one pair per line under More options, the two names joined by a dash: “Ana – Ben”. Names match loosely — extra spaces, capitals, and hyphens typed instead of dashes all resolve to the same two people, and comma or semicolon separated pairs on one line work as well. A keep-apart line is a hard rule, not a preference: the random pairs generator tests every draw against the full list before anything is shown, so a forbidden pair is never handed out, not even once. Teachers use keep apart pairs most for seating charts — two students who distract each other — and for lab partners who share equipment; a coach writes the same lines to split siblings across teams. Keep the list as short as the problem needs: every line removes combinations from the draw, and twenty exclusions on a ten-person roster can make some rounds impossible before any names run out.",
+      "table": {
+        "caption": "Keep-apart lines and what each one does",
+        "columns": ["You write", "The generator does"],
+        "rows": [
+          { "cells": ["Ana – Ben", "Ana and Ben are never paired, in any round"] },
+          { "cells": ["Ana – Ben on one line, Cara – Dan on the next", "Both pairs are kept apart; every rule is checked on every round"] },
+          { "cells": ["ana,  BEN", "The same rule — spacing, capitals and dash style do not matter"] }
+        ]
+      }
+    },
+    {
+      "id": "two-list-keep-apart",
+      "title": "Keep-apart rules when pairing two lists",
+      "body": "Switch the tool to two lists and it becomes a random pair generator from two lists: everyone in List A is matched with one person in List B, which is how mentors meet new starters and how reading buddies get assigned across two classes. Keep-apart lines still apply there, with a narrower meaning worth knowing before you type them. A rule like “Ana – Ben” stops that match only when one of the two sits in List A and the other in List B — two people who are both on List A can never meet anyway, because the draw only crosses between the lists. If two people on the same side must be kept apart, pair from one list instead, or move one of them across for the run. Exclusions never block a whole person: only the named combinations are refused, so Ana is still matched with someone else in List B. When the lists are different sizes, the extras on the longer list come back as a reported remainder instead of being dropped silently."
+    },
+    {
+      "id": "unsolvable-rounds",
+      "title": "What happens when keep-apart rules leave a round unsolvable",
+      "body": "Exclusions can be written so that no arrangement satisfies them. Keep three people apart from both of the others on a four-person list with one bye per round, and there is no way left to seat everyone. The behaviour then is deliberately blunt: the result area is cleared of the previous draw, no pairs appear, and the generator names the problem — “Could not match everyone under these rules. Check the keep-apart and locked pairs or change the odd-person rule.” Nothing is quietly relaxed: no rule is dropped, no forbidden pair allowed, no half-finished round left on screen. That matters most in the moment a stale board would be dangerous — an old roster's pairs never survive a rule change they contradict, so a printout taken a minute earlier cannot be mistaken for the current draw. Recovery is the same three moves every time: remove the keep-apart line that created the clash, add a person so a bye or a trio has room, or switch the odd-person rule — then press Generate pairs again and the fresh draw is checked against exactly the rules now in the box."
+    },
+    {
+      "id": "odd-names-blanks",
+      "title": "Duplicate names, blank lines and odd headcounts",
+      "body": "Real rosters are messy, and the random pair generator for teacher use is written for the messy ones. Blank lines and stray spaces are dropped on paste, so copying straight from a spreadsheet column leaves nothing to tidy by hand. Duplicate names are kept as written: two entries called Sam are two people who can each be paired, though they read the same on the result — prefer Sam A and Sam B, or add surnames, when a class genuinely has two Sams. Keep-apart lines match names while ignoring capitals and extra spaces, but Ana and Ann are still different people to the tool, so a rule that seems ignored is usually a name spelled differently from the roster. With an odd headcount the odd-person rule decides round by round: a rotating bye sits one person out each round and nobody sits out twice while the rounds allow, or a trio lets three people share one group so nobody waits alone. Eight people over three rounds, like the example above, pair everyone in every round with no bye at all."
+    },
+    {
+      "id": "take-results-away",
+      "title": "Take the results with you: copy, CSV and print",
+      "body": "A draw is only useful once it reaches the room, so every result comes with three ways to leave the page. Copy pairs puts the numbered lines on your clipboard for a slide, an email or a learning-platform post. Download CSV saves a spreadsheet file whose cells are escaped, so a name or label beginning with =, +, - or @ opens as text and can never run as a formula — the same protection the export section below explains in detail. Print formats just the pairs for a paper handout or the projector, without the page around them. Each action works on exactly the draw currently on screen: edit a name or a keep-apart line afterwards and the stale output is cleared before it can be copied, printed or downloaded by mistake."
+    },
+    {
+      "id": "back-to-generator",
+      "title": "Back to the generator: draw your own pairs",
+      "body": "The example above is a fixed teaching case; your roster deserves a fresh draw of its own. Scroll back to the [random pairs generator](#tool), paste your list, add any keep-apart lines under More options and press Generate pairs. Each run uses fresh local randomness — a [Fisher–Yates shuffle](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle) drawn with the browser's crypto source — so Generate again after a round gives genuinely new pairs while still honouring your exclusions, locked pairs and odd-person rule. Nothing to install, no account, and the names never leave your browser."
+    },
+    {
       "id": "how-it-works",
       "title": "How it works",
       "body": "Write or paste one name per line, watch the live count update and generate. Try sample fills a practice roster when you want to test the draw before using your own.",
