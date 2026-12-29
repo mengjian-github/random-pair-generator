@@ -23,7 +23,7 @@ const primary = {
   generate: "Generate pairs",
   generateAgain: "Generate again",
   notReadyHint: "Type or paste some names first.",
-  optionsLabel: "Keep-apart and locked pairs",
+  optionsLabel: "More options",
   copy: "Copy pairs",
   copied: "Copied",
   print: "Print",

@@ -1083,6 +1083,8 @@
     }
   ],
   "footerNote": "Random Pair Generator is an independent site run by its owner and is not affiliated with any brand or school platform. Name lists are processed in your browser and are never uploaded.",
+  "contactEmail": "hello@randompairgenerator.net",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-TE10YK6FJV",
     "plausible": {
