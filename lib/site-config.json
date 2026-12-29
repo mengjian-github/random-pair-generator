@@ -1106,6 +1106,8 @@
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-TE10YK6FJV",
+    "clarity": "100ebatt0vv",
+    "gtm": "GTM-5FHMKBCM",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "randompairgenerator.net"

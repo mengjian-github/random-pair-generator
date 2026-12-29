@@ -183,6 +183,15 @@ export type SiteConfig = {
   toolSpecs?: ToolSpec[];
   /** Pricing release authority, separate from required product capabilities. */
   publicSalesAllowed?: boolean;
+  /** The owner's analytics tags (Shipsite keeps them current). Loaded by
+   *  components/Analytics.tsx on the production build only. */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    gtm?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string };
+  };
   runtimeRequirements?: {
     requiresCapability: boolean;
     requiredCapabilityOperations: string[];
