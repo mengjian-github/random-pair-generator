@@ -37,6 +37,7 @@ export function PairGeneratorTool({
   initialRounds?: number;
 }) {
   const t = uiStringsFor(language);
+  const presetResult = computePresetResult(initialRoster ?? FIRST_SAMPLE, initialRounds ?? 5);
   const [roster, setRoster] = useState(initialRoster ?? FIRST_SAMPLE);
   const [listB, setListB] = useState("");
   const [mode, setMode] = useState<"oneList" | "twoLists">("oneList");
@@ -45,8 +46,8 @@ export function PairGeneratorTool({
   const [oddHandling, setOddHandling] = useState<"bye" | "trio">("bye");
   const [exclusions, setExclusions] = useState("");
   const [lockedPairs, setLockedPairs] = useState("");
-  const [result, setResult] = useState<PairResult | null>(null);
-  const [state, setState] = useState<State>("idle");
+  const [result, setResult] = useState<PairResult | null>(presetResult);
+  const [state, setState] = useState<State>(presetResult ? "success" : "idle");
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [sampleNote, setSampleNote] = useState(false);
