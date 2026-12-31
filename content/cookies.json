@@ -1,59 +1,90 @@
 {
-  "title": "Random Pair Generator Cookie Policy",
-  "description": "Random Pair Generator needs no cookies to pair names. Learn what cookies and browser storage mean on this site.",
+  "title": "Cookie Policy – Random Pair Generator",
+  "description": "Random Pair Generator sets no tracking cookies and no advertising pixels. A few settings live in your browser's storage and stay on your device.",
   "h1": "Cookie Policy",
-  "heroText": "You can use the pairing tool without accepting advertising or tracking cookies. No cookie is used to hold your names, pairings or exclusion rules.",
+  "heroText": "This page says what, if anything, is stored in your browser when you use the pairing tool.",
   "ctas": [
     {
-      "label": "Use the cookie-free pair tool",
-      "href": "/",
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "tool-without-cookies",
-      "title": "The tool works without cookies",
-      "body": "Shuffling, constraint checks and round schedules run inside the page on your device. Because there is no account to keep signed in, the tool does not need a login session cookie.",
+      "id": "no-tracking-cookies",
+      "title": "No tracking cookies",
+      "body": "This site sets no cookie for analytics, advertising or cross-site tracking.",
       "items": [
         {
-          "title": "No preference profile",
-          "body": "The site does not build an advertising profile from the names or groups you type, and it does not sell cookie data to marketers."
+          "title": "What a cookie would be",
+          "body": "A cookie is a small file a site leaves in your browser so it can recognise you later. Nothing here needs to recognise you, so the pairing tool sets none."
         }
       ]
     },
     {
-      "id": "cookies-vs-local-storage",
-      "title": "Cookies and browser storage",
-      "body": "Cookies are small text files a website can place on a device and read back on later requests. Browser storage and page memory are separate mechanisms, and this tool does not save rosters in either persistent storage or cookies.",
+      "id": "what-is-stored-locally",
+      "title": "What is stored locally",
+      "body": "The tool keeps a small amount of state in browser storage so a roster and its rules survive a refresh.",
       "items": [
         {
-          "title": "Downloaded files are different",
-          "body": "A CSV file you export is saved where your browser puts downloads. It is an ordinary document on your device, not a cookie, and deleting it does not change site settings."
+          "title": "Preferences",
+          "body": "Your last list, the rules you turned on (keep-apart pairs, locked pairs, no-repeat rounds, rotating bye for an odd roster) and your display choices may be saved locally."
+        },
+        {
+          "title": "Your roster",
+          "body": "A roster saved as a draft sits in your own browser's storage, not on a server, and stays until you remove it on this device."
         }
       ]
     },
     {
-      "id": "hosting-and-security",
-      "title": "Hosting and security cookies",
-      "body": "Infrastructure that delivers and protects the website may process standard connection data, such as an IP address, and may set short-lived security cookies to prevent abuse. These measures support site security rather than cross-site advertising.",
+      "id": "third-parties",
+      "title": "Third-party scripts",
+      "body": "No third-party script for advertising, analytics or social sharing is loaded by this tool.",
       "items": [
         {
-          "title": "Managing cookies in your browser",
-          "body": "You can block or delete cookies in browser settings, or use a private browsing window. Blocking cookies does not stop you generating pairs on this site."
+          "title": "If that changes",
+          "body": "Any addition would be named on this page first, and the pairing view would keep working with it blocked."
         }
       ]
     },
     {
-      "id": "further-reading",
-      "title": "Further reading",
-      "body": "The [privacy policy](/privacy/) covers name handling, exports and contact messages in full. If a browser behaviour looks unexpected, describe it on the [contact page](/contact/)."
+      "id": "clearing-storage",
+      "title": "How to clear it",
+      "body": "You can remove the stored settings at any time.",
+      "items": [
+        {
+          "title": "In the tool",
+          "body": "Clearing the list on the [Random Pair Generator](/) home page empties the roster in that browser."
+        },
+        {
+          "title": "In your browser",
+          "body": "Use your browser's site-data setting for this address. The [privacy policy](/privacy/) gives the same picture in longer form."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you use cookies at all?",
+      "answer": "No. The tool sets no cookie for analytics, advertising or preferences. What it keeps between visits is browser storage on your device, not a cookie sent back to a server."
+    },
+    {
+      "question": "Why is there no cookie consent banner?",
+      "answer": "A banner is there to ask permission for tracking cookies. This site sets none, so there is nothing to ask you to accept and no preference to save."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "url": "https://randompairgenerator.net/cookies/"
+    "name": "Cookie Policy – Random Pair Generator",
+    "url": "https://randompairgenerator.net/cookies/",
+    "description": "Cookies and local storage used by Random Pair Generator.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Random Pair Generator",
+      "url": "https://randompairgenerator.net/"
+    }
   }
 }

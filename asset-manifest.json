@@ -1,9 +1,12 @@
 {
   "available": [
-    "/images/entities/six-five-rounds.svg",
-    "/images/entities/five-byes-check.svg",
-    "/images/entities/four-three-rounds.svg",
-    "/images/entities/eight-seven-rounds.svg"
+    "/images/slots/keep-apart-pairs.png",
+    "/images/slots/partner-rotation-rounds.png",
+    "/images/vision-manifest.json",
+    "/images/entities/limit-4.svg",
+    "/images/entities/limit-6.svg",
+    "/images/entities/limit-7.svg",
+    "/images/entities/limit-8.svg"
   ],
   "missing": []
 }

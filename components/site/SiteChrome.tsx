@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
@@ -17,32 +18,59 @@ export function SiteHeader({ config, currentPath }: Props) {
   const routePath = usePathname();
   const here = normalize(routePath ?? currentPath ?? "/");
   const nav = config.nav ?? [];
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Close the phone drawer on navigation and on Escape.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [here]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
   return (
-    <header className="site-header">
-      <SiteEvents />
-      <a className="skip-link" href="#main">{strings.skipToContent}</a>
-      <div className="container site-header__inner">
-        <Link href="/" className="site-brand" aria-label={config.brandName}>
-          {config.brandLogo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={config.brandLogo} alt="" width={28} height={28} />
-          ) : null}
-          <span className="site-brand__name">{config.brandName}</span>
-        </Link>
-        <nav className="site-nav" aria-label="Site">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="site-nav__link"
-              aria-current={normalize(item.href) === here ? "page" : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
-    </header>
+    <>
+      <a className="ss-skip skip-link" href="#main">{strings.skipToContent}</a>
+      <header className="site-header">
+        <SiteEvents />
+        <div className="container site-header__inner">
+          <Link href="/" className="site-brand" aria-label={config.brandName}>
+            {config.brandLogo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={config.brandLogo} alt="" width={28} height={28} className="brand-logo" />
+            ) : null}
+            <span className="site-brand__name">{config.brandName}</span>
+          </Link>
+          <button
+            type="button"
+            className="site-menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls="site-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? strings.closeMenuLabel : strings.menuLabel}
+          </button>
+          <nav id="site-nav" className={`site-nav${menuOpen ? " is-open" : ""}`} aria-label={strings.navLabel}>
+            {nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="site-nav__link"
+                aria-current={normalize(item.href) === here ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }
 

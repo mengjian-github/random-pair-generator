@@ -1,73 +1,102 @@
 {
-  "title": "Random Pair Generator Terms of Use",
-  "description": "Terms for using Random Pair Generator, including free local use, pairing rules, acceptable use and limits of liability.",
+  "title": "Terms of Use – Random Pair Generator",
+  "description": "Conditions for using the free Random Pair Generator: no account, no payment, no warranty, and a plain limit on what the pairs are for.",
   "h1": "Terms of Use",
-  "heroText": "By using Random Pair Generator you agree to these terms. The service is provided free of charge and is run independently by its owner.",
+  "heroText": "Using this site means you accept these terms. They are short because the tool is free, needs no account and runs entirely in your browser.",
   "ctas": [
     {
-      "label": "Start pairing names",
-      "href": "/",
+      "label": "Contact the owner",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "What the service provides",
-      "body": "Random Pair Generator is a browser-based utility for teachers, workshop leaders and teams. It turns a typed list into numbered random pairs while applying the rules you set.",
+      "id": "what-the-tool-is",
+      "title": "What this tool is",
+      "body": "Random Pair Generator turns a pasted list of names into numbered pairs under the rules you set. Keep-apart pairs, locked pairs and no repeat partners are checked before any pairs are shown.",
       "items": [
         {
-          "title": "Rules and conflicts",
-          "body": "Random pairing can cover exclusions, locked pairs, two-list matching, odd bye or trio handling, and partner rotations without repeats. Constraints are checked together; conflicting rules produce an explanation and a suggested fix rather than silently relaxed output."
+          "title": "A helper, not a guarantee",
+          "body": "The pairs are drawn fairly across your list, but the list and the rules are yours. Check a result before you announce it, and keep a printout of anything you may need to prove later."
         },
         {
-          "title": "Free local access",
-          "body": "You may use the tool anonymously and without a sign-up. Pairings are generated on your device, and the method used for unconstrained multi-round rotations is described in the [privacy policy](/privacy/) alongside local processing details."
+          "title": "No account, no payment",
+          "body": "There is no sign-in and no charge. Nothing in this tool is sold, so there is no subscription to cancel."
         }
       ]
     },
     {
-      "id": "your-responsibility",
-      "title": "Your responsibility",
-      "body": "You are responsible for the names you enter and for checking results before using them with a class or group. Have permission to use personal names where that is required, or work with initials or role labels instead.",
+      "id": "how-you-may-use-it",
+      "title": "How you may use it",
+      "body": "Use the tool for any lawful pairing that a person or a team genuinely needs.",
       "items": [
         {
-          "title": "Suitable decisions",
-          "body": "Treat output as a convenience for ordinary grouping and activities. Do not rely on it as the sole basis for legal, medical, financial or other high-stakes decisions."
+          "title": "Names you have the right to use",
+          "body": "You are responsible for having permission to use the names you paste, especially where a school or workplace requires consent. Do not use a roster to decide a person's rights, pay or placement."
         },
         {
-          "title": "Fair use of the site",
-          "body": "Do not disrupt the site, attempt to bypass its security, or use automated traffic in a way that degrades access for others."
+          "title": "Sensible limits",
+          "body": "Do not try to break this site, scrape it, or use it to harass anyone. Fair use means running it at a human pace."
         }
       ]
     },
     {
-      "id": "warranties-and-liability",
-      "title": "Warranties and liability",
-      "body": "The site is provided on an as-is basis, without guarantees that it will be uninterrupted, error-free or suited to every specific event. Random selection cannot guarantee that every participant will like their partner.",
+      "id": "no-warranty",
+      "title": "Accuracy and availability",
+      "body": "The tool is provided as it is, without a warranty that it will suit every roster or stay free of error.",
       "items": [
         {
-          "title": "Limit of responsibility",
-          "body": "To the fullest extent permitted by applicable law, the site's owner is not liable for indirect or consequential losses arising from use of the tool or reliance on a pairing. Nothing in these terms excludes rights that cannot legally be excluded."
+          "title": "Your rules decide the result",
+          "body": "When a request cannot be met, the tool names the conflict rather than relaxing it. That is deliberate, and it means a result that appears is one the rules allow."
+        },
+        {
+          "title": "Availability",
+          "body": "The site may change, slow down or be unavailable. Since the work happens in your browser, a saved export keeps working after the site does not."
+        },
+        {
+          "title": "Limit of liability",
+          "body": "To the fullest extent the law allows, the owner is not liable for indirect losses from using the pairs. Nothing here removes rights you have under your own local law."
         }
       ]
     },
     {
-      "id": "changes-and-contact",
-      "title": "Changes and questions",
-      "body": "These terms may be updated when the site or its operation changes; the version published on this page applies from the time it is posted.",
+      "id": "changes-and-law",
+      "title": "Changes and governing terms",
+      "body": "These terms may be updated as the tool changes. The date of change appears beside these words.",
       "items": [
         {
-          "title": "Getting in touch",
-          "body": "For questions about these terms, write through the [contact form](/contact/). Our [cookie policy](/cookies/) explains browser storage and security cookies."
+          "title": "Where to read more",
+          "body": "How names are handled is set out in the [privacy policy](/privacy/), and stored settings are described in the [cookie policy](/cookies/)."
+        },
+        {
+          "title": "Disputes",
+          "body": "Questions about these terms go through the [contact form](/contact/). If a point cannot be settled there, the law of the owner's place of business applies."
         }
       ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens to a conflicting request?",
+      "answer": "The tool shows a constraint conflict and suggests a fix instead of producing pairs that break your rules. If you think the conflict is wrong, send the roster and the rules through the contact form."
+    },
+    {
+      "question": "Where is the record of changes?",
+      "answer": "Each revision of these terms carries the date it took effect beside the words on this page. Earlier wording is not archived on a separate page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use",
-    "url": "https://randompairgenerator.net/terms/"
+    "name": "Terms of Use – Random Pair Generator",
+    "url": "https://randompairgenerator.net/terms/",
+    "description": "Conditions for using the free Random Pair Generator.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Random Pair Generator",
+      "url": "https://randompairgenerator.net/"
+    }
   }
 }

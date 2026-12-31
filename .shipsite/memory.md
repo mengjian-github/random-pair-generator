@@ -20,4 +20,4 @@ _(none yet)_
 - 2026-12-28 · 本站 render_draft 因站长关闭本月 Cloudflare 浏览器额度（cloud_browser_held）两轮均不可用；首屏以草稿＋self_check_draft 交付，像素验证留给构建/QA，不得声称已完成视觉渲染验证。 — why: owner_browser_unavailable 提示按 check_design 继续、不阻塞；草稿已两次通过无浏览器自检，契约 check_design 通过。 (from run_92893e41-ef1-design)
 
 ## Lessons
-_(none yet)_
+- 2026-12-31 · In tool_specs acceptance cases, assertions are {"kind":"contains","value":"…"} — a "text" field is silently ignored, so error cases fail as "non-empty alone is insufficient". — why: check_design rejected both error cases until every assertion's field was renamed from text to value, matching the guide's compress example; then the contract passed. (from run_2d32ce17-a2a)

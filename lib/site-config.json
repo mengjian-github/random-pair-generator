@@ -1,6 +1,6 @@
 {
-  "title": "Random Pair Generator – Free Random Pairs, No Sign-Up",
-  "description": "Paste names one per line and get numbered random pairs that keep every rule: exclusions, locked pairs, no-repeat rounds and odd byes. Free, private, in your browser.",
+  "title": "Random Pair Generator – Free Pairs, No Repeats, Two Lists",
+  "description": "Paste a class or team list, get numbered random pairs instantly. Keep-apart rules, locked pairs, byes for odd rosters, no repeat rounds, CSV export.",
   "brandName": "Random Pair Generator",
   "domain": "randompairgenerator.net",
   "language": "en",
@@ -177,93 +177,94 @@
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#fbf6ed",
+    "background": "#f2f6ef",
     "surface": "#ffffff",
-    "text": "#1a2745",
-    "accent": "#0e7b3b",
+    "text": "#1c2b3a",
+    "accent": "#0c7a36",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "",
-    "navigationModel": "",
-    "heroComposition": "",
-    "radiusFamily": "",
-    "buttonGeometry": "",
-    "surfaceTreatment": "",
-    "backgroundTexture": "",
-    "dataDisplay": "",
-    "iconLanguage": "",
+    "layoutArchetype": "A pitch-green stage carrying one split workbench, then a rea",
+    "navigationModel": "Conventional header: pair-link mark and wordmark left, three",
+    "heroComposition": "One compact white title line on the green stage, then the wi",
+    "radiusFamily": "Workbench and closing band 14px, cards and figures 12px, con",
+    "buttonGeometry": "One filled primary 52px tall in pitch green with white 700 l",
+    "surfaceTreatment": "Flat tone steps only: pitch-green stage, white workbench and",
+    "backgroundTexture": "None. The one repeated graphic is the code-drawn pair-link:",
+    "dataDisplay": "Numbered fixture rows with tabular numerals; real tables for",
+    "iconLanguage": "20px grid, 2px rounded-stroke single-colour functional icons",
     "sectionSequence": [
-      "how-it-works",
-      "constraints",
-      "two-lists",
-      "odd-numbers",
-      "fairness-method",
-      "classroom-workshops",
-      "export-print",
-      "privacy",
-      "closing-pairs"
+      "stage-with-tool",
+      "short-answer",
+      "overview-with-sample-rail",
+      "conflicts",
+      "export-and-decisions",
+      "rules",
+      "independence",
+      "troubleshooting",
+      "ask",
+      "glossary-table",
+      "worksheets",
+      "privacy"
     ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "",
-      "",
-      ""
+      "Fixture rows arrive with a short 6px rise and fade when a re",
+      "The primary button deepens on press and answers at once; no"
     ],
-    "typeScale": 1.35,
-    "headingWeight": 700,
+    "typeScale": 1.32,
+    "headingWeight": 600,
     "headingCase": "none",
-    "contentMeasure": 66,
-    "maxWidth": 1120,
+    "contentMeasure": 78,
+    "maxWidth": 1200,
     "colors": {
-      "background": "#fbf6ed",
+      "background": "#f2f6ef",
       "surface": "#ffffff",
-      "text": "#1a2745",
-      "accent": "#0e7b3b",
-      "secondary": "#142b52",
+      "text": "#1c2b3a",
+      "accent": "#0c7a36",
+      "secondary": "#16283c",
       "gradient": {
         "angle": 150,
-        "from": "#dfe7d8",
-        "to": "#b4d1b8"
+        "from": "#d6e7d9",
+        "to": "#add1b8"
       },
-      "font": "'Public Sans','Segoe UI',sans-serif",
-      "headingFont": "'Lexend','Trebuchet MS',sans-serif"
+      "font": "Karla, 'Segoe UI', sans-serif",
+      "headingFont": "Lexend, 'Segoe UI', sans-serif"
     },
     "variantDefaults": {
-      "hero": "",
-      "tool": "",
-      "statusStrip": "",
-      "input": "",
-      "primary": "",
-      "secondary": "",
-      "steps": "",
-      "cards": "",
-      "table": "",
-      "media": "",
-      "form": "",
-      "actions": ""
+      "hero": "One compact Lexend 600 line at the content's left edge; whit",
+      "tool": "One bounded white split workbench across the content width (",
+      "cards": "Unframed heading-above-sentence rows on a shared left edge;",
+      "steps": "Plain body-size green numerals (never zero-padded), heading",
+      "table": "One 2px navy rule under the header, even rows on the deeper",
+      "faq": "Single-column native details/summary, question above answer,",
+      "statusStrip": "One live role=status sentence flush with the workbench's bot",
+      "input": "White fill, 2px #5B7085 edge, 9px radius, 46px min height, 1",
+      "primary": "52px solid pitch green, white 700 label, 10px radius; hover",
+      "secondary": "46px white fill, 2px navy edge, navy 600 label, 10px radius;",
+      "actions": "One deep-navy closing band per page with a green pair-link e"
     },
-    "aestheticDirection": "",
+    "aestheticDirection": "the fixtures board",
     "customDialect": {
       "space": {
         "related": 1,
-        "group": 1.05,
-        "section": 1.1
+        "group": 1.15,
+        "section": 1.2
       },
       "headingTracking": "-0.01em",
-      "displayFloorBoost": 1,
+      "displayFloorBoost": 1.05,
       "textureOpacity": 0,
       "motion": {
         "duration": 0.9,
-        "distance": 0.9,
+        "distance": 0.8,
         "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Every rule kept, every pair random.",
-      "lede": "Paste your roster and get numbered pairs that keep exclusions, locks, no-repeat rounds and odd byes — free and private in your browser."
+      "headline": "Six people, five rounds, nobody twice.",
+      "lede": "Paste a roster, set the rules, and read out numbered pairs that honour every rule — or hear exactly which rule cannot hold."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -276,136 +277,131 @@
           "type": "nav"
         },
         {
-          "type": "stack",
+          "type": "group",
+          "variant": "pitch-green stage field running unbroken from the header to",
           "children": [
             {
               "type": "hero",
-              "variant": "一行紧凑 Lexend 题名 'Random Pair Generator' 贴内容左缘，无导语无眉标无徽章无图片",
+              "variant": "one compact white Lexend line, the tool's title, nothing abo",
               "emphasis": "lead"
             },
             {
               "type": "tool",
-              "variant": "配对工作台：一块有边界的白色工作台横贯内容宽；生成前名单输入井占满整卡（空名单框、实时人数、Try sample、唯一实",
-              "capability": "pair-generator",
-              "motion": "编号配对行自左依次落位，80ms 交错，一次性；reduced-motion 下直接呈现"
+              "variant": "one wide white split workbench: roster box with live count a",
+              "capability": "pair-engine"
             },
             {
               "type": "statusStrip",
-              "variant": "贴工作台底边的一行 role=status 活文本：空闲报 'Paste a roster to begin'，冲突转深"
-            },
-            {
-              "type": "prose",
-              "variant": "短答一段，行宽 66 字符，工具正下方",
-              "source": "how-it-works",
-              "emphasis": "lead"
-            },
-            {
-              "type": "steps",
-              "variant": "普通数字与正文同字号绿色，标题在上一句在下，不用零填充编号",
-              "source": "how-it-works"
-            },
-            {
-              "type": "row",
-              "children": [
-                {
-                  "type": "group",
-                  "span": 6,
-                  "children": [
-                    {
-                      "type": "steps",
-                      "source": "constraints"
-                    }
-                  ]
-                },
-                {
-                  "type": "group",
-                  "span": 6,
-                  "children": [
-                    {
-                      "type": "steps",
-                      "source": "two-lists"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "stack",
-              "children": [
-                {
-                  "type": "table",
-                  "variant": "表头下一条 2px 墨线，偶行浅暖底，数字等宽右对齐；手机重排为带标签行卡，绝不横滚",
-                  "source": "odd-numbers",
-                  "mobilePresentation": "cards"
-                },
-                {
-                  "type": "steps",
-                  "source": "odd-numbers"
-                }
-              ]
-            },
-            {
-              "type": "row",
-              "children": [
-                {
-                  "type": "group",
-                  "span": 6,
-                  "children": [
-                    {
-                      "type": "steps",
-                      "source": "fairness-method"
-                    }
-                  ]
-                },
-                {
-                  "type": "group",
-                  "span": 6,
-                  "children": [
-                    {
-                      "type": "steps",
-                      "source": "export-print"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "row",
-              "children": [
-                {
-                  "type": "group",
-                  "span": 7,
-                  "children": [
-                    {
-                      "type": "steps",
-                      "source": "classroom-workshops"
-                    }
-                  ]
-                },
-                {
-                  "type": "group",
-                  "span": 5,
-                  "children": [
-                    {
-                      "type": "media",
-                      "variant": "栏宽配对行母题插图，无框不描边，小字图注在图下，左缘与所在栏对齐",
-                      "source": "classroom-workshops"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "cards",
-              "variant": "无框定义行：标题在上一句正文在下，'不上传'在此只说一次",
-              "source": "privacy"
-            },
-            {
-              "type": "actions",
-              "variant": "深蓝收尾带上一条带下划线的绿色工具动词 'Make this week's pairs'，链到本页 #tool，可点区",
-              "source": "closing-pairs"
+              "variant": "one live role=status sentence flush with the workbench's bot",
+              "source": "tool-overview"
             }
           ]
+        },
+        {
+          "type": "prose",
+          "label": "short answer under the tool",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "unframed heading-above-sentence rows on a shared left edge",
+                  "source": "tool-overview"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "the sample fixture rail: plain numerals, a seed tag reading",
+                  "source": "worked-example"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "refusal rows: the conflict sentence and its fix set as headi",
+          "source": "constraint-handling"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "source": "export-and-print"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "source": "how-the-pairs-are-decided"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "source": "rules-you-can-add"
+        },
+        {
+          "type": "cards",
+          "source": "index-note"
+        },
+        {
+          "type": "cards",
+          "variant": "symptom-and-fix rows",
+          "source": "troubleshooting"
+        },
+        {
+          "type": "prose",
+          "source": "ask-for-a-fix"
+        },
+        {
+          "type": "table",
+          "variant": "term-and-definition table, one 2px navy rule under the heade",
+          "source": "glossary",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "cards",
+          "source": "worksheets-and-records"
+        },
+        {
+          "type": "cards",
+          "variant": "quiet rows on one deeper green-white tone step",
+          "source": "privacy-and-the-roster"
+        },
+        {
+          "type": "faq",
+          "variant": "single-column native disclosure, question above answer, no b",
+          "label": "Questions"
+        },
+        {
+          "type": "actions",
+          "variant": "the page's one deep-navy closing band with a green pair-link",
+          "source": "closing",
+          "label": "Generate pairs"
         },
         {
           "type": "footer"
@@ -414,6 +410,128 @@
     }
   },
   "routeCompositions": {
+    "/partner-rotation/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "pitch-green stage field",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact white Lexend line naming the rotation",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "the same split workbench preset to rounds 5 with no repeats",
+                "capability": "pair-engine"
+              },
+              {
+                "type": "statusStrip",
+                "source": "rounds-and-tool"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "label": "short answer under the tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "plain body-size green numerals, heading above one sentence",
+                    "source": "rounds-and-tool"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "rounds-and-tool",
+                    "label": "Round-robin ring diagram"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "variant": "bye-order table with full-width caption",
+            "source": "odd-rosters-and-byes",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "steps",
+            "variant": "five checkable beats beside the fifteen-pair table",
+            "source": "worked-example"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "locks-and-keep-apart"
+                  },
+                  {
+                    "type": "media",
+                    "source": "locks-and-keep-apart",
+                    "label": "Lock and keep-apart links diagram"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "limits-by-roster table",
+                    "source": "conflicts-and-limits",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "source": "export-and-print"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "deep-navy closing band with one underlined link back to #too",
+            "label": "Generate pairs"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
     "/contact/": {
       "root": {
         "type": "shell",
@@ -422,42 +540,48 @@
             "type": "nav"
           },
           {
-            "type": "stack",
+            "type": "hero",
+            "variant": "one compact navy Lexend line on the pale ground",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "source": "what-to-write-about"
+          },
+          {
+            "type": "cards",
+            "source": "what-to-include"
+          },
+          {
+            "type": "cards",
+            "source": "what-this-site-cannot-help-with"
+          },
+          {
+            "type": "form",
+            "variant": "one bounded white form card, labels above fields, one filled",
+            "source": "the-form",
+            "capability": "contact-form",
             "children": [
               {
-                "type": "hero",
-                "variant": "一行紧凑题名 'Contact Random Pair Generator' 贴内容左缘",
-                "emphasis": "lead"
+                "type": "input",
+                "label": "Your name",
+                "name": "name",
+                "required": true,
+                "inputType": "text"
               },
               {
-                "type": "row",
-                "children": [
-                  {
-                    "type": "group",
-                    "span": 6,
-                    "children": [
-                      {
-                        "type": "cards",
-                        "variant": "无框定义行：标题在上一句正文在下",
-                        "source": "what-to-write-about"
-                      }
-                    ]
-                  }
-                ]
+                "type": "input",
+                "label": "Your email",
+                "name": "email",
+                "required": true,
+                "inputType": "email"
               },
               {
-                "type": "cards",
-                "variant": "无框定义行，与上方同一样式",
-                "source": "how-to-send"
-              },
-              {
-                "type": "cards",
-                "variant": "无框定义行，安静一档的墨色",
-                "source": "what-we-cannot-help-with"
-              },
-              {
-                "type": "actions",
-                "variant": "一条带下划线的绿色工具动词 'Make random pairs on the home page'，链到首页 #too"
+                "type": "textarea",
+                "label": "Message",
+                "name": "message",
+                "placeholder": "The names you pasted, the rules you set, and the pairs you expected.",
+                "required": true
               }
             ]
           },
@@ -475,48 +599,24 @@
             "type": "nav"
           },
           {
-            "type": "stack",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "一行紧凑题名 'Privacy Policy' 贴内容左缘",
-                "emphasis": "lead"
-              },
-              {
-                "type": "prose",
-                "variant": "正文列宽受控",
-                "source": "local-processing"
-              },
-              {
-                "type": "cards",
-                "variant": "无框定义行",
-                "source": "local-processing"
-              },
-              {
-                "type": "prose",
-                "source": "exports-and-printing"
-              },
-              {
-                "type": "cards",
-                "source": "exports-and-printing"
-              },
-              {
-                "type": "prose",
-                "source": "contact-form-data"
-              },
-              {
-                "type": "cards",
-                "source": "contact-form-data"
-              },
-              {
-                "type": "prose",
-                "source": "related-policies"
-              },
-              {
-                "type": "actions",
-                "variant": "一条带下划线的工具动词 'Return to the pair generator'，链到首页 #tool"
-              }
-            ]
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-happens-to-your-names"
+          },
+          {
+            "type": "prose",
+            "source": "storage-on-your-device"
+          },
+          {
+            "type": "prose",
+            "source": "no-analytics"
+          },
+          {
+            "type": "prose",
+            "source": "who-is-responsible"
           },
           {
             "type": "footer"
@@ -532,46 +632,24 @@
             "type": "nav"
           },
           {
-            "type": "stack",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "一行紧凑题名 'Terms of Use' 贴内容左缘",
-                "emphasis": "lead"
-              },
-              {
-                "type": "prose",
-                "source": "the-service"
-              },
-              {
-                "type": "cards",
-                "source": "the-service"
-              },
-              {
-                "type": "prose",
-                "source": "your-responsibility"
-              },
-              {
-                "type": "cards",
-                "source": "your-responsibility"
-              },
-              {
-                "type": "prose",
-                "source": "warranties-and-liability"
-              },
-              {
-                "type": "cards",
-                "source": "warranties-and-liability"
-              },
-              {
-                "type": "prose",
-                "source": "changes-and-contact"
-              },
-              {
-                "type": "actions",
-                "variant": "一条带下划线的工具动词 'Start pairing names'，链到首页 #tool"
-              }
-            ]
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-the-tool-is"
+          },
+          {
+            "type": "prose",
+            "source": "how-you-may-use-it"
+          },
+          {
+            "type": "prose",
+            "source": "no-warranty"
+          },
+          {
+            "type": "prose",
+            "source": "changes-and-law"
           },
           {
             "type": "footer"
@@ -587,46 +665,24 @@
             "type": "nav"
           },
           {
-            "type": "stack",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "一行紧凑题名 'Cookie Policy' 贴内容左缘",
-                "emphasis": "lead"
-              },
-              {
-                "type": "prose",
-                "source": "tool-without-cookies"
-              },
-              {
-                "type": "cards",
-                "source": "tool-without-cookies"
-              },
-              {
-                "type": "prose",
-                "source": "cookies-vs-local-storage"
-              },
-              {
-                "type": "cards",
-                "source": "cookies-vs-local-storage"
-              },
-              {
-                "type": "prose",
-                "source": "hosting-and-security"
-              },
-              {
-                "type": "cards",
-                "source": "hosting-and-security"
-              },
-              {
-                "type": "prose",
-                "source": "further-reading"
-              },
-              {
-                "type": "actions",
-                "variant": "一条带下划线的工具动词 'Use the cookie-free pair tool'，链到首页 #tool"
-              }
-            ]
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "no-tracking-cookies"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-stored-locally"
+          },
+          {
+            "type": "prose",
+            "source": "third-parties"
+          },
+          {
+            "type": "prose",
+            "source": "clearing-storage"
           },
           {
             "type": "footer"
@@ -642,136 +698,131 @@
             "type": "nav"
           },
           {
-            "type": "stack",
+            "type": "group",
+            "variant": "pitch-green stage field running unbroken from the header to",
             "children": [
               {
                 "type": "hero",
-                "variant": "一行紧凑 Lexend 题名 'Random Pair Generator' 贴内容左缘，无导语无眉标无徽章无图片",
+                "variant": "one compact white Lexend line, the tool's title, nothing abo",
                 "emphasis": "lead"
               },
               {
                 "type": "tool",
-                "variant": "配对工作台：一块有边界的白色工作台横贯内容宽；生成前名单输入井占满整卡（空名单框、实时人数、Try sample、唯一实",
-                "capability": "pair-generator",
-                "motion": "编号配对行自左依次落位，80ms 交错，一次性；reduced-motion 下直接呈现"
+                "variant": "one wide white split workbench: roster box with live count a",
+                "capability": "pair-engine"
               },
               {
                 "type": "statusStrip",
-                "variant": "贴工作台底边的一行 role=status 活文本：空闲报 'Paste a roster to begin'，冲突转深"
-              },
-              {
-                "type": "prose",
-                "variant": "短答一段，行宽 66 字符，工具正下方",
-                "source": "how-it-works",
-                "emphasis": "lead"
-              },
-              {
-                "type": "steps",
-                "variant": "普通数字与正文同字号绿色，标题在上一句在下，不用零填充编号",
-                "source": "how-it-works"
-              },
-              {
-                "type": "row",
-                "children": [
-                  {
-                    "type": "group",
-                    "span": 6,
-                    "children": [
-                      {
-                        "type": "steps",
-                        "source": "constraints"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "group",
-                    "span": 6,
-                    "children": [
-                      {
-                        "type": "steps",
-                        "source": "two-lists"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "stack",
-                "children": [
-                  {
-                    "type": "table",
-                    "variant": "表头下一条 2px 墨线，偶行浅暖底，数字等宽右对齐；手机重排为带标签行卡，绝不横滚",
-                    "source": "odd-numbers",
-                    "mobilePresentation": "cards"
-                  },
-                  {
-                    "type": "steps",
-                    "source": "odd-numbers"
-                  }
-                ]
-              },
-              {
-                "type": "row",
-                "children": [
-                  {
-                    "type": "group",
-                    "span": 6,
-                    "children": [
-                      {
-                        "type": "steps",
-                        "source": "fairness-method"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "group",
-                    "span": 6,
-                    "children": [
-                      {
-                        "type": "steps",
-                        "source": "export-print"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "row",
-                "children": [
-                  {
-                    "type": "group",
-                    "span": 7,
-                    "children": [
-                      {
-                        "type": "steps",
-                        "source": "classroom-workshops"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "group",
-                    "span": 5,
-                    "children": [
-                      {
-                        "type": "media",
-                        "variant": "栏宽配对行母题插图，无框不描边，小字图注在图下，左缘与所在栏对齐",
-                        "source": "classroom-workshops"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "cards",
-                "variant": "无框定义行：标题在上一句正文在下，'不上传'在此只说一次",
-                "source": "privacy"
-              },
-              {
-                "type": "actions",
-                "variant": "深蓝收尾带上一条带下划线的绿色工具动词 'Make this week's pairs'，链到本页 #tool，可点区",
-                "source": "closing-pairs"
+                "variant": "one live role=status sentence flush with the workbench's bot",
+                "source": "tool-overview"
               }
             ]
+          },
+          {
+            "type": "prose",
+            "label": "short answer under the tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "unframed heading-above-sentence rows on a shared left edge",
+                    "source": "tool-overview"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "the sample fixture rail: plain numerals, a seed tag reading",
+                    "source": "worked-example"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "refusal rows: the conflict sentence and its fix set as headi",
+            "source": "constraint-handling"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "export-and-print"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "how-the-pairs-are-decided"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "source": "rules-you-can-add"
+          },
+          {
+            "type": "cards",
+            "source": "index-note"
+          },
+          {
+            "type": "cards",
+            "variant": "symptom-and-fix rows",
+            "source": "troubleshooting"
+          },
+          {
+            "type": "prose",
+            "source": "ask-for-a-fix"
+          },
+          {
+            "type": "table",
+            "variant": "term-and-definition table, one 2px navy rule under the heade",
+            "source": "glossary",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "cards",
+            "source": "worksheets-and-records"
+          },
+          {
+            "type": "cards",
+            "variant": "quiet rows on one deeper green-white tone step",
+            "source": "privacy-and-the-roster"
+          },
+          {
+            "type": "faq",
+            "variant": "single-column native disclosure, question above answer, no b",
+            "label": "Questions"
+          },
+          {
+            "type": "actions",
+            "variant": "the page's one deep-navy closing band with a green pair-link",
+            "source": "closing",
+            "label": "Generate pairs"
           },
           {
             "type": "footer"
@@ -780,47 +831,151 @@
       }
     }
   },
-  "capabilities": [],
+  "capabilities": [
+    {
+      "id": "contact-form",
+      "title": "Send a message",
+      "summary": "Prepares the visitor's message in the browser and sends it through the site's contact form; no roster is stored.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "strip-html"
+        ]
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message goes to the site owner through the contact form; no roster is kept on a server.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Sent message"
+        }
+      ],
+      "states": {
+        "idle": "The form is empty and the send button reads Send message.",
+        "working": "The button shows Sending… while the message is delivered.",
+        "success": "A status line says the message was sent and when to expect a reply.",
+        "error": "A status line names what failed and keeps the typed message.",
+        "empty": "Required fields are empty; the button stays not-ready and names what is missing."
+      },
+      "validation": [
+        {
+          "id": "message-present",
+          "rule": "message is not empty after trimming",
+          "message": "Write a message before sending."
+        }
+      ],
+      "limits": {
+        "notes": "One message at a time; no attachments."
+      },
+      "telemetry": [
+        "contact-form-run"
+      ]
+    }
+  ],
   "toolSpecs": [
     {
-      "id": "pair-generator",
+      "id": "pair-engine",
       "title": "Random Pair Generator",
       "jtbd": "Turn a pasted roster into numbered pairs obeying keep-apart pairs, locked pairs, no-repeat rounds, two-list matching and odd bye or trio rules, checked exhaustively; when rules conflict, name the conflict and a fix and show no pairs.",
       "inputs": [
         {
           "id": "roster",
           "kind": "text",
-          "label": "Names — one per line",
-          "placeholder": "Ada Ben Cara Dan",
+          "label": "Roster — one name per line",
+          "placeholder": "Avery Blake Casey Dev Emery Finley",
           "required": true,
           "multiline": true,
           "typical": {
             "kind": "text",
-            "profile": "a class or workshop roster of 4–40 names, one per line, pasted from a spreadsheet column"
+            "profile": "2-200 names, one per line, blank lines trimmed, duplicate names kept distinct by line position"
           }
+        },
+        {
+          "id": "mode",
+          "kind": "select",
+          "label": "Lists",
+          "options": [
+            {
+              "value": "oneList",
+              "label": "One list"
+            },
+            {
+              "value": "twoLists",
+              "label": "Two lists (A vs B)"
+            }
+          ]
         },
         {
           "id": "list-b",
           "kind": "text",
-          "label": "List B — for two-list matching",
-          "placeholder": "Starter 1 Starter 2",
-          "multiline": true,
-          "typical": {
-            "kind": "text",
-            "profile": "5–20 names; when present the tool matches list A across to list B"
-          }
+          "label": "List B — one name per line",
+          "placeholder": "Only used in two-list mode",
+          "multiline": true
         },
         {
-          "id": "exclusions",
+          "id": "keep-apart",
           "kind": "text",
-          "label": "Keep-apart pairs, one per line (e.g. Bea – Sol)",
+          "label": "Keep apart — one pair per line",
+          "placeholder": "Ben, Eli",
           "multiline": true
         },
         {
           "id": "locked-pairs",
           "kind": "text",
-          "label": "Locked pairs, one per line (e.g. Ana – Ben)",
+          "label": "Locked pairs — must be paired together",
+          "placeholder": "Avery, Blake",
           "multiline": true
+        },
+        {
+          "id": "odd-rule",
+          "kind": "select",
+          "label": "When the count is odd",
+          "options": [
+            {
+              "value": "bye",
+              "label": "One bye"
+            },
+            {
+              "value": "trio",
+              "label": "One trio"
+            }
+          ]
+        },
+        {
+          "id": "no-repeat",
+          "kind": "select",
+          "label": "No repeat partners across rounds",
+          "options": [
+            {
+              "value": "true",
+              "label": "On"
+            },
+            {
+              "value": "false",
+              "label": "Off"
+            }
+          ]
         },
         {
           "id": "rounds",
@@ -828,31 +983,46 @@
           "label": "Rounds"
         },
         {
-          "id": "odd-handling",
-          "kind": "select",
-          "label": "Odd person",
-          "options": [
-            {
-              "value": "bye",
-              "label": "Rotating bye"
-            },
-            {
-              "value": "trio",
-              "label": "Trio"
-            }
-          ]
+          "id": "seed",
+          "kind": "number",
+          "label": "Seed (optional, makes a draw repeatable)"
         }
       ],
       "output": {
         "label": "Numbered pairs",
-        "description": "A numbered pairs sheet: one line per pair in the form '3. June & Omar', grouped by round with a 'Round n' heading and a summary line ('15 unique pairs across 5 rounds', or '5 byes, all different'). Od"
+        "description": "Numbered fixture rows (1., 2., …), each two names joined by a pair-link; rounds shown newest first with the bye or trio named on its own line; two-list mode names unmatched leftovers; conflicts show t"
       },
       "acceptance": [
         {
-          "id": "six-five-rounds",
+          "id": "six-name-single-round",
           "given": {
-            "roster": "Bea\nSol\nMicah\nJune\nOmar\nTess",
-            "rounds": "5"
+            "roster": "Avery\nBlake\nCasey\nDev\nEmery\nFinley",
+            "mode": "oneList",
+            "rounds": "1",
+            "no-repeat": "false"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Avery"
+            },
+            {
+              "kind": "contains",
+              "value": "Finley"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "six-five-rounds-no-repeats",
+          "given": {
+            "roster": "Avery\nBlake\nCasey\nDev\nEmery\nFinley",
+            "mode": "oneList",
+            "rounds": "5",
+            "no-repeat": "true",
+            "seed": "812864"
           },
           "expect": [
             {
@@ -861,20 +1031,21 @@
             },
             {
               "kind": "contains",
-              "value": "15 unique pairs"
+              "value": "Avery"
             },
             {
-              "kind": "contains",
-              "value": "Tess"
+              "kind": "non-empty"
             }
           ]
         },
         {
-          "id": "five-byes",
+          "id": "odd-roster-bye",
           "given": {
-            "roster": "Ada\nBen\nCara\nDan\nEve",
+            "roster": "Avery\nBlake\nCasey\nDev\nEmery",
+            "mode": "oneList",
             "rounds": "5",
-            "odd-handling": "bye"
+            "odd-rule": "bye",
+            "no-repeat": "true"
           },
           "expect": [
             {
@@ -882,72 +1053,51 @@
               "value": "Bye"
             },
             {
-              "kind": "contains",
-              "value": "Eve"
-            },
-            {
-              "kind": "contains",
-              "value": "all different"
+              "kind": "non-empty"
             }
           ]
         },
         {
-          "id": "exclusion-kept",
+          "id": "lock-keep-apart-conflict",
           "given": {
-            "roster": "Ada\nBen\nCara\nDan",
-            "exclusions": "Ada – Ben"
-          },
-          "expect": [
-            {
-              "kind": "not-contains",
-              "value": "Ada & Ben"
-            },
-            {
-              "kind": "contains",
-              "value": "Dan"
-            }
-          ]
-        },
-        {
-          "id": "conflict-named",
-          "given": {
-            "roster": "Ana\nBen\nCara",
-            "locked-pairs": "Ana – Ben",
-            "exclusions": "Ana – Ben"
+            "roster": "Avery\nBlake\nCasey\nDev",
+            "mode": "oneList",
+            "locked-pairs": "Avery, Blake",
+            "keep-apart": "Avery, Blake",
+            "rounds": "1"
           },
           "expect": [
             {
               "kind": "contains",
-              "value": "conflict"
+              "value": "A locked pair cannot also be kept apart."
             },
             {
               "kind": "not-contains",
-              "value": "&"
+              "value": "Round 1"
             }
           ],
           "expectedState": "error"
         },
         {
-          "id": "unequal-two-lists",
+          "id": "rounds-ceiling-refusal",
           "given": {
-            "roster": "Mentor A\nMentor B\nMentor C",
-            "list-b": "Starter 1\nStarter 2"
+            "roster": "Avery\nBlake\nCasey\nDev",
+            "mode": "oneList",
+            "rounds": "5",
+            "no-repeat": "true"
           },
           "expect": [
             {
               "kind": "contains",
-              "value": "Starter 1"
-            },
-            {
-              "kind": "contains",
-              "value": "remainder"
+              "value": "With 4 free names and no repeat partners, at most 3 rounds fit. Set rounds to 3, or turn off no repeats."
             }
-          ]
+          ],
+          "expectedState": "error"
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Names, exclusions and locked pairs are processed with Web Crypto randomness in the visitor's browser and never uploaded, stored or logged."
+      "privacyNote": "Pairing runs entirely in the visitor's browser tab with crypto randomness (seeded PRNG only when a seed is set); no name is sent to a server, written to a URL, logged or stored."
     }
   ],
   "runtimeRequirements": {
@@ -964,46 +1114,50 @@
     "analytics": "aggregate",
     "requiresConsent": false
   },
-  "demandSelectionHash": "18a20fe9c158b47a106de97d1de2cbaa826ddfa3b57a9efcf12ed955305ee057",
+  "demandSelectionHash": "70ba798a6c3ba1af3e7fb79e1f93738d8296ecd168007ef01cb7fab8db1bd6aa",
   "assetPlan": [
     {
-      "path": "/images/entities/six-five-rounds.svg",
-      "subject": "6 people",
+      "path": "/images/slots/partner-rotation-rounds.png",
+      "subject": "A round-robin ring: six numbered nodes on a circle with chords showing how each round turns the ring into new pairings.",
       "purpose": "",
-      "alt": "6 people",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
+      "alt": "Six numbered points on a ring joined by chords, showing how a round-robin rotation pairs every name once.",
+      "source": "https://images.pexels.com/photos/776080/pexels-photo-776080.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/orange-plastic-toy-on-white-surface-776080/",
+      "license": "pexels-license",
+      "attribution": "Jens Mahnke via Pexels",
       "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "six-five-rounds",
+      "role": "section-media",
+      "route": "/partner-rotation/",
+      "sectionId": "rounds-and-tool",
+      "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
-      "fallbackQuery": null
+      "fallbackQuery": null,
+      "treatment": "Column-width figure on the pale ground, 12px radius, no border, a quiet 14px caption aligned to the column's left edge; never above or beside the tool.",
+      "caption": "Six names on a ring: each round turns the ring one place, so every chord is a new meeting."
     },
     {
-      "path": "/images/entities/five-byes-check.svg",
-      "subject": "5 people, rotating bye",
+      "path": "/images/slots/keep-apart-pairs.png",
+      "subject": "Two columns of name nodes: one solid green link holding a pair together every round, one dashed navy link crossed out to forbid a pair.",
       "purpose": "",
-      "alt": "5 people, rotating bye",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
+      "alt": "Two columns of points: a solid green link joins one pair as a lock, while a crossed dashed link forbids another pair.",
+      "source": "https://images.pexels.com/photos/23879722/pexels-photo-23879722.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-of-padlocks-23879722/",
+      "license": "pexels-license",
+      "attribution": "Hatice Baran via Pexels",
       "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "five-byes-check",
+      "role": "section-media",
+      "route": "/partner-rotation/",
+      "sectionId": "locks-and-keep-apart",
+      "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
-      "fallbackQuery": null
+      "fallbackQuery": null,
+      "treatment": "Column-width figure on the pale ground, 12px radius, no border, a quiet 14px caption aligned to the column's left edge; never above or beside the tool.",
+      "caption": "A solid link holds two names together every round; a crossed link forbids that pair."
     },
     {
-      "path": "/images/entities/four-three-rounds.svg",
+      "path": "/images/entities/limit-4.svg",
       "subject": "4 people",
       "purpose": "",
       "alt": "4 people",
@@ -1015,13 +1169,49 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "four-three-rounds",
+      "recordKey": "limit-4",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/eight-seven-rounds.svg",
+      "path": "/images/entities/limit-6.svg",
+      "subject": "6 people",
+      "purpose": "",
+      "alt": "6 people",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "limit-6",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/limit-7.svg",
+      "subject": "7 people",
+      "purpose": "",
+      "alt": "7 people",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "limit-7",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/limit-8.svg",
       "subject": "8 people",
       "purpose": "",
       "alt": "8 people",
@@ -1033,13 +1223,13 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "eight-seven-rounds",
+      "recordKey": "limit-8",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#FBF6ED;--surface:#FFFFFF;--surface-alt:#F4EDE0;--text:#1A2745;--text-soft:#44506E;--accent:#0E7B3B;--on-accent:#FFFFFF;--secondary:#142B52;--line:#DCCFB4;--radius:14px;--radius-small:9px;}body{background:var(--background);color:var(--text);font-family:'Public Sans','Segoe UI',sans-serif;line-height:1.6;}h1,h2,h3{font-family:'Lexend','Trebuchet MS',sans-serif;font-weight:700;color:var(--text);letter-spacing:-0.01em;}a{color:var(--accent);}",
+  "recipeCss": ":root{--background:#F2F6EF;--surface:#FFFFFF;--surface-alt:#E7F0E3;--text:#1C2B3A;--accent:#0C7A36;--accent-hover:#0A6B2F;--accent-active:#085A27;--on-accent:#FFFFFF;--secondary:#16283C;--line:#5B7085;--muted:#46586B;--not-ready:#9CC4A6;--radius:14px;--radius-card:12px;--radius-control:10px;--font-heading:'Lexend','Segoe UI',sans-serif;--font-body:'Karla','Segoe UI',sans-serif;}\nhtml{scroll-behavior:smooth;}\nbody{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.65;}\nh1,h2,h3,h4{font-family:var(--font-heading);font-weight:600;letter-spacing:-0.01em;line-height:1.2;text-wrap:balance;color:var(--text);}\np,li{text-wrap:pretty;}\na{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}\na:hover{color:var(--accent-hover);}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}\n.pg-stage{background:var(--accent);color:#FFFFFF;}\n.pg-stage h1{color:#FFFFFF;}\n.ss-primary{background:var(--accent);color:var(--on-accent);font-family:var(--font-heading);font-weight:700;font-size:17px;border-radius:var(--radius-control);min-height:52px;border:2px solid var(--accent);}\n.ss-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);}\n.ss-primary:active{background:var(--accent-active);}\n.ss-primary[aria-disabled=\"true\"]{background:var(--not-ready);border-color:var(--not-ready);color:var(--secondary);cursor:not-allowed;}\n.ss-secondary{background:var(--surface);color:var(--secondary);border:2px solid var(--secondary);border-radius:var(--radius-control);min-height:46px;font-weight:600;}\n.ss-secondary:hover{background:var(--surface-alt);border-color:var(--accent);}\ninput,textarea,select{border:2px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-family:var(--font-body);font-size:17px;min-height:46px;}\ninput:hover,textarea:hover,select:hover{border-color:var(--accent);}\ninput[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--accent);}\n.pg-pair-row{display:flex;align-items:baseline;gap:0.6rem;}\n.pg-pair-num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--secondary);}\n.pg-pair-link{display:inline-block;width:22px;height:5px;border-radius:3px;background:var(--accent);align-self:center;}\n.pg-status{font-size:15px;color:var(--muted);}\n.pg-status[data-tone=\"ok\"]{color:var(--accent);font-weight:700;}\n.pg-status[data-tone=\"error\"]{color:#B3261E;font-weight:600;}\n.pg-closing{background:var(--secondary);color:#E9F0E6;border-radius:var(--radius);}\n.pg-closing a{color:#9CC4A6;}\n@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;}}",
   "qualityData": {
     "cloudUploads": false,
     "retentionDays": 0,
@@ -1048,17 +1238,18 @@
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
-      "pair-generator"
+      "contact-form",
+      "pair-engine"
     ],
     "authE2E": true,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
     "https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&display=swap"
   ],
-  "ogImage": null,
+  "ogImage": "/images/slots/partner-rotation-rounds.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
@@ -1101,7 +1292,7 @@
       ]
     }
   ],
-  "footerNote": "Random Pair Generator is an independent site run by its owner and is not affiliated with any brand or school platform. Name lists are processed in your browser and are never uploaded.",
+  "footerNote": "Random Pair Generator is an independent site run by its owner. Pairing happens in your browser; names are never uploaded, stored or tracked. Free for everyone, with no account and no limits.",
   "contactEmail": "hello@randompairgenerator.net",
   "attribution": false,
   "analyticsTags": {

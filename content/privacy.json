@@ -1,76 +1,104 @@
 {
-  "title": "Random Pair Generator Privacy Policy",
-  "description": "How Random Pair Generator keeps name lists local in your browser, handles contact messages and protects exported CSV files.",
+  "title": "Privacy Policy – Random Pair Generator",
+  "description": "Random Pair Generator runs in your browser. Names are paired on your device, never uploaded, and never written into a URL, a log or an account.",
   "h1": "Privacy Policy",
-  "heroText": "Random Pair Generator processes your name lists locally in your browser. The tool does not upload rosters or put them into analytics, page URLs, server logs or stored browser data.",
+  "heroText": "This policy says what happens to the names you type, where the pairings are worked out, and what this site does and does not keep.",
   "ctas": [
     {
-      "label": "Return to the pair generator",
-      "href": "/",
+      "label": "Read the terms of use",
+      "href": "/terms/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "local-processing",
-      "title": "Lists stay on your device",
-      "body": "Typing or pasting names into the tool does not send those names to our server. Shuffling and checking constraints happen on your device without an account or AI processing.",
+      "id": "what-happens-to-your-names",
+      "title": "What happens to your names",
+      "body": "Names are read and paired inside your own browser. They are never sent anywhere to be matched.",
       "items": [
         {
-          "title": "What is never stored by the tool",
-          "body": "Rosters, pairings and exclusions are not written to cookies, local storage or a user profile. Refreshing or closing the page clears the working list from memory."
+          "title": "Where the work runs",
+          "body": "The shuffle, the constraint checks and the numbered pairs run on the device in front of you. Cryptographic randomness comes from the browser itself, so a round cannot be predicted from an earlier one."
         },
         {
-          "title": "Randomness and rotations",
-          "body": "Selections use your browser's cryptographic randomness. Multi-round schedules follow the circle method where applicable, with your constraints checked before random pairs are shown."
+          "title": "What is never stored",
+          "body": "Rosters are not written to a server database. They do not appear in this site's request logs, in an analytics event, or in the address bar, so a copied link never carries your names."
         },
         {
-          "title": "Edits and clearing",
-          "body": "Editing the names clears earlier results so an old pairing is not mistaken for a fresh one. The Clear all action empties the current workspace on screen."
+          "title": "Duplicate names",
+          "body": "Because a roster stays on your device, a repeated name is told apart by the tool's own numbering and is never sorted into a shared record on this site."
         }
       ]
     },
     {
-      "id": "exports-and-printing",
-      "title": "Copies, prints and exports",
-      "body": "When you copy, print or download results, the output is created locally for you. From that point, copies saved on your device or in a spreadsheet app are under your control.",
+      "id": "storage-on-your-device",
+      "title": "Browser storage on your device",
+      "body": "This site stores small settings locally so your choices survive a refresh.",
       "items": [
         {
-          "title": "Spreadsheet safety",
-          "body": "CSV exports include safeguards against formula injection so a spreadsheet does not readily execute a name entry as a formula."
+          "title": "Clearing it",
+          "body": "Your browser can clear that saved state in one step, and the [cookie policy](/cookies/) lists the same points in short form."
         }
       ]
     },
     {
-      "id": "contact-form-data",
-      "title": "Messages you send us",
-      "body": "Using the contact form sends only what you choose to write, plus the technical details needed to deliver and protect the submission. The form keeps your message and reply details so the site owner can respond.",
+      "id": "no-analytics",
+      "title": "Analytics and third parties",
+      "body": "No analytics script, advertising tag or third-party tracking pixel is loaded by this site.",
       "items": [
         {
-          "title": "No marketing list",
-          "body": "Contact details are used to handle your enquiry, not sold or added to promotional mailing lists."
+          "title": "If that changes",
+          "body": "If measurement is ever added, this page will name it and the tool will still work with it blocked. Nothing about your roster would be measured."
         },
         {
-          "title": "Retention and deletion",
-          "body": "Messages are kept only as long as needed to handle the enquiry and any follow-up or legal obligation. To ask for deletion, use the [contact page](/contact/) and identify the message and approximate date."
+          "title": "No sharing",
+          "body": "Because names never reach this site, there is nothing to sell, share or disclose to a third party."
         }
       ]
     },
     {
-      "id": "related-policies",
-      "title": "Related policies",
-      "body": "For how cookies and hosting security relate to local use, read the [cookie policy](/cookies/). The rules for using the tool are set out in the [terms of use](/terms/)."
+      "id": "who-is-responsible",
+      "title": "Who is responsible",
+      "body": "Random Pair Generator is an independent site, run by its owner.",
+      "items": [
+        {
+          "title": "Your choices",
+          "body": "Use the tool without an account, at any time. To ask about this policy or a stored setting, send a message through the [contact form](/contact/)."
+        }
+      ]
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or failure, duration, output size) to keep the service reliable; it never records names, file contents or results.",
+      "items": []
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you store the names I paste?",
+      "answer": "No. The roster is read and paired in your browser and is not sent to a server. It is not put in a URL, a log, or an analytics event, so nothing on this site holds a copy of it after you close the tab."
+    },
+    {
+      "question": "Is the pairing random or predictable?",
+      "answer": "Each draw uses cryptographic randomness from your browser, so the pairs cannot be predicted in advance. If you set a fixed seed, the result repeats exactly; that seed is yours to choose and this site does not keep it."
+    },
+    {
+      "question": "What if I clear my browser data?",
+      "answer": "Clearing site data removes the local settings the tool saved, such as your last roster and rule choices. Nothing else is affected, because there is no account to restore and no server copy to reach."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy",
-    "url": "https://randompairgenerator.net/privacy/"
+    "name": "Privacy Policy – Random Pair Generator",
+    "url": "https://randompairgenerator.net/privacy/",
+    "description": "How Random Pair Generator handles names, local storage and analytics.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Random Pair Generator",
+      "url": "https://randompairgenerator.net/"
+    }
   }
 }

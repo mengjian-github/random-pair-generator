@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-31T01:43:50.433Z",
+  "assets": {
+    "/images/slots/keep-apart-pairs.png": {
+      "path": "/images/slots/keep-apart-pairs.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A rusty chain-link fence is adorned with silver and gold padlocks and tied red and white strings against a blurred green background.",
+      "subjectTags": [
+        "fence",
+        "padlock",
+        "rust",
+        "chain-link",
+        "string",
+        "lock"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-31T01:43:50.433Z",
+      "sourceEtag": "d4f2f552cd0a36b83143a30b3e306a57"
+    },
+    "/images/slots/partner-rotation-rounds.png": {
+      "path": "/images/slots/partner-rotation-rounds.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "An orange plastic spinning top balances on its point on a reflective white surface, with a shallow depth of field blurring the dark background.",
+      "subjectTags": [
+        "spinning-top",
+        "toy",
+        "reflection",
+        "orange",
+        "macro",
+        "plastic"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-31T01:43:50.433Z",
+      "sourceEtag": "67b0c302bfc7846eebed5ddf64a21804"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-31T01:43:50.433Z"
+  }
+}

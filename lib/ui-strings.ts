@@ -85,6 +85,15 @@ const primary = {
   workedLoad: "Load this example",
   workedInputsLabel: "Inputs",
   workedOutputLabel: "Reproducible result",
+  sampleTag: "Sample",
+  navLabel: "Site",
+  faqHeading: "Questions, answered",
+  relatedLabel: "Related:",
+  relatedRotationPrefix: "Need several rounds without pairing anybody twice? Use the",
+  relatedRotationLink: "Partner Rotation Generator",
+  relatedHomeLink: "Random Pair Generator",
+  relatedContactLink: "Contact",
+  contactClosingCta: "Make random pairs on the home page",
 };
 
 export type UiStringKey = keyof typeof primary;

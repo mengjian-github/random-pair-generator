@@ -2,7 +2,7 @@
   "title": "Partner Rotation Generator – Fair Rounds, No Repeats",
   "description": "Generate partner rotations where nobody repeats a partner across rounds. Paste a list, choose your rounds and get a fair schedule with rotating byes.",
   "h1": "Partner Rotation Generator",
-  "heroText": "Paste one roster with one name per line, choose how many rounds you need, and press Generate pairs. This partner rotation generator treats every round as part of one schedule: each person meets somebody new, and the whole rotation is checked together rather than drawn round by round.",
+  "heroText": "Paste one name per line, set the rounds and generate your partner rotation. For six people, use five rounds to give everyone a chance to meet once. Check the pairs before handing out the schedule.",
   "ctas": [
     {
       "label": "Open the standard pair generator",
@@ -13,25 +13,25 @@
     {
       "id": "how-it-works",
       "title": "How partner rotation works",
-      "body": "Partner rotation is a preset of the site's existing pairing engine, not a separate draw repeated with a new label. You supply one roster and a round count. The engine then looks for a complete schedule in which a pairing used in an earlier round cannot appear again. That distinction matters: drawing each round independently can avoid repeats for several rounds and then quietly repeat an earlier partner. Here, all requested rounds are solved together, and the finished result is checked as one connected plan. For a single activity where you do not need later rounds, the [main random pair generator](/) remains the simpler starting point.",
+      "body": "Start with one list and count the available partners for any single person. If there are six names, each person can meet five other people. Set five rounds and look across the whole partner rotation for repeats. The order of the two names in a row makes no difference. A fresh draw for each workshop gives you less control because yesterday’s pairs can return today. For a single activity where you do not need later rounds, the [main random pair generator](/) remains the simpler starting point.",
       "items": [
         {
-          "title": "Round-robin circle method",
-          "body": "The scheduling method behind the rotation is round-robin scheduling, commonly arranged with the circle method. One position stays anchored while the other names move around a circle between rounds. The positions facing each other form that round's pairs. Because the movement is systematic, it gives the engine a structured way to visit different combinations without relying on luck to avoid an old pairing."
+          "title": "Sketch a partner rotation on paper",
+          "body": "Write Ava, Ben and Cleo across the top of a sheet. Place Fran, Eli and Dev underneath in that order. Each column is one pair. Keep Ava still. Move Fran into Ben’s place, Ben into Cleo’s, Cleo into Dev’s, Dev into Eli’s and Eli into Fran’s. Read the new pairs down the columns. Repeat this same move three more times to get five rounds. Compare the partners in your own table with the example below. You are looking for complete coverage, so a different order is fine."
         },
         {
           "title": "Repeat-free means pair-based",
           "body": "No repeat applies to a pairing of two people, not merely to a person's position on the page. Someone can appear first on the left, later on the right, and in a different part of the printed order without that counting as a repeated partner. The check compares the people in each pair across all rounds."
         },
         {
-          "title": "Checked before it is shown",
-          "body": "A result is only accepted when the requested rounds can coexist with your other rules. The engine does not fill a difficult final round by recycling an earlier partner and hoping nobody notices. If the full set of requirements cannot be met, you get an explanation of the conflict instead of a schedule that only looks valid at first glance."
+          "title": "Check the schedule before using it",
+          "body": "The generator looks for fresh combinations first. When those run out, the result can contain a previous pairing. A table with every round filled can still have a repeat. In a partner rotation for six people, a sixth round would require 18 rows, but only 15 different pairs exist. We tried it with six names and saw all 18 rows. Stop at five and use the next activity for a whole-group discussion, or make the extra round a deliberate reunion."
         }
       ]
     },
     {
       "id": "worked-example",
-      "title": "Worked example: six people, five rounds",
+      "title": "Six people, five rounds and a complete partner rotation",
       "body": "You can reproduce this example on the live tool before relying on it for a class or session. Paste the six names below into the roster box, set the rotation to five rounds, leave exclusions and locks empty, and press Generate pairs. The expected checked output contains 15 unique pairs: every possible pairing of the six people appears exactly once, with no repeated partner in any round. Use the example block beside or just below the tool to edit the names while keeping the same round count. Changing the names changes who appears in the schedule, but it should not change these structural checks: three pairs per round, six different people per round, and no pair listed twice anywhere in the full output.",
       "items": [
         {
@@ -62,8 +62,8 @@
     },
     {
       "id": "odd-numbers",
-      "title": "Odd rosters and the rotating bye",
-      "body": "An odd roster cannot pair everyone in pairs during every round, so one person receives a bye. The bye is a place in the schedule, not an exclusion from the group: that person participates in every other round. Byes rotate through the roster so the same person is not left out round after round. The site keeps its pairing format intact; it does not respond to an odd headcount by inventing groups of three. When you add a seventh name to the six-person example and generate a rotation with enough rounds for everyone to circulate, the schedule displays which person is sitting out in each round. Read down the bye positions to check that the responsibility moves instead of staying attached to one name.",
+      "title": "Partner rotation for seven people with a bye or a trio",
+      "body": "Open More options and choose Rotating bye to keep everyone in groups of two. With seven people, three pairs work while the seventh person takes a break. Give that person a specific job, such as keeping time or collecting a question for discussion, and rotate the job with the break.\n\nOur seven-round partner rotation produced 28 rows in the downloaded CSV. There were 21 meetings and seven entries marked “bye (sits out)”. Each person took one break. This gives you two checks before class. Every name should appear once per round and once beside a bye across the whole file.\n\nChoose Trio instead if everyone needs a speaking role in the same round. For seven names and one round, we got two pairs and a group of three. The CSV puts two names together in the Person B column for the trio. Count all three relationships inside that group if the next activity needs fresh partners. The seven-round calculation for a rotating bye no longer applies.",
       "items": [
         {
           "title": "What a bye looks like on screen",
@@ -77,8 +77,8 @@
     },
     {
       "id": "conflicts",
-      "title": "Limits, conflicts and rule conflicts",
-      "body": "Repeat-free rotation has a mathematical ceiling. An even roster of N people supports at most N−1 repeat-free rounds, because each person has only N−1 possible partners. Six people therefore reach five rounds, which is why the worked example can include every possible pair. Asking for more rounds does not silently turn rotation into ordinary random draws. The tool names the conflict and suggests a practical fix, such as lowering the round count to a feasible number. If exclusions or locked pairs make a smaller request impossible, the message points to the rules involved rather than blaming the roster size alone.",
+      "title": "When a partner rotation runs out of new matches",
+      "body": "Repeat-free rotation has a mathematical ceiling. An even roster of N people supports at most N−1 repeat-free rounds, because each person has only N−1 possible partners. Six people therefore reach five rounds, which is why the worked example can include every possible pair. A partner rotation with exclusions can hit its limit sooner. Suppose Ava has five potential partners but cannot work with Ben. Ava has only four permitted partners left. An extra round for the other people cannot give Ava a fifth new match. Reduce the round count first, then look at the effect on everyone else before changing any rule intended to keep people apart.",
       "items": [
         {
           "title": "When requested rounds exceed the ceiling",
@@ -96,12 +96,12 @@
     },
     {
       "id": "who-it-serves",
-      "title": "Who uses partner rotation and how",
+      "title": "Partner rotation in weekly meetings and classes",
       "body": "Partner rotation fits situations where the same group meets repeatedly but should not fall back into familiar pairs. Teachers can paste a class roster for lab partners or discussion partners, keep the rounds corresponding to successive activities, and project each round when students are ready to move. Workshop facilitators can use numbered rounds for short mixers while keeping the schedule visible at the front of the room. Club organisers can print the round cards for a noticeboard or table so members do not have to gather around one screen.",
       "items": [
         {
           "title": "Rotate week to week without carrying a spreadsheet",
-          "body": "Use one round per meeting within a single generated schedule, rather than creating a fresh unrelated draw each week. A weekly session that only needs independent pairs and no memory of earlier meetings can instead use the [home page pair tool](/). Keeping those two jobs separate prevents you from treating a rotation cap as a fault in a one-off draw."
+          "body": "Use one round per meeting within a single generated schedule, rather than creating a fresh unrelated draw each week. A weekly session that only needs independent pairs and no memory of earlier meetings can instead use the [home page pair tool](/). Keeping those two jobs separate prevents you from treating a rotation cap as a fault in a one-off draw. A useful way to run a partner rotation in a language class is to hold the topic steady for two rounds. Change the speaker first and then the listener. Ask each person to keep one question that elicited a longer answer."
         },
         {
           "title": "Keep one partnership together",
@@ -115,8 +115,8 @@
     },
     {
       "id": "verification-troubleshooting",
-      "title": "Verification, export and troubleshooting",
-      "body": "Do not judge a rotation only by whether the first round looks mixed. Check the columns and the whole schedule. A valid result has the expected number of pairs in each round, every participating person appears once in that round, and no unpreserved pair appears in two rounds. On an odd roster, also check that the displayed bye changes and that the person on a bye is not listed in a pair at the same time. These checks work with any names, including fictional names used to test a setup before entering a real class list.",
+      "title": "Check your partner rotation in the exported CSV",
+      "body": "Sort a copy of the partner rotation by Round. Read all the rows with the same number together before moving on to the next group. A valid result has the expected number of pairs in each round, every participating person appears once in that round, and no unpreserved pair appears in two rounds. On an odd roster, also check that the displayed bye changes and that the person on a bye is not listed in a pair at the same time. These checks work with any names, including fictional names used to test a setup before entering a real class list.",
       "items": [
         {
           "title": "Copy and CSV match the screen",
@@ -128,25 +128,25 @@
         },
         {
           "title": "If a partner appears twice",
-          "body": "Check whether you entered the same person under two spellings, because the engine compares the roster entries you supplied. Also check whether a locked pair was deliberately held across rounds. For an ordinary unlocked pair with unique roster entries, a repeated pairing is a bug: record the input, round count and active More options settings, then use the site's [contact page](/contact/) to report it with a small reproducible example."
+          "body": "Look for the same two names in the opposite order and check the lock list. A planned lock explains a repeat. For an unplanned repeat, compare your round count with the number of available partners. Shorten the schedule and check again. If the same problem persists within the limit, keep a copy with initials in place of names and the exact round and rule settings so the result can be examined without sharing your roster. Report the partner rotation example on the [contact page](/contact/)."
         }
       ]
     },
     {
       "id": "privacy-and-privacy-checks",
       "title": "Names stay in your browser",
-      "body": "The rotation runs locally in your browser. Pasted roster text is not uploaded to an account, placed in a sharing URL, or needed on a server to calculate the rounds. There is no account to create and no stored roster on the site to recover later, so copy or export a schedule you want to keep. You can verify the privacy claim yourself with your browser's network tools: open the network panel, generate a rotation using a distinctive test name, and check that the name does not appear in request payloads. This local operation also means clearing or closing the page removes your working session rather than retrieving it from a cloud history.",
+      "body": "The partner rotation runs locally in your browser. Pasted roster text is not uploaded to an account, placed in a sharing URL, or needed on a server to calculate the rounds. There is no account to create and no stored roster on the site to recover later, so copy or export a schedule you want to keep. You can verify the privacy claim yourself with your browser's network tools: open the network panel, generate a rotation using a distinctive test name, and check that the name does not appear in request payloads. This local operation also means clearing or closing the page removes your working session rather than retrieving it from a cloud history.",
       "items": [
         {
-          "title": "A safe test with synthetic names",
+          "title": "Demonstrate a partner rotation with anonymous labels",
           "body": "Use labels such as Person A, Person B and Person C when demonstrating the tool to colleagues. You can confirm the schedule logic, exports and conflict messages without exposing student or member names during the demonstration."
         }
       ]
     },
     {
       "id": "generate-your-rotation",
-      "title": "Ready to build the schedule?",
-      "body": "Paste your roster, choose the rounds and keep any exclusions or locks you genuinely need. [Generate pairs](#tool)"
+      "title": "Build your own partner rotation",
+      "body": "Paste your roster, set the length of your partner rotation and keep any exclusions or locks you genuinely need. [Generate pairs](#tool)"
     }
   ],
   "faq": [
@@ -156,7 +156,7 @@
     },
     {
       "question": "Can I use the rotation preset to match two separate lists?",
-      "answer": "No. This page takes one roster because people from that roster rotate among themselves. For matching one list against another, open the [standard pair generator](/) and use its two-list mode instead."
+      "answer": "Yes. Open More options, choose Two lists and add the second roster. We tested three names in each list for one round and got three pairs, each with one name from each side. Use one list when everyone can work with everyone else. You can also start from the [standard pair generator](/)."
     },
     {
       "question": "Can I save a named rotation in an account and open it next week?",

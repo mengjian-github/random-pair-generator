@@ -457,10 +457,20 @@ export function PairGeneratorTool({
       ) : null}
 
       {state === "success" && result ? (
-        <div data-tool-output ref={resultRef} tabIndex={-1} className="pg-result" aria-live="polite">
+        <div
+          data-tool-output
+          ref={resultRef}
+          tabIndex={-1}
+          className="pg-result"
+          aria-live="polite"
+          {...(userGenerated.current ? {} : { "data-shipsite-sample": "" })}
+        >
           <div className="pg-result-head">
             <div className="pg-result-summaries">
-              <p className="pg-result-title">{t.resultTitle}</p>
+              <p className="pg-result-title">
+                {t.resultTitle}
+                {!userGenerated.current ? <span className="pg-sample-tag">{t.sampleTag}</span> : null}
+              </p>
               <p className="pg-result-summary">
                 {formatMessage(t.pairsSummary, { pairs: uniquePairs, rounds: result.rounds.length })}
                 {byesInResult > 0 && allByesDifferent ? ` · ${formatMessage(t.byesSummary, { byes: byesInResult })}` : ""}

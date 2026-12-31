@@ -1,11 +1,11 @@
 {
   "name": "Random Pair Generator",
   "short_name": "Random Pair Generator",
-  "description": "Paste names one per line and get numbered random pairs that keep every rule: exclusions, locked pairs, no-repeat rounds and odd byes. Free, private, in your browser.",
+  "description": "Paste a class or team list, get numbered random pairs instantly. Keep-apart rules, locked pairs, byes for odd rosters, no repeat rounds, CSV export.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#fbf6ed",
-  "theme_color": "#fbf6ed",
+  "background_color": "#f2f6ef",
+  "theme_color": "#f2f6ef",
   "icons": [
     {
       "src": "/favicon.svg",

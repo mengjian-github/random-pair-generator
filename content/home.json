@@ -2,7 +2,7 @@
   "title": "Random Pair Generator – Free Pairs, No Sign-Up",
   "description": "Random Pair Generator builds free numbered pairs in seconds. Exclude pairings, lock pairs, rotate partners across rounds and export safely, with no sign-up.",
   "h1": "Random Pair Generator",
-  "heroText": "Paste a class or workshop list and press Generate pairs to get numbered pairs straight away. Random Pair Generator is free to use without limits or an account, for one list or two.",
+  "heroText": "Paste one name per line into the Random Pair Generator and choose how many rounds to draw. Use one list for partners or two for mentors and learners. Try the eight-name sample to see a five-round schedule before entering your own roster.",
   "ctas": [
     {
       "label": "Generate pairs",
@@ -13,108 +13,126 @@
   "sections": [
     {
       "id": "keep-apart-lines",
-      "title": "Keep-apart pairs: write one pair per line",
-      "body": "Every random pair generator with exclusions needs a plain way to say which pairings must never happen. Here it is one pair per line under More options, the two names joined by a dash: “Ana – Ben”. Names match loosely — extra spaces, capitals, and hyphens typed instead of dashes all resolve to the same two people, and comma or semicolon separated pairs on one line work as well. A keep-apart line is a hard rule, not a preference: the random pairs generator tests every draw against the full list before anything is shown, so a forbidden pair is never handed out, not even once. Teachers use keep apart pairs most for seating charts — two students who distract each other — and for lab partners who share equipment; a coach writes the same lines to split siblings across teams. Keep the list as short as the problem needs: every line removes combinations from the draw, and twenty exclusions on a ten-person roster can make some rounds impossible before any names run out.",
+      "title": "How to keep specific people apart",
+      "body": "Open More options and find Keep-apart pairs. Write two names on each line, separated by a comma or a dash with a space on either side. Use the names exactly as they appear on your roster. A safe way to enter a hyphenated name is to use a comma between the two people. For example, Kim-Lee, Robin asks the Random Pair Generator to keep Kim-Lee away from Robin.\n\nStart with one round and four names, Ash, Birch, Cedar and Elm. Enter Ash – Birch as the only exclusion. Look for Ash in the result. Cedar or Elm can be the partner. If Ash meets Cedar, the other pair must be Birch and Elm. If Ash meets Elm, the other pair must be Birch and Cedar. Those are the only two arrangements meeting the rule when everyone works in pairs.\n\nNow add a second line for Ash – Cedar. With four people and those two exclusions, Ash must meet Elm. Generating again can change the order on screen, but the assignment has no other solution. This quick test shows why a draw can look predictable after you add rules. Check the room you have left for different matches before expecting a new combination every round.",
       "table": {
         "caption": "Keep-apart lines and what each one does",
-        "columns": ["You write", "The generator does"],
+        "columns": [
+          "You write",
+          "The generator does"
+        ],
         "rows": [
-          { "cells": ["Ana – Ben", "Ana and Ben are never paired, in any round"] },
-          { "cells": ["Ana – Ben on one line, Cara – Dan on the next", "Both pairs are kept apart; every rule is checked on every round"] },
-          { "cells": ["ana,  BEN", "The same rule — spacing, capitals and dash style do not matter"] }
+          {
+            "cells": [
+              "Ana – Ben",
+              "Ana and Ben are never paired, in any round"
+            ]
+          },
+          {
+            "cells": [
+              "Ana – Ben on one line, Cara – Dan on the next",
+              "Both pairs are kept apart; every rule is checked on every round"
+            ]
+          },
+          {
+            "cells": [
+              "ana,  BEN",
+              "The same rule — spacing, capitals and dash style do not matter"
+            ]
+          }
         ]
       }
     },
     {
       "id": "two-list-keep-apart",
-      "title": "Keep-apart rules when pairing two lists",
-      "body": "Switch the tool to two lists and it becomes a random pair generator from two lists: everyone in List A is matched with one person in List B, which is how mentors meet new starters and how reading buddies get assigned across two classes. Keep-apart lines still apply there, with a narrower meaning worth knowing before you type them. A rule like “Ana – Ben” stops that match only when one of the two sits in List A and the other in List B — two people who are both on List A can never meet anyway, because the draw only crosses between the lists. If two people on the same side must be kept apart, pair from one list instead, or move one of them across for the run. Exclusions never block a whole person: only the named combinations are refused, so Ana is still matched with someone else in List B. When the lists are different sizes, the extras on the longer list come back as a reported remainder instead of being dropped silently."
+      "title": "Match mentors with new starters from two lists",
+      "body": "Put the mentors in the first box. Under More options, set How to pair to Two lists and put the new starters in List B. Each match should contain someone from each side. This is also useful for assigning reviewers to authors or matching speakers to listeners. Use the Random Pair Generator with a single list when everyone can take either role.\n\nTry two mentors, Ash and Birch, with three starters, Cedar, Elm and Yew. Set Rounds to 3 and choose Rotating bye. Each round gives you two active matches and one person waiting on the larger side. With no restrictions, three rounds give each mentor time with all three starters. Each starter works twice and waits once. You can give the person waiting a short observation task so no one loses the time.\n\nTo keep a mentor away from a particular starter, enter a line that crosses the two lists. A rule between Ash and Birch changes nothing here because the two mentors already work on the same side. If a mentor and a starter share a name, give each a short, distinct label on the roster and use that same label in the rules. Avoid putting private reasons for an exclusion in a display name."
     },
     {
       "id": "unsolvable-rounds",
-      "title": "What happens when keep-apart rules leave a round unsolvable",
-      "body": "Exclusions can be written so that no arrangement satisfies them. Keep three people apart from both of the others on a four-person list with one bye per round, and there is no way left to seat everyone. The behaviour then is deliberately blunt: the result area is cleared of the previous draw, no pairs appear, and the generator names the problem — “Could not match everyone under these rules. Check the keep-apart and locked pairs or change the odd-person rule.” Nothing is quietly relaxed: no rule is dropped, no forbidden pair allowed, no half-finished round left on screen. That matters most in the moment a stale board would be dangerous — an old roster's pairs never survive a rule change they contradict, so a printout taken a minute earlier cannot be mistaken for the current draw. Recovery is the same three moves every time: remove the keep-apart line that created the clash, add a person so a bye or a trio has room, or switch the odd-person rule — then press Generate pairs again and the fresh draw is checked against exactly the rules now in the box."
+      "title": "What to do when there is no valid draw",
+      "body": "Three people can all have an available partner individually while the whole group still cannot be matched. Take a group of four. If Ash, Birch and Cedar must each stay apart from the other two, all three need Elm. One partner cannot cover those three places at the same time. A new shuffle cannot create the missing options.\n\nCheck for a direct conflict first. Enter Ash and Birch on both the locked and keep-apart lists. The Random Pair Generator reports the conflict and withholds the result. If Cedar is actually the person who needs to work with Ash, replace the lock with Ash, Cedar. Leave the exclusion in place and run the draw again. You should see Ash with Cedar and Birch with Elm.\n\nFor a larger class, test a copy of the roster with one round and check the number of people in each role. Compare each spelling with the rule lines and look for anyone locked to two partners. Keep required exclusions in place while you check. If there is no acceptable schedule, change the activity, bring in another available partner or arrange a supervised alternative. A scheduling difficulty is a reason to revisit the format, never a reason to disregard a required separation."
     },
     {
       "id": "odd-names-blanks",
-      "title": "Duplicate names, blank lines and odd headcounts",
-      "body": "Real rosters are messy, and the random pair generator for teacher use is written for the messy ones. Blank lines and stray spaces are dropped on paste, so copying straight from a spreadsheet column leaves nothing to tidy by hand. Duplicate names are kept as written: two entries called Sam are two people who can each be paired, though they read the same on the result — prefer Sam A and Sam B, or add surnames, when a class genuinely has two Sams. Keep-apart lines match names while ignoring capitals and extra spaces, but Ana and Ann are still different people to the tool, so a rule that seems ignored is usually a name spelled differently from the roster. With an odd headcount the odd-person rule decides round by round: a rotating bye sits one person out each round and nobody sits out twice while the rounds allow, or a trio lets three people share one group so nobody waits alone. Eight people over three rounds, like the example above, pair everyone in every round with no bye at all."
+      "title": "An odd number of people, duplicate names and blank rows",
+      "body": "Check the count beside the Random Pair Generator after pasting. Empty lines do not add people. A comma, semicolon or tab can separate entries as well as a new line. Pasting a spreadsheet with both a first-name and a last-name column can therefore produce twice as many entries as you expected. Combine those fields into one display label first. Use one column and leave out the heading.\n\nTwo people named Jordan need distinguishable labels, such as Jordan A and Jordan B. That matters when you lock a pair, when you check an exclusion and when the room reads the result. Give everyone a label they will recognize. If the group is sensitive, use seat numbers or temporary codes and keep the private lookup separate.\n\nFor five names, Rotating bye produces two active pairs and a waiting person per round. Over five rounds with no other rules, each person can wait once and meet all four others. Choose Trio if everyone needs to take part at once and the activity works with three people. Decide how the third person will contribute. One option is to have a speaker, a listener and a note taker changing roles halfway through."
     },
     {
       "id": "take-results-away",
-      "title": "Take the results with you: copy, CSV and print",
-      "body": "A draw is only useful once it reaches the room, so every result comes with three ways to leave the page. Copy pairs puts the numbered lines on your clipboard for a slide, an email or a learning-platform post. Download CSV saves a spreadsheet file whose cells are escaped, so a name or label beginning with =, +, - or @ opens as text and can never run as a formula — the same protection the export section below explains in detail. Print formats just the pairs for a paper handout or the projector, without the page around them. Each action works on exactly the draw currently on screen: edit a name or a keep-apart line afterwards and the stale output is cleared before it can be copied, printed or downloaded by mistake."
+      "title": "Share one agreed schedule",
+      "body": "Copy pairs is useful for a quick message to the room. Print works well when people need to find their own match away from a screen. Download CSV is the easiest option for checking several rounds. Save the file before generating again. A second draw can replace the plan you just announced.\n\nThe Random Pair Generator puts the pair number, the two partner fields and the round in separate columns. Filter on the Round column to make a handout for one activity. A row marked “bye (sits out)” is a waiting place. For five participants, a worksheet with three rows in one round represents two conversations and one break. For eight participants and five rounds there are twenty active conversations.\n\nIf you share only the next round, keep one copy of the full schedule for the facilitator. Include the session date in the filename. When a late arrival changes the roster, decide whether to finish the current round before drawing a replacement. Mark the superseded schedule clearly so participants do not follow different versions."
     },
     {
       "id": "back-to-generator",
-      "title": "Back to the generator: draw your own pairs",
-      "body": "The example above is a fixed teaching case; your roster deserves a fresh draw of its own. Scroll back to the [random pairs generator](#tool), paste your list, add any keep-apart lines under More options and press Generate pairs. Each run uses fresh local randomness — a [Fisher–Yates shuffle](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle) drawn with the browser's crypto source — so Generate again after a round gives genuinely new pairs while still honouring your exclusions, locked pairs and odd-person rule. Nothing to install, no account, and the names never leave your browser."
+      "title": "How random is another draw?",
+      "body": "Return to the [random pairs generator](#tool) to build the schedule from the final roster. The Random Pair Generator uses a [Fisher–Yates shuffle](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle) to arrange names before drawing partners. A fresh draw can produce a pairing you have already seen. This is especially likely in a small group or when several locks leave few choices.\n\nTo avoid meeting the same partner across a single session, enter the total number of rounds at the start. Generating a new schedule between activities does not give the next draw a record of every previous assignment. If you already held one round yesterday, add the pairs that must stay apart today to the exclusion list. A lock means the opposite. It asks the tool to keep those people together even while others rotate."
     },
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Write or paste one name per line, watch the live count update and generate. Try sample fills a practice roster when you want to test the draw before using your own.",
+      "title": "Run a five-round workshop with eight people",
+      "body": "Try this exercise in the Random Pair Generator with the sample roster. You need no names from your class to see how timing, seating and a change in the attendance list affect a plan.",
       "steps": [
         {
-          "title": "Start with your own list",
-          "body": "Type one person per line or paste straight from a spreadsheet column — blank lines and stray spaces are cleaned up, and Try sample loads a worked roster to explore."
+          "title": "Count the seats",
+          "body": "Choose Try a sample. Check for eight names and set five rounds. Four conversations run at once, so set out four meeting places. Give each a visible number before showing the first assignment."
         },
         {
-          "title": "Pick one list or two",
-          "body": "Choose one list to pair from a single pool, or two lists to match everyone in A with someone in B, set the rounds, then press Generate pairs."
+          "title": "Allow time to move",
+          "body": "Five conversations lasting six minutes require thirty minutes of activity. Allow a minute between rounds for people to change seats. The four changes take another four minutes. A two-minute introduction and a four-minute debrief bring the session to forty minutes."
         },
         {
-          "title": "Read the numbered pairs",
-          "body": "Numbered pairs appear immediately, one per line; when one person is left over, your odd-person rule gives them a rotating bye or joins a trio."
+          "title": "Check one person through the schedule",
+          "body": "Generate the pairs. Follow the first participant across all five rounds. In the unrestricted sample you should find five different partners. A name can appear on either side of a row, so check both columns before deciding someone is missing."
         },
         {
-          "title": "Keep or clear the board",
-          "body": "Reshuffle for a fresh draw between rounds, or clear the board in one step when the session ends."
+          "title": "Rehearse an absence",
+          "body": "Save the original schedule and remove one sample name. Try seven people with a rotating bye. Count the active pairs in round one and decide where the waiting person will work. This makes the change easier to explain if somebody is absent on the day."
         }
       ]
     },
     {
       "id": "constraints",
       "title": "Rules that all hold together",
-      "body": "Exclusions, locked pairs and round limits are checked together. If your rules contradict each other, the tool explains the clash and suggests a fix instead of quietly breaking one rule.",
+      "body": "Use the smallest set of rules that reflects what the room needs. The Random Pair Generator has different controls for separating people, keeping a pair together and arranging multiple rounds.",
       "steps": [
         {
-          "title": "Keep specific people apart",
-          "body": "List pairings that must never happen (for example “Ana – Ben”) under More options, and every draw is tested against them."
+          "title": "Separate people who already worked together",
+          "body": "Enter each previous pairing on its own line. If you paste three names on one line, you have not listed all three two-person combinations. For Alex, Blair and Casey, write Alex with Blair, Alex with Casey and Blair with Casey as three separate entries, using a comma between the two names in each entry."
         },
         {
-          "title": "Lock pairs when shuffling",
-          "body": "Lock a partnership that must survive the next shuffle, and it stays matched while everyone else is redrawn."
+          "title": "Keep a pair together",
+          "body": "A lock is useful when a presenter and interpreter should move together or two learners need to finish an earlier task. Enter each participant in only one lock. Subtract those participants from the number available for a free rotation before deciding how many new partners are possible."
         },
         {
-          "title": "Avoid repeat partners",
-          "body": "Multiple rounds never repeat a partner until repeat-free combinations run out — every round is checked as one schedule."
+          "title": "Estimate the number of fresh rounds",
+          "body": "In an unrestricted even group of eight, each person has seven possible partners. Seven rounds of four pairs exhaust those possibilities. An eighth full round must repeat a match. Lock two participants together and the remaining six have just five other people each to meet."
         },
         {
-          "title": "Get a reason, not silent relaxation",
-          "body": "When two rules cannot both hold, the generator shows no pairs and names the conflict — [the FAQ](#faq) explains each rule in depth."
+          "title": "Check the output after every roster change",
+          "body": "When you edit a rule or a name, generate the schedule again and read the new round count. Confirm every lock, every separation and the waiting places before sharing it. No result from the Random Pair Generator should be treated as more current than the attendance list used to create it. For questions about uneven groups, see [the FAQ](#faq)."
         }
       ]
     },
     {
       "id": "export-print",
       "title": "Copy, print and spreadsheet export",
-      "body": "Results are easy to hand out or project, and spreadsheet files protect your computer when a name or label begins with a formula character.",
+      "body": "A draw is ready to share when participants can identify themselves, find a partner and tell which round is active without seeing the private notes used to organize the group.",
       "steps": [
         {
-          "title": "Clean CSV and Excel-compatible files",
-          "body": "Download results as a CSV formatted to open cleanly in Microsoft Excel and other spreadsheet programs. Cells are escaped where needed so names or labels beginning with =, +, - or @ are treated as text rather than formulas. [OWASP Foundation](https://community.owasp.org/attacks/CSV_Injection) explains why spreadsheet formula injection matters and how exported fields can be handled safely."
+          "title": "Open the CSV as names and numbers",
+          "body": "Keep partner columns as text when importing the file into a spreadsheet. This helps preserve seat codes such as 004. For background on how spreadsheet programs interpret some cell values, see the [OWASP Foundation](https://community.owasp.org/attacks/CSV_Injection). Review the displayed names before forwarding the sheet."
         },
         {
-          "title": "Paper and projector views",
-          "body": "Copy places plain numbered pairs on your clipboard for a slide, email or learning platform. Print formats the results for paper handouts without interface clutter, and fullscreen shows large, readable pair numbers from the back of a room. If you edited the list after generating, stale pairs are cleared immediately so an old draw never gets handed out by mistake."
+          "title": "Print the list people need",
+          "body": "Check print preview for long labels, wrapped rows and page breaks in the middle of a round. If a person uses a screen reader, offer the copied text with a heading for each round as well as the projected version."
         }
       ]
     },
     {
       "id": "privacy",
       "title": "Privacy on your own device",
-      "body": "Names are processed locally in your browser. Rosters are never uploaded or saved on a server, and they never appear in analytics, page URLs or server logs.",
+      "body": "The Random Pair Generator processes the roster in the browser. Files you save and messages you send remain wherever you put them. Use only the display names you need and collect printed copies when the activity ends.",
       "steps": [
         {
           "title": "What stays with you",
