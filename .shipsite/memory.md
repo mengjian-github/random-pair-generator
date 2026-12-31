@@ -14,6 +14,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
+- 2026-12-31 · The algorithm explainer lives at /random-pairing-algorithm/ (content/random-pairing-algorithm.json, AlgorithmPage.tsx); worker.mjs 301s the old placeholder /new-page and /new-page/ to it with the query preserved. Never r — why: Owner task moved the placeholder address to the planned keyword address; the old URL was already reported to search engines, so the 301 must stay (offline worker test: GET/HEAD 301, ?example=algorithm-8 kept, production redirect carries no noindex). (from run_238096c5-140)
 - 2026-12-31 · The pair tool deliberately prefills a deterministic sample on load: / uses FIRST_SAMPLE (Ada…Hugo, 5 rounds, seed 20261228) and /partner-rotation/ uses Ava…Fran (5 rounds); both render a result marked data-shipsite-sampl — why: orq_m3lgvo / orq_rk5s33m1un (Met on live ver_ab045baf-94c) require keeping deterministic initial examples; PairGeneratorTool.tsx useState(computePresetResult(initialRoster ?? FIRST_SAMPLE, …)) implements it. A future run must not "fix" the prefill to empty inp (from run_cb9780c9-6e8)
 
 ## Open issues

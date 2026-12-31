@@ -75,7 +75,7 @@ function ExampleInputs({ label, example }: { label: string; example: typeof ALGO
 
 // The guide page: explains the algorithm, publishes one complete fixed-seed
 // example computed with lib/pair-engine.ts, and hands the reader to the tool.
-export default function NewPage({ content, route, config }: NativeRouteProps) {
+export default function AlgorithmPage({ content, route, config }: NativeRouteProps) {
   const sections = (content.sections ?? []) as Section[];
   const ctas = ((content as { ctas?: Cta[] }).ctas ?? []) as Cta[];
   const closing = sections.find((s) => s.id === "back-to-tool");

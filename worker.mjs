@@ -215,6 +215,17 @@ export default {
     const contact = env.DB;
 const { pathname } = new URL(request.url);
 
+// The algorithm explainer first shipped at the placeholder /new-page/ and
+// that address was already reported to search engines; move it permanently
+// to the planned keyword address, query string preserved.
+if ((pathname === "/new-page" || pathname === "/new-page/") && (request.method === "GET" || request.method === "HEAD")) {
+  const moved = new URL(request.url);
+  moved.pathname = "/random-pairing-algorithm/";
+  const movedHeaders = { Location: moved.toString(), "Cache-Control": "public, max-age=3600" };
+  if (env.SHIPSITE_ENVIRONMENT !== "production") movedHeaders["X-Robots-Tag"] = "noindex, nofollow";
+  return new Response(null, { status: 301, headers: movedHeaders });
+}
+
 const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
 if (authResponse) return authResponse;
 const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });

@@ -5,7 +5,7 @@ import { generatePairs, parseNames } from "../../lib/pair-engine";
 import { ALGORITHM_EXAMPLE } from "../../lib/algorithm-example";
 
 /**
- * Compact public sample for /new-page/: runs the published fixed-seed draw
+ * Compact public sample for /random-pairing-algorithm/: runs the published fixed-seed draw
  * with the site's real engine, right in the visitor's browser, and compares
  * every pair with the table printed on the page. No private data, no upload.
  */
