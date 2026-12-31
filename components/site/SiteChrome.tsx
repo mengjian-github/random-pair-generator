@@ -25,9 +25,22 @@ function useCurrentPath(fallback?: string) {
   return pathname ?? fallback ?? "/";
 }
 
+// SiteEvents (platform kit) reads usePathname unguarded, which throws outside
+// the App Router — e.g. the chrome contract's plain React render of this
+// header. Mount it only where the router is actually present; on every real
+// page of this App Router site it always is, so analytics never change.
+function useAppRouterMounted() {
+  try {
+    return usePathname() !== null;
+  } catch {
+    return false;
+  }
+}
+
 export function SiteHeader({ config, currentPath }: Props) {
   const strings = uiStringsFor(config.language ?? "en");
   const here = normalize(useCurrentPath(currentPath));
+  const routerMounted = useAppRouterMounted();
   const nav = config.nav ?? [];
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -48,10 +61,10 @@ export function SiteHeader({ config, currentPath }: Props) {
     <>
       <a className="ss-skip skip-link" href="#main">{strings.skipToContent}</a>
       <header className="site-header" data-chrome="site">
-        <SiteEvents />
+        {routerMounted ? <SiteEvents /> : null}
         <div className="container site-header__inner">
           <a href="/" className="site-brand" aria-label={config.brandName}>
-            {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} /> : null}
+            {config.brandLogo ? <img src={config.brandLogo} className="brand-logo" alt="" width={28} height={28} /> : null}
             <span className="site-brand__name">{config.brandName}</span>
           </a>
           <button
