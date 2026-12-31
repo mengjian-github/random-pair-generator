@@ -59,6 +59,8 @@ export function PairGeneratorTool({
   const [oddHandling, setOddHandling] = useState<"bye" | "trio">("bye");
   const [exclusions, setExclusions] = useState("");
   const [lockedPairs, setLockedPairs] = useState("");
+  const [noRepeat, setNoRepeat] = useState(true);
+  const [seed, setSeed] = useState("");
   const [result, setResult] = useState<PairResult | null>(presetResult);
   const [state, setState] = useState<State>(presetResult ? "success" : "idle");
   const [error, setError] = useState<string | null>(null);
@@ -110,6 +112,8 @@ export function PairGeneratorTool({
       setMode("oneList");
       modeTouched.current = true;
       setOddHandling("bye");
+      setNoRepeat(true);
+      setSeed(detail.seed !== undefined ? String(detail.seed) : "");
       setSampleNote(false);
       void runGenerate(detail);
       setRoster(detail.roster);
@@ -194,8 +198,8 @@ export function PairGeneratorTool({
         keepApart: ka,
         lockedPairs: lp,
         allowByes: load?.roster !== undefined || oddHandling === "bye",
-        noRepeatPairings: true,
-        seed: load?.seed,
+        noRepeatPairings: load?.roster !== undefined ? true : noRepeat,
+        seed: load?.seed ?? (seed.trim() !== "" && Number.isFinite(Number(seed)) ? Number(seed) : undefined),
       });
       if (!next.pairs.length && next.warnings.length) {
         setError(next.warnings.join(" "));
@@ -232,6 +236,8 @@ export function PairGeneratorTool({
     setListB("");
     setExclusions("");
     setLockedPairs("");
+    setNoRepeat(true);
+    setSeed("");
     setMode("oneList");
     modeTouched.current = true;
     setSampleIndex((i) => i + 1);
@@ -253,6 +259,8 @@ export function PairGeneratorTool({
     setListB("");
     setExclusions("");
     setLockedPairs("");
+    setNoRepeat(true);
+    setSeed("");
     setRounds("1");
   }
 
@@ -359,7 +367,7 @@ export function PairGeneratorTool({
             <label className="pg-field pg-odd">
           <span className="pg-label">{t.oddLabel}</span>
           <select
-            data-tool-input="odd-handling"
+            data-tool-input="odd-rule"
             value={oddHandling}
             onChange={(e) => { invalidatePairs(); setOddHandling(e.target.value as "bye" | "trio"); }}
           >
@@ -383,6 +391,27 @@ export function PairGeneratorTool({
               </select>
             </label>
             <label className="pg-field">
+              <span className="pg-label">{t.noRepeatLabel}</span>
+              <select
+                data-tool-input="no-repeat"
+                value={noRepeat ? "true" : "false"}
+                onChange={(e) => { invalidatePairs(); setNoRepeat(e.target.value === "true"); }}
+              >
+                <option value="true">{t.noRepeatOn}</option>
+                <option value="false">{t.noRepeatOff}</option>
+              </select>
+            </label>
+            <label className="pg-field">
+              <span className="pg-label">{t.seedLabel}</span>
+              <input
+                type="number"
+                data-tool-input="seed"
+                value={seed}
+                placeholder={t.seedPlaceholder}
+                onChange={(e) => { invalidatePairs(); setSeed(e.target.value); }}
+              />
+            </label>
+            <label className="pg-field">
               <span className="pg-label">{t.listBLabel}</span>
               <textarea
                 data-tool-input="list-b"
@@ -399,7 +428,7 @@ export function PairGeneratorTool({
             <label className="pg-field">
               <span className="pg-label">{t.exclusionsLabel}</span>
               <textarea
-                data-tool-input="exclusions"
+                data-tool-input="keep-apart"
                 rows={2}
                 value={exclusions}
                 placeholder={t.exclusionsPlaceholder}

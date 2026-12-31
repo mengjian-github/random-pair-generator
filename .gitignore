@@ -1,0 +1,4 @@
+# scratch screenshots and build artifacts, never part of the site source
+shots/
+shot1.png
+tsconfig.tsbuildinfo

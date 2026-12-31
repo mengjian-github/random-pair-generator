@@ -81,7 +81,7 @@
     },
     {
       "question": "Is the pairing random or predictable?",
-      "answer": "Each draw uses cryptographic randomness from your browser, so the pairs cannot be predicted in advance. If you set a fixed seed, the result repeats exactly; that seed is yours to choose and this site does not keep it."
+      "answer": "Each of your draws uses cryptographic randomness from your browser, so the pairs cannot be predicted in advance. The worked example on the home page is deterministic so its pairs reproduce exactly; your own draws always use fresh randomness. This site keeps no seed or roster."
     },
     {
       "question": "What if I clear my browser data?",

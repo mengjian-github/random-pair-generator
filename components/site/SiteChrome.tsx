@@ -42,7 +42,7 @@ export function SiteHeader({ config, currentPath }: Props) {
           <Link href="/" className="site-brand" aria-label={config.brandName}>
             {config.brandLogo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={config.brandLogo} alt="" width={28} height={28} className="brand-logo" />
+              <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
             ) : null}
             <span className="site-brand__name">{config.brandName}</span>
           </Link>

@@ -14,7 +14,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-31 · The pair tool deliberately prefills a deterministic sample on load: / uses FIRST_SAMPLE (Ada…Hugo, 5 rounds, seed 20261228) and /partner-rotation/ uses Ava…Fran (5 rounds); both render a result marked data-shipsite-sampl — why: orq_m3lgvo / orq_rk5s33m1un (Met on live ver_ab045baf-94c) require keeping deterministic initial examples; PairGeneratorTool.tsx useState(computePresetResult(initialRoster ?? FIRST_SAMPLE, …)) implements it. A future run must not "fix" the prefill to empty inp (from run_cb9780c9-6e8)
 
 ## Open issues
 - 2026-12-28 · 本站 render_draft 因站长关闭本月 Cloudflare 浏览器额度（cloud_browser_held）两轮均不可用；首屏以草稿＋self_check_draft 交付，像素验证留给构建/QA，不得声称已完成视觉渲染验证。 — why: owner_browser_unavailable 提示按 check_design 继续、不阻塞；草稿已两次通过无浏览器自检，契约 check_design 通过。 (from run_92893e41-ef1-design)
