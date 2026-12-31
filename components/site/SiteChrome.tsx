@@ -36,14 +36,12 @@ export function SiteHeader({ config, currentPath }: Props) {
   return (
     <>
       <a className="ss-skip skip-link" href="#main">{strings.skipToContent}</a>
-      <header className="site-header">
+      <header className="site-header" data-chrome="site">
         <SiteEvents />
         <div className="container site-header__inner">
           <Link href="/" className="site-brand" aria-label={config.brandName}>
-            {config.brandLogo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
-            ) : null}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} /> : null}
             <span className="site-brand__name">{config.brandName}</span>
           </Link>
           <button
@@ -76,7 +74,7 @@ export function SiteHeader({ config, currentPath }: Props) {
 
 export function SiteFooter({ config }: Props) {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-chrome="site">
       <div className="container site-footer__inner">
         <div className="site-footer__brand">
           <span className="site-brand__name">{config.brandName}</span>
