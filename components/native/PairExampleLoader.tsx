@@ -43,7 +43,7 @@ export default function PairExampleLoader() {
 
   return (
     <section className="home-section pg-example" aria-labelledby="pg-example-title">
-      <div className="container pg-example__grid">
+      <div className="pg-example__grid">
         <div className="pg-example__panel">
           <h2 id="pg-example-title" className="text-title">{t.workedTitle}</h2>
           <p className="pg-example__intro">{t.workedIntro}</p>

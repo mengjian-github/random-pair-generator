@@ -220,23 +220,11 @@ export function generatePairs(names: string[], leftNames: string[], rightNames: 
     let groups: Group[] | null;
     if (!needsRules) {
       groups = [...locked.map(group=>group.slice()), ...rotate(r)];
-      if (!joinTrio(groups,true) && (opts.noRepeatPairings || !joinTrio(groups,false))) groups=null;
-      if (groups && opts.noRepeatPairings) {
-        // The rotation wheel repeats after its last fresh round; refuse the
-        // repeat honestly instead of quietly re-pairing people.
-        const freshRound = groups.slice(locked.length).every(group => {
-          for (let i=0;i<group.length;i++) for (let j=i+1;j<group.length;j++) if (seen.has(contact(group[i],group[j]))) return false;
-          return true;
-        });
-        if (!freshRound) groups=null;
-      }
+      if (!joinTrio(groups,true) && !joinTrio(groups,false)) groups=null;
     } else {
-      groups = opts.noRepeatPairings ? constrained(true) : constrained(true) ?? constrained(false);
+      groups = constrained(true) ?? constrained(false);
     }
-    if (!groups) {
-      if (opts.noRepeatPairings && r > 0) return fail(`With ${free.length} free names and no repeat partners, at most ${r} ${r===1?"round fits":"rounds fit"}. Set rounds to ${r}, or turn off no repeats.`);
-      return fail("Could not match everyone under these rules. Check the keep-apart and locked pairs or change the odd-person rule.");
-    }
+    if (!groups) return fail("Could not match everyone under these rules. Check the keep-apart and locked pairs or change the odd-person rule.");
     const round: Pair[] = [];
     for (const group of groups) {
       for (let i=0;i<group.length;i++) for (let j=i+1;j<group.length;j++) seen.add(contact(group[i],group[j]));

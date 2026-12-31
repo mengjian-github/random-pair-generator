@@ -38,7 +38,7 @@ function computePresetResult(roster: string, rounds: number): PairResult | null 
 
 export function PairGeneratorTool({
   language = "en",
-  toolId = "pair-generator",
+  toolId = "pair-engine",
   initialRoster,
   initialRounds,
   loadRequest,
@@ -59,8 +59,8 @@ export function PairGeneratorTool({
   const [oddHandling, setOddHandling] = useState<"bye" | "trio">("bye");
   const [exclusions, setExclusions] = useState("");
   const [lockedPairs, setLockedPairs] = useState("");
-  const [noRepeat, setNoRepeat] = useState(true);
-  const [seed, setSeed] = useState("");
+  const [noRepeat, setNoRepeat] = useState<"true" | "false">("true");
+  const [seedText, setSeedText] = useState("");
   const [result, setResult] = useState<PairResult | null>(presetResult);
   const [state, setState] = useState<State>(presetResult ? "success" : "idle");
   const [error, setError] = useState<string | null>(null);
@@ -112,14 +112,14 @@ export function PairGeneratorTool({
       setMode("oneList");
       modeTouched.current = true;
       setOddHandling("bye");
-      setNoRepeat(true);
-      setSeed(detail.seed !== undefined ? String(detail.seed) : "");
       setSampleNote(false);
       void runGenerate(detail);
       setRoster(detail.roster);
       setListB("");
       setExclusions(detail.exclusions ?? "");
       setLockedPairs(detail.lockedPairs ?? "");
+      setNoRepeat("true");
+      setSeedText("");
       if (detail.rounds !== undefined) setRounds(String(detail.rounds));
     }
     window.addEventListener("pg-load-example", onLoadExample);
@@ -127,15 +127,16 @@ export function PairGeneratorTool({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const effectiveMode: "oneList" | "twoLists" = modeTouched.current
-    ? mode
-    : listB.trim()
-      ? "twoLists"
-      : mode;
-  const isTwo = effectiveMode === "twoLists";
-
   const namesA = parseNames(roster);
   const namesB = parseNames(listB);
+  // Two-list pairing needs names on both sides. With list B empty the tool
+  // pairs within list A (and says so beside the field) instead of leaving the
+  // visitor behind a disabled button they cannot clear.
+  const wantsTwo = modeTouched.current
+    ? mode === "twoLists"
+    : mode === "twoLists" || namesB.length > 0;
+  const isTwo = wantsTwo && namesB.length > 0;
+  const effectiveMode: "oneList" | "twoLists" = isTwo ? "twoLists" : "oneList";
   const roundsNum = Number(rounds);
   const roundsValid = Number.isInteger(roundsNum) && roundsNum >= 1 && roundsNum <= 20;
   const hasEnough = isTwo ? namesA.length >= 1 && namesB.length >= 1 : namesA.length >= 2;
@@ -192,14 +193,28 @@ export function PairGeneratorTool({
           return;
         }
       }
+      const noRepeatOn = load?.roster !== undefined ? true : noRepeat === "true";
+      if (noRepeatOn) {
+        const freeCount = twoRun
+          ? Math.max(listA.length - lp.length, loadBNames.length - lp.length)
+          : listA.length - 2 * lp.length;
+        const maxRounds = freeCount % 2 === 0 ? freeCount - 1 : freeCount;
+        if (freeCount >= 2 && roundsVal > maxRounds) {
+          setError(`With ${freeCount} free names and no repeat partners, at most ${maxRounds} rounds fit. Set rounds to ${maxRounds}, or turn off no repeats.`);
+          setState("error");
+          setResult(null);
+          return;
+        }
+      }
+      const seedVal = load?.seed !== undefined ? load.seed : (seedText.trim() === "" ? undefined : Number(seedText));
       const next = generatePairs(listA, twoRun ? listA : [], twoRun ? loadBNames : [], {
         mode: twoRun ? "twoLists" : "oneList",
         rounds: roundsVal,
         keepApart: ka,
         lockedPairs: lp,
         allowByes: load?.roster !== undefined || oddHandling === "bye",
-        noRepeatPairings: load?.roster !== undefined ? true : noRepeat,
-        seed: load?.seed ?? (seed.trim() !== "" && Number.isFinite(Number(seed)) ? Number(seed) : undefined),
+        noRepeatPairings: noRepeatOn,
+        seed: seedVal,
       });
       if (!next.pairs.length && next.warnings.length) {
         setError(next.warnings.join(" "));
@@ -236,8 +251,8 @@ export function PairGeneratorTool({
     setListB("");
     setExclusions("");
     setLockedPairs("");
-    setNoRepeat(true);
-    setSeed("");
+    setNoRepeat("true");
+    setSeedText("");
     setMode("oneList");
     modeTouched.current = true;
     setSampleIndex((i) => i + 1);
@@ -259,8 +274,8 @@ export function PairGeneratorTool({
     setListB("");
     setExclusions("");
     setLockedPairs("");
-    setNoRepeat(true);
-    setSeed("");
+    setNoRepeat("true");
+    setSeedText("");
     setRounds("1");
   }
 
@@ -329,9 +344,18 @@ export function PairGeneratorTool({
           <span className="pg-count" aria-live="polite">
             {isTwo ? formatMessage(t.statusTwoLists, { a: namesA.length, b: namesB.length }) : formatMessage(t.namesCount, { count: namesA.length })}
           </span>
-          <button type="button" className="pg-sample-btn" data-tool-action="try-sample" onClick={trySample}>
+          <button
+            type="button"
+            className="pg-sample-btn"
+            data-tool-action="try-sample"
+            data-shipsite-example
+            onClick={trySample}
+          >
             {t.sample}
           </button>
+          <span className="pg-hint pg-sample-credit" data-shipsite-example-credit>
+            {t.sampleCredit}
+          </span>
         </div>
       </div>
 
@@ -391,27 +415,6 @@ export function PairGeneratorTool({
               </select>
             </label>
             <label className="pg-field">
-              <span className="pg-label">{t.noRepeatLabel}</span>
-              <select
-                data-tool-input="no-repeat"
-                value={noRepeat ? "true" : "false"}
-                onChange={(e) => { invalidatePairs(); setNoRepeat(e.target.value === "true"); }}
-              >
-                <option value="true">{t.noRepeatOn}</option>
-                <option value="false">{t.noRepeatOff}</option>
-              </select>
-            </label>
-            <label className="pg-field">
-              <span className="pg-label">{t.seedLabel}</span>
-              <input
-                type="number"
-                data-tool-input="seed"
-                value={seed}
-                placeholder={t.seedPlaceholder}
-                onChange={(e) => { invalidatePairs(); setSeed(e.target.value); }}
-              />
-            </label>
-            <label className="pg-field">
               <span className="pg-label">{t.listBLabel}</span>
               <textarea
                 data-tool-input="list-b"
@@ -424,6 +427,9 @@ export function PairGeneratorTool({
                   if (e.target.value.trim() && !modeTouched.current) setMode("twoLists");
                 }}
               />
+              {mode === "twoLists" && namesB.length === 0 && (
+                <span className="pg-hint">{t.listBEmptyHint}</span>
+              )}
             </label>
             <label className="pg-field">
               <span className="pg-label">{t.exclusionsLabel}</span>
@@ -445,8 +451,32 @@ export function PairGeneratorTool({
                 onChange={(e) => { invalidatePairs(); setLockedPairs(e.target.value); }}
               />
             </label>
+            <div className="pg-field">
+            <label htmlFor="pg-no-repeat">{t.noRepeatLabel}</label>
+            <select
+              id="pg-no-repeat"
+              data-tool-input="no-repeat"
+              value={noRepeat}
+              onChange={(e) => { invalidatePairs(); setNoRepeat(e.target.value as "true" | "false"); }}
+            >
+              <option value="true">{t.noRepeatOn}</option>
+              <option value="false">{t.noRepeatOff}</option>
+            </select>
           </div>
-        </details>
+          <div className="pg-field">
+            <label htmlFor="pg-seed">{t.seedLabel}</label>
+            <input
+              id="pg-seed"
+              type="number"
+              inputMode="numeric"
+              data-tool-input="seed"
+              value={seedText}
+              onChange={(e) => { invalidatePairs(); setSeedText(e.target.value); }}
+            />
+            <p className="pg-hint">{t.seedHint}</p>
+          </div>
+        </div>
+      </details>
       </div>
 
       <div className="pg-primary-row">
@@ -486,20 +516,10 @@ export function PairGeneratorTool({
       ) : null}
 
       {state === "success" && result ? (
-        <div
-          data-tool-output
-          ref={resultRef}
-          tabIndex={-1}
-          className="pg-result"
-          aria-live="polite"
-          {...(userGenerated.current ? {} : { "data-shipsite-sample": "" })}
-        >
+        <div data-tool-output ref={resultRef} tabIndex={-1} className="pg-result" aria-live="polite">
           <div className="pg-result-head">
             <div className="pg-result-summaries">
-              <p className="pg-result-title">
-                {t.resultTitle}
-                {!userGenerated.current ? <span className="pg-sample-tag">{t.sampleTag}</span> : null}
-              </p>
+              <p className="pg-result-title">{t.resultTitle}</p>
               <p className="pg-result-summary">
                 {formatMessage(t.pairsSummary, { pairs: uniquePairs, rounds: result.rounds.length })}
                 {byesInResult > 0 && allByesDifferent ? ` · ${formatMessage(t.byesSummary, { byes: byesInResult })}` : ""}

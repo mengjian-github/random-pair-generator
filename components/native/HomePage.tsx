@@ -1,18 +1,15 @@
-import { Cards, Faq, HeroTool } from "@/components/Layout";
+import { Faq, HeroTool } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { renderCopy, renderCopyInline } from "@/lib/render-copy";
-import { uiStringsFor } from "@/lib/ui-strings";
 import { PairGeneratorTool } from "@/components/native/PairGeneratorTool";
 import PairExampleLoader from "@/components/native/PairExampleLoader";
+import KeepApartExample from "@/components/native/KeepApartExample";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 type Step = { title: string; body: string };
 type TableRow = { cells: string[] };
 type TableData = { caption?: string; columns?: string[]; rows?: TableRow[] };
-type Item = { title: string; body: string };
-type Section = { id: string; title: string; body: string; steps?: Step[]; table?: TableData; items?: Item[] };
-
-const CLOSING_ID = /closing|generate-your-rotation/i;
+type Section = { id: string; title: string; body: string; steps?: Step[]; table?: TableData };
 type FaqItem = { question: string; answer: string };
 
 function Steps({ steps }: { steps: Step[] }) {
@@ -69,26 +66,14 @@ function SectionBody({ section }: { section: Section }) {
       {section.body ? <div className="prose">{renderCopy(section.body, `s-${section.id}`)}</div> : null}
       {section.table ? <CapacityTable table={section.table} /> : null}
       {section.steps ? <Steps steps={section.steps} /> : null}
-      {section.items?.length ? (
-        <div className="pr-gallery">
-          <Cards className="pr-cards">
-            {section.items.map((item, i) => (
-              <article className="pr-card" key={item.title}>
-                <h3>{item.title}</h3>
-                <p className="pr-card__body">{renderCopyInline(item.body, `s-${section.id}-i-${i}`)}</p>
-              </article>
-            ))}
-          </Cards>
-        </div>
-      ) : null}
     </>
   );
 }
 
 export default function HomePage({ content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language ?? "en");
   const sections = (content.sections ?? []) as Section[];
   const faq = (content.faq ?? []) as FaqItem[];
+  const closing = sections.find((section) => section.id === "closing-pairs");
   return (
     <>
       <SiteHeader config={config} />
@@ -96,36 +81,45 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <HeroTool id="tool" title={content.h1} intro={content.heroText}>
           <PairGeneratorTool language={config.language ?? "en"} />
         </HeroTool>
-        <PairExampleLoader />
         <div className="container">
           <p className="related-pages-note">
-            {t.relatedRotationPrefix} <a href="/partner-rotation/">{t.relatedRotationLink}</a>.
+            Need several rounds without pairing anybody twice? Use the <a href="/partner-rotation/">Partner Rotation Generator</a>.
           </p>
         </div>
-        {sections.map((section) =>
-          CLOSING_ID.test(section.id) ? (
-            <section key={section.id} id={section.id} className="closing-band">
-              <div className="container closing-band__inner">
-                <div>
-                  <h2>{section.title}</h2>
-                  <div className="prose">{renderCopy(section.body, `s-${section.id}`)}</div>
-                </div>
-                <a className="closing-band__link" href="#tool">{t.generate}</a>
-              </div>
-            </section>
-          ) : (
+        <PairExampleLoader />
+        {sections
+          .filter((section) => section.id !== "closing-pairs")
+          .map((section) => (
             <section key={section.id} id={section.id} className="home-section">
               <div className="container">
                 <h2>{section.title}</h2>
                 <SectionBody section={section} />
               </div>
             </section>
-          ),
-        )}
+          )).slice(0, 1)}
+        <KeepApartExample />
+        {sections
+          .filter(
+            (section) =>
+              section.id !== "closing-pairs" &&
+              ![
+                "keep-apart-lines",
+                "keep-apart-example",
+                "keep-apart-check",
+              ].includes(section.id),
+          )
+          .map((section) => (
+            <section key={section.id} id={section.id} className="home-section">
+              <div className="container">
+                <h2>{section.title}</h2>
+                <SectionBody section={section} />
+              </div>
+            </section>
+          ))}
         {faq.length > 0 ? (
           <section id="faq" className="home-section home-faq">
             <div className="container">
-              <h2>{t.faqHeading}</h2>
+              <h2>Questions, answered</h2>
               <Faq
                 items={faq.map((entry, i) => ({
                   question: entry.question,
@@ -133,6 +127,17 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   key: `faq-${i}`,
                 }))}
               />
+            </div>
+          </section>
+        ) : null}
+        {closing ? (
+          <section id="closing-pairs" className="closing-band">
+            <div className="container closing-band__inner">
+              <div>
+                <h2>{closing.title}</h2>
+                <p>{closing.body}</p>
+              </div>
+              <a className="closing-band__link" href="#tool">Generate pairs</a>
             </div>
           </section>
         ) : null}
