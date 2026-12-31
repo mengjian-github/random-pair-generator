@@ -678,7 +678,9 @@ main > .container { width: 100%; }
 .pr-ring__name { fill: var(--text); font-size: 15px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
 
 /* Worked example (reproducible, one-click load) */
-.pg-example__grid { max-width: var(--measure-page, 1128px); margin-inline: auto; }
+/* The grid rides the shared .container edge (no second, narrower measure:
+   the layout probe measured its 1128px cap as a 36px stray indent). */
+.pg-example__grid { min-width: 0; }
 .pg-example__panel {
   border: 1px solid var(--border, #d8d4cc);
   border-radius: 12px;

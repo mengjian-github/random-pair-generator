@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -13,10 +12,22 @@ function normalize(path: string) {
   return path !== "/" && path.endsWith("/") ? path.slice(0, -1) : path;
 }
 
+// usePathname throws outside the App Router context (e.g. a plain React
+// render of this component); fall back to the path the page passed so the
+// header still paints its brand and aria-current in any harness.
+function useCurrentPath(fallback?: string) {
+  let pathname: string | null = null;
+  try {
+    pathname = usePathname();
+  } catch {
+    pathname = null;
+  }
+  return pathname ?? fallback ?? "/";
+}
+
 export function SiteHeader({ config, currentPath }: Props) {
   const strings = uiStringsFor(config.language ?? "en");
-  const routePath = usePathname();
-  const here = normalize(routePath ?? currentPath ?? "/");
+  const here = normalize(useCurrentPath(currentPath));
   const nav = config.nav ?? [];
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -39,11 +50,10 @@ export function SiteHeader({ config, currentPath }: Props) {
       <header className="site-header" data-chrome="site">
         <SiteEvents />
         <div className="container site-header__inner">
-          <Link href="/" className="site-brand" aria-label={config.brandName}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+          <a href="/" className="site-brand" aria-label={config.brandName}>
             {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} /> : null}
             <span className="site-brand__name">{config.brandName}</span>
-          </Link>
+          </a>
           <button
             type="button"
             className="site-menu-btn"
@@ -55,7 +65,7 @@ export function SiteHeader({ config, currentPath }: Props) {
           </button>
           <nav id="site-nav" className={`site-nav${menuOpen ? " is-open" : ""}`} aria-label={strings.navLabel}>
             {nav.map((item) => (
-              <Link
+              <a
                 key={item.href}
                 href={item.href}
                 className="site-nav__link"
@@ -63,7 +73,7 @@ export function SiteHeader({ config, currentPath }: Props) {
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}
-              </Link>
+              </a>
             ))}
           </nav>
         </div>
@@ -87,9 +97,9 @@ export function SiteFooter({ config }: Props) {
               <ul className="site-footer__links">
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="site-footer__link">
+                    <a href={link.href} className="site-footer__link">
                       {link.label}
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>
