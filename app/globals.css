@@ -297,6 +297,13 @@
 }
 .home-section { padding-block: clamp(2.25rem, 4.5vw, 3.75rem); }
 .home-section:nth-of-type(even) { background: var(--surface); }
+/* main sits on the kit's feature grid (frame.css): its children already start at
+   the shared content edge. Tone-step bands span the full width so the step reads
+   as a band, and a bare .container in main fills its track instead of subtracting
+   the gutter a second time (the 36px/16px inset the layout probe measured). */
+main > .home-section,
+main > .closing-band { grid-column: full; }
+main > .container { width: 100%; }
 .home-section h2, .closing-band h2, .contact-section h2, .page-head h1 {
   font-family: var(--font-display, 'Lexend', sans-serif);
   color: var(--text);
