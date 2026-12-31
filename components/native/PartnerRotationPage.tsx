@@ -82,7 +82,7 @@ export default function PartnerRotationPage({ content, route, config }: NativeRo
                   ))}
                 </div>
                 <p className="related-pages-note">
-                  Related: <a href="/">Random Pair Generator</a> · <a href="/contact/">Contact</a>
+                  Related: <a href="/">Random Pair Generator</a> · <a href="/new-page/">Algorithm explained</a> · <a href="/contact/">Contact</a>
                 </p>
               </div>
             </div>

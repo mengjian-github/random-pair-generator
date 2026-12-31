@@ -119,7 +119,7 @@ export function PairGeneratorTool({
       setExclusions(detail.exclusions ?? "");
       setLockedPairs(detail.lockedPairs ?? "");
       setNoRepeat("true");
-      setSeedText("");
+      setSeedText(detail.seed !== undefined ? String(detail.seed) : "");
       if (detail.rounds !== undefined) setRounds(String(detail.rounds));
     }
     window.addEventListener("pg-load-example", onLoadExample);

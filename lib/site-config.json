@@ -162,6 +162,17 @@
       "navLabel": "Partner rotation",
       "lastModified": "2026-12-29",
       "canonical": "/partner-rotation/"
+    },
+    {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "role": "tool_adjacent",
+      "title": "Random Pairing Algorithm Explained: Fair, Reproducible Rounds",
+      "description": "How does random pairing work? Fairness, fixed seeds and no-repeat rounds explained, with a checkable 8-person, 3-round example you can load into the tool.",
+      "index": true,
+      "navLabel": "Algorithm explained",
+      "lastModified": "2026-12-31",
+      "canonical": "/new-page/"
     }
   ],
   "nav": [
@@ -1262,6 +1273,10 @@
         {
           "label": "Partner Rotation Generator",
           "href": "/partner-rotation/"
+        },
+        {
+          "label": "Algorithm explained",
+          "href": "/new-page/"
         }
       ]
     },

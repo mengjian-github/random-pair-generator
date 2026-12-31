@@ -1,0 +1,152 @@
+{
+  "title": "Random Pairing Algorithm Explained: Fair, Reproducible Rounds",
+  "description": "How does random pairing work? Fairness, fixed seeds and no-repeat rounds explained, with a checkable 8-person, 3-round example you can load into the tool.",
+  "h1": "Random pairing algorithm explained",
+  "heroText": "Fair means every possible draw is equally likely. Reproducible means a fixed seed replays the same result on any device. No-repeat means the engine remembers every pair it has already made. This page explains how one random pairing algorithm achieves all three, then proves it with a complete eight-person, three-round example you can load into the tool and check line by line.",
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How does random pairing work?",
+      "body": "The direct answer: a random pairing algorithm shuffles your roster with a seeded random number generator, then reads pairs off the shuffled order. This site's engine uses xorshift32, a tiny generator that is fully deterministic: the same seed number produces the same sequence of values in every browser, so the shuffle and every pair that follows from it are identical every time you run it.\n\nFairness comes from the shuffle itself. The engine uses a Fisher–Yates shuffle, which gives every possible ordering of the names the same probability. No name is favoured by where you typed it, and no pair is preferred by the algorithm. What the seed fixes is the random sequence; what your roster order fixes is how that sequence lands on the names. The same eight names in a different order, with the same seed, give a different — but equally fair — draw.\n\nReproducibility is a choice you make in the Seed field. Leave it empty and the engine seeds itself from your browser's cryptographic randomness: a genuinely new draw on every click, which is what you want for a live session. Type a whole number — this page uses 20261228 — and the same inputs replay the same pairs forever. That is what turns the example below from a screenshot into something you can verify.\n\nNo-repeat rounds come from memory. Every scheduled pair is stored as an unordered pair of people, and later rounds refuse to schedule it again. The three guarantees are independent: you can have a fair draw without a seed, and a seeded draw that allows repeats. The example combines all three.",
+      "table": {
+        "caption": "The four stages of every draw, and what each one guarantees.",
+        "columns": ["Stage", "What happens", "What it guarantees"],
+        "rows": [
+          { "cells": ["Seed", "A whole number starts the xorshift32 generator; an empty field means fresh browser randomness.", "Same seed and inputs, same draw"] },
+          { "cells": ["Shuffle", "Fisher–Yates reorders the roster using the seeded generator.", "Every ordering equally likely"] },
+          { "cells": ["Pair", "Opposite seats of the shuffled wheel become pairs; keep-apart rules switch this to a constraint search.", "Everyone appears once per round"] },
+          { "cells": ["Remember", "Each scheduled pair is stored; later rounds skip it.", "No two people meet twice"] }
+        ]
+      }
+    },
+    {
+      "id": "worked-example",
+      "title": "A reproducible example: 8 people, 3 rounds",
+      "body": "These are the complete inputs. Eight names in alphabetical order so roster order is not a hidden variable, three rounds, seed 20261228, and both rule boxes empty — the simplest case, where every number can be checked by hand.\n\nThe output is exactly what the engine returns, in the same order as the CSV download: pair number, person A, person B, round. Twelve pairs are numbered 1–12 across the three rounds. Every name appears exactly once per round, and no unordered pair appears twice; both facts can be read straight off the table.\n\nOne detail worth knowing: person A and person B are not ranked. The engine lists the two members of each pair in the order it seated them, so 'Gia & Ben' and 'Ben & Gia' would be the same pairing. The coverage check in the next sections treats them as one pair.",
+      "table": {
+        "caption": "Complete output for seed 20261228, 8 names, 3 rounds, no rules — identical to the tool's result and CSV.",
+        "columns": ["Pair", "Person A", "Person B", "Round"],
+        "rows": [
+          { "cells": ["1", "Gia", "Ben", "1"] },
+          { "cells": ["2", "Ada", "Eve", "1"] },
+          { "cells": ["3", "Cara", "Finn", "1"] },
+          { "cells": ["4", "Hugo", "Dan", "1"] },
+          { "cells": ["5", "Gia", "Eve", "2"] },
+          { "cells": ["6", "Ben", "Finn", "2"] },
+          { "cells": ["7", "Ada", "Dan", "2"] },
+          { "cells": ["8", "Cara", "Hugo", "2"] },
+          { "cells": ["9", "Gia", "Finn", "3"] },
+          { "cells": ["10", "Eve", "Dan", "3"] },
+          { "cells": ["11", "Ben", "Hugo", "3"] },
+          { "cells": ["12", "Ada", "Cara", "3"] }
+        ]
+      }
+    },
+    {
+      "id": "reproduce",
+      "title": "Load this example into the tool in one click",
+      "body": "You do not have to trust the table. The button below opens the Random Pair Generator with these exact inputs already loaded — the eight names, 3 rounds, seed 20261228, empty rule boxes — and the tool draws them immediately.\n\nAfter loading, the Seed field under More options shows 20261228. Press Generate again and the same twelve pairs return. Change the seed, rename one person or reorder the list and the draw changes; restore the inputs and the original draw comes back. The tool's round-by-round result matches the table above pair for pair, in the same order.\n\nTo check without leaving this page, run the verifier: it calls the same engine on the same inputs in your browser and compares its draw with the published table, round by round."
+    },
+    {
+      "id": "rotation",
+      "title": "How no-repeat rounds work",
+      "body": "With no keep-apart rules, the engine does not re-shuffle every round. It seats the shuffled roster around an imaginary wheel, pairs opposite seats, then rotates everyone except one fixed seat by one place. This is the circle method used to schedule round-robin tournaments: for eight people it yields seven different rounds before any pairing would repeat, covering all 28 possible pairs exactly once.\n\nThree rounds therefore use 12 of those 28 pairs. The matrix shows which round each pair met in; a dash means they have not met yet. Read any row: each name has exactly three entries, one per round, and the matrix is symmetric because a pairing is mutual. The diagonal is empty — nobody is paired with themselves.\n\nThe same mechanism explains the limit: with n people the wheel holds n−1 fully new rounds, because after that many rotations every seat has faced every other seat. A request for more rounds than that cannot be filled with fresh pairs, which is why a full rotation for eight people is seven rounds, not eight.",
+      "table": {
+        "caption": "Coverage matrix: the round in which each pair met (seed 20261228, 3 rounds). – = not met yet.",
+        "columns": ["Name", "Ada", "Ben", "Cara", "Dan", "Eve", "Finn", "Gia", "Hugo"],
+        "rows": [
+          { "cells": ["Ada", "—", "–", "3", "2", "1", "–", "–", "–"] },
+          { "cells": ["Ben", "–", "—", "–", "–", "–", "2", "1", "3"] },
+          { "cells": ["Cara", "3", "–", "—", "–", "–", "1", "–", "2"] },
+          { "cells": ["Dan", "2", "–", "–", "—", "3", "–", "–", "1"] },
+          { "cells": ["Eve", "1", "–", "–", "3", "—", "–", "2", "–"] },
+          { "cells": ["Finn", "–", "2", "1", "–", "–", "—", "3", "–"] },
+          { "cells": ["Gia", "–", "1", "–", "–", "2", "3", "—", "–"] },
+          { "cells": ["Hugo", "–", "3", "2", "1", "–", "–", "–", "—"] }
+        ]
+      }
+    },
+    {
+      "id": "rules",
+      "title": "How exclusions and locks take part",
+      "body": "Rules are applied before the draw, not after it. A locked pair — one line such as 'Ada, Ben' in the Locked pairs box — is reserved first in every round. Locks are the deliberate exception to no-repeat: you asked for that pair every time, so it stays. A keep-apart line — 'Cara, Dan' in the Exclusions box — forbids that unordered pair in every round.\n\nA keep-apart rule switches the engine from the rotating wheel to a constraint search: candidates are tried in seeded random order, and the search backtracks when a choice would leave someone with no legal partner. It finds a valid round whenever one exists, and the seed still makes the answer reproducible. Locks alone keep the wheel; the reserved pair simply sits out of the rotation.\n\nHere is the same roster and the same seed 20261228 with one lock (Ada, Ben) and one keep-apart rule (Cara, Dan). The draw is different from the plain example — the rules changed the search — yet it is just as reproducible. Ada and Ben stay together in all three rounds, Cara and Dan never meet, and the nine remaining pairings are all different from one another.",
+      "table": {
+        "caption": "Same roster and seed, with lock 'Ada, Ben' and keep-apart 'Cara, Dan'.",
+        "columns": ["Pair", "Person A", "Person B", "Round"],
+        "rows": [
+          { "cells": ["1", "Ada", "Ben", "1"] },
+          { "cells": ["2", "Gia", "Hugo", "1"] },
+          { "cells": ["3", "Cara", "Eve", "1"] },
+          { "cells": ["4", "Dan", "Finn", "1"] },
+          { "cells": ["5", "Ada", "Ben", "2"] },
+          { "cells": ["6", "Gia", "Cara", "2"] },
+          { "cells": ["7", "Dan", "Hugo", "2"] },
+          { "cells": ["8", "Finn", "Eve", "2"] },
+          { "cells": ["9", "Ada", "Ben", "3"] },
+          { "cells": ["10", "Eve", "Dan", "3"] },
+          { "cells": ["11", "Gia", "Finn", "3"] },
+          { "cells": ["12", "Cara", "Hugo", "3"] }
+        ]
+      }
+    },
+    {
+      "id": "edge-cases",
+      "title": "Odd numbers, duplicate names and impossible rules",
+      "body": "Real rosters are messier than eight distinct names. Three situations come up most often, and the engine handles each explicitly instead of guessing.",
+      "items": [
+        {
+          "title": "Odd numbers",
+          "body": "An odd roster cannot split into pairs. By default one person sits out each round as a bye, labelled in the result, and the empty seat rotates so the burden is shared. Under More options, set Odd person to 'Trio' and the engine forms one trio instead, joining a third person to a pair while still respecting every rule. Under keep-apart rules, the bye goes to whoever has sat out least."
+        },
+        {
+          "title": "Duplicate names",
+          "body": "Two people called Sam are scheduled as two separate rows: pairing works by row, not by spelling, so both get partners. Locks are the exception, because a lock is matched by name. If a locked name matches two rows, the tool refuses the draw and asks you to add initials — 'Sam A' and 'Sam B' fix it."
+        },
+        {
+          "title": "Impossible rules",
+          "body": "Three people all kept apart from one another can never be paired, and a locked pair that is also kept apart is a contradiction. The engine stops with a clear warning instead of breaking a rule silently. Your names stay editable: remove one rule, or change the odd-person setting, and generate again."
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "Check the result yourself",
+      "body": "Everything on this page is checkable without trusting us. Four checks, in order:",
+      "items": [
+        {
+          "title": "If your draw differs",
+          "body": "One of the inputs differs: the roster's names or their order, the round count, the seed, or a rule box. The most common cause is a renamed or reordered name — the roster is read line by line, so 'Cara' before 'Ben' is a different input even with the same seed."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Load and compare",
+          "body": "Open the example in the tool and read its rounds against the table above. Pair order matters: the tool, the table and the CSV all number pairs 1–12 the same way."
+        },
+        {
+          "title": "Download the CSV",
+          "body": "The CSV carries the same twelve rows with columns Pair, Person A, Person B, Round. Open it in any spreadsheet; it should match the table cell for cell."
+        },
+        {
+          "title": "Check the invariants",
+          "body": "Each round lists all eight names exactly once. No unordered pair appears in two rounds. The coverage matrix has exactly three entries in every row and column."
+        },
+        {
+          "title": "Change one thing",
+          "body": "Set the seed to 20261229, or swap two names in the roster, and generate: the draw changes. Restore the inputs and the original draw returns. Reproducibility works in both directions."
+        }
+      ]
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Generate this week's pairs",
+      "body": "When you are ready, use your own roster. Paste one name per line, set the rounds, add any locks or keep-apart rules, and draw — free, in your browser, with nothing uploaded. For a full schedule where everyone meets everyone exactly once, the Partner Rotation Generator presets the right number of rounds."
+    }
+  ],
+  "ctas": [
+    { "label": "Load this example into the tool", "href": "/?example=algorithm-8#tool" },
+    { "label": "Open the Random Pair Generator", "href": "/#tool" },
+    { "label": "Partner Rotation Generator", "href": "/partner-rotation/" }
+  ],
+  "faq": []
+}

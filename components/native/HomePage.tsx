@@ -3,6 +3,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { renderCopy, renderCopyInline } from "@/lib/render-copy";
 import { PairGeneratorTool } from "@/components/native/PairGeneratorTool";
 import PairExampleLoader from "@/components/native/PairExampleLoader";
+import { ExampleFromUrl } from "@/components/native/ExampleFromUrl";
 import KeepApartExample from "@/components/native/KeepApartExample";
 import type { NativeRouteProps } from "@/components/native/registry";
 
@@ -81,6 +82,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <HeroTool id="tool" title={content.h1} intro={content.heroText}>
           <PairGeneratorTool language={config.language ?? "en"} />
         </HeroTool>
+        <ExampleFromUrl />
         <div className="container">
           <p className="related-pages-note">
             Need several rounds without pairing anybody twice? Use the <a href="/partner-rotation/">Partner Rotation Generator</a>.
