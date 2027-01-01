@@ -13,7 +13,7 @@
     {
       "id": "how-it-works",
       "title": "How partner rotation works",
-      "body": "Start with one list and count the available partners for any single person. If there are six names, each person can meet five other people. Set five rounds and look across the whole partner rotation for repeats. The order of the two names in a row makes no difference. A fresh draw for each workshop gives you less control because yesterday’s pairs can return today. For a single activity where you do not need later rounds, the [main random pair generator](/) remains the simpler starting point. For the mechanics behind fair, repeat-free draws, see the [random pairing algorithm](/random-pairing-algorithm/) explained with a reproducible example.",
+      "body": "Start with one list and count the available partners for any single person. If there are six names, each person can meet five other people. Set five rounds and look across the whole partner rotation for repeats. A random pair generator no repeats schedule saves that whole-schedule comparison. The order of the two names in a row makes no difference. A fresh draw for each workshop gives you less control because yesterday’s pairs can return today. For a single activity where you do not need later rounds, the [main random pair generator](/) remains the simpler starting point. For the mechanics behind fair, repeat-free draws, see the [random pairing algorithm](/random-pairing-algorithm/) explained with a reproducible example.",
       "items": [
         {
           "title": "Sketch a partner rotation on paper",
