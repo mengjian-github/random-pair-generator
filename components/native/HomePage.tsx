@@ -85,7 +85,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <ExampleFromUrl />
         <div className="container">
           <p className="related-pages-note">
-            Need several rounds without pairing anybody twice? Use the <a href="/partner-rotation/">Partner Rotation Generator</a>.
+            Need several rounds without pairing anybody twice? Use the <a href="/partner-rotation/">Partner Rotation Generator</a>. Curious how the pairs are drawn? See <a href="/random-pairing-algorithm/">how the random pairing algorithm works</a>, with a reproducible example.
           </p>
         </div>
         <PairExampleLoader />
